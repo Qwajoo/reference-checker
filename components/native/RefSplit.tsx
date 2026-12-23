@@ -76,40 +76,8 @@ export function analyze(raw: string): RcEntry[] {
 /* File readers: text-based PDF (BT/ET text operators, Flate pages), DOCX
  * (word/document.xml out of the zip), BibTeX/TXT/TeX direct. */
 async function inflate(bytes: Uint8Array): Promise<string> {
-  // Chromium's DecompressionStream errors on trailing junk after the zlib
-  // stream ends (PDF "endstream" padding). Trim obvious padding, then retry
-  // with progressively shorter slices until one inflates cleanly.
-  let end = bytes.length;
-  while (end > 0 && (bytes[end - 1] === 0x0d || bytes[end - 1] === 0x0a || bytes[end - 1] === 0x20)) end--;
-  for (let cut = 0; cut <= 64; cut++) {
-    const slice = end - cut;
-    if (slice <= 2) break;
-    try {
-      const stream = new Blob([bytes.subarray(0, slice) as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate"));
-      return await new Response(stream).text();
-    } catch (e) {
-      // A wrong zlib header means the stream is not Flate at all; retrying
-      // shorter slices will not help.
-      if (String(e).includes("header")) throw e;
-      /* trailing junk; retry shorter */ }
-  }
-  throw new Error("inflate failed");
-}
-
-/** One text-showing op: a Tj string, or a TJ array whose (...) strings we
- * keep and whose bare kern numbers we drop (a large negative gap means a
- * space between words). */
-function pdfStrings(chunk: string): string {
-  let out = "";
-  for (const t of chunk.matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj|\[((?:[^\][\\]|\\.)*)\]\s*TJ/g)) {
-    if (t[2] !== undefined) {
-      for (const s of t[2].matchAll(/\(((?:[^()\\]|\\.)*)\)|(-?[\d.]+)/g)) {
-        if (s[1] !== undefined) out += s[1];
-        else if (parseFloat(s[2]) <= -150) out += " ";
-      }
-    } else out += t[1] ?? "";
-  }
-  return out.replace(/\\([()\\])/g, "$1").replace(/\\n/g, " ");
+  const stream = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate"));
+  return await new Response(stream).text();
 }
 
 async function pdfText(buf: ArrayBuffer): Promise<string> {
@@ -128,7 +96,10 @@ async function pdfText(buf: ArrayBuffer): Promise<string> {
   }
   const parts: string[] = [];
   for (const chunk of chunks) {
-    parts.push(pdfStrings(chunk));
+    const strings = [...chunk.matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj|\[((?:[^\][\\]|\\.)*)\]\s*TJ/g)].map((r) =>
+      r[1] ?? (r[2] ?? "").replace(/><(?=([^>]*\)\s*Tj|\]\s*TJ))/g, "")
+    ).join(" ");
+    parts.push(strings.replace(/\\([()\\])/g, "$1"));
   }
   // Flate-compressed page streams the latin1 sweep missed.
   if (parts.join(" ").trim().length < 40) {
@@ -141,7 +112,9 @@ async function pdfText(buf: ArrayBuffer): Promise<string> {
       idx = end + 9;
       try {
         const raw = await inflate(bytes.subarray(start, end));
-        parts.push(pdfStrings(raw));
+        const strings = [...raw.matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj|\[((?:[^\][\\]|\\.)*)\]\s*TJ/g)]
+          .map((r) => r[1] ?? (r[2] ?? "").replace(/(<\s*\)|>\s*Tj)/g, " "))
+          .join(" ");
         parts.push(strings.replace(/\\([()\\])/g, "$1"));
       } catch { /* not a flate stream */ }
     }
