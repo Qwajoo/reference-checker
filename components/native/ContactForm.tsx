@@ -37,7 +37,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="rc-contact-form" onSubmit={onSubmit}>
+    <form className="rc-contact-form" data-shipsite-contact onSubmit={onSubmit}>
       <div className="rc-field">
         <label htmlFor="contact-email">Your email (for the reply)</label>
         <input id="contact-email" name="email" type="email" required autoComplete="email" />

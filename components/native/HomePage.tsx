@@ -1,5 +1,6 @@
 import Link from "next/link";
 import content from "@/content/home.json";
+import siteConfig from "@/lib/site-config.json";
 import { Closing, Faq, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import RefSplit from "@/components/native/RefSplit";
@@ -51,7 +52,7 @@ const data = content as unknown as {
 export default function HomePage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="ss-container rc-home-hero">
           <h1 className="rc-home-h1">{data.h1}</h1>
@@ -91,7 +92,7 @@ export default function HomePage() {
           action={<Link href="#ref-split-tool" className="ss-secondary">Paste your reference list above</Link>}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

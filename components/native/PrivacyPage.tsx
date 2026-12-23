@@ -1,4 +1,5 @@
 import content from "@/content/privacy.json";
+import siteConfig from "@/lib/site-config.json";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import LegalBody from "@/components/native/LegalBody";
 
@@ -8,7 +9,7 @@ const data = content as unknown as LegalData & { sections: Parameters<typeof Leg
 export default function PrivacyPage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="ss-container rc-page-head">
           <h1>{data.h1}</h1>
@@ -16,7 +17,7 @@ export default function PrivacyPage() {
         </div>
         <LegalBody sections={data.sections} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

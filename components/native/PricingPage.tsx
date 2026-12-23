@@ -1,5 +1,6 @@
 import Link from "next/link";
 import content from "@/content/pricing.json";
+import siteConfig from "@/lib/site-config.json";
 import { Closing, Faq, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Copy } from "@/components/native/copy";
@@ -27,10 +28,6 @@ const TIER_IDS: Record<string, string> = {
   Pro: "pro",
 };
 
-function checkoutHref(tier: string) {
-  return `/api/pay/checkout?plan=${tier}`;
-}
-
 export default function PricingPage() {
   const plans = data.sections.find((s) => s.id === "plans");
   const comparison = data.sections.find((s) => s.id === "comparison");
@@ -40,7 +37,7 @@ export default function PricingPage() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="ss-container rc-page-head">
           <h1>{data.h1}</h1>
@@ -62,17 +59,7 @@ export default function PricingPage() {
                     <p className="rc-plan-price">{price}</p>
                     <p className="rc-plan-body"><Copy text={item.body} /></p>
                     {tier ? (
-                      <a
-                        className="ss-primary rc-plan-cta"
-                        href={checkoutHref(tier)}
-                        data-shipsite-checkout
-                        data-product={tier}
-                        data-shipsite-cta
-                        data-shipsite-moment="page"
-                        data-shipsite-offer={tier}
-                      >
-                        Get {name} — {price.replace(" once", "")}
-                      </a>
+                      <p className="rc-plan-coming">Credit packs coming soon</p>
                     ) : (
                       <Link className="ss-secondary rc-plan-cta" href="/#ref-split-tool">Start free</Link>
                     )}
@@ -144,7 +131,7 @@ export default function PricingPage() {
           action={<Link href="/#ref-split-tool" className="ss-secondary">Open the free reference checker</Link>}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

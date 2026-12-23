@@ -13,30 +13,6 @@
       "label": "Write to us about a pack",
       "href": "/contact/",
       "primary": false
-    },
-    {
-      "label": "Get Starter — $9.99",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "starter",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Standard — $19.99",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "standard",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro — $49.99",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
     }
   ],
   "sections": [

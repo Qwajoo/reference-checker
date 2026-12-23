@@ -1,4 +1,5 @@
 import content from "@/content/contact.json";
+import siteConfig from "@/lib/site-config.json";
 import { Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/native/ContactForm";
@@ -16,7 +17,7 @@ export default function ContactPage() {
   const before = data.sections;
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="ss-container rc-page-head">
           <h1>{data.h1}</h1>
@@ -40,7 +41,7 @@ export default function ContactPage() {
           </Section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

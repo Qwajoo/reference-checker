@@ -1,36 +1,43 @@
+"use client";
+
 import Link from "next/link";
-import siteConfig from "@/lib/site-config.json";
+import { usePathname } from "next/navigation";
+import siteConfigJson from "@/lib/site-config.json";
+
+export type SiteConfig = typeof siteConfigJson;
 
 type NavLink = { label?: string; title?: string; href?: string };
 type Group = { title: string; links: NavLink[] };
 
-const cfg = siteConfig as unknown as {
-  title?: string;
-  brandLogo?: string;
-  nav?: NavLink[];
-  footerGroups?: Group[];
-  footerNote?: string;
-};
-
 const labelOf = (link: NavLink) => link.label ?? link.title ?? "";
 const hrefOf = (link: NavLink) => link.href ?? "/";
 
-export function SiteHeader() {
-  const links = (cfg.nav ?? []).filter((l) => hrefOf(l) !== "/");
+type HeaderProps = { config: SiteConfig; currentPath?: string };
+
+export function SiteHeader({ config, currentPath }: HeaderProps) {
+  const pathname = usePathname();
+  const here = currentPath ?? pathname ?? "/";
   return (
     <header className="ss-header">
       <div className="ss-header-in">
-        <Link href="/" className="ss-brand" aria-label={`${cfg.title ?? "Reference Checker"} home`}>
-          {cfg.brandLogo ? (
+        <Link href="/" className="ss-brand" aria-label={`${config.brandName ?? "Reference Checker"} home`}>
+          {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={cfg.brandLogo} alt="" width={28} height={28} />
+            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
           ) : null}
           <span>Reference Checker</span>
         </Link>
         <nav className="ss-nav" aria-label="Main">
-          {links.map((link) => (
-            <Link key={hrefOf(link)} href={hrefOf(link)}>{labelOf(link)}</Link>
-          ))}
+          {config.nav.map((link) => {
+            const href = hrefOf(link);
+            const path = href.replace(/\/$/, "") || "/";
+            const current = here === href || here === path || (path !== "/" && here.startsWith(path));
+            return (
+              <Link key={href} href={href} aria-current={current ? "page" : undefined}>
+                {labelOf(link)}
+              </Link>
+            );
+          })}
         </nav>
         <Link href="/#ref-split-tool" className="ss-header-cta">Check references</Link>
       </div>
@@ -38,8 +45,10 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
-  const groups = cfg.footerGroups ?? [];
+type FooterProps = { config: SiteConfig };
+
+export function SiteFooter({ config }: FooterProps) {
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="ss-footer">
       <div className="ss-footer-in">
@@ -57,7 +66,7 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        {cfg.footerNote ? <p className="ss-footer-note">{cfg.footerNote}</p> : null}
+        {config.footerNote ? <p className="ss-footer-note">{config.footerNote}</p> : null}
       </div>
     </footer>
   );
