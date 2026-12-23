@@ -212,6 +212,7 @@ export default {
       if (pathname.startsWith("/api/auth/")) api = handleAuth(pathname, request, env);
       else if (pathname.startsWith("/api/pay/")) api = handlePay(pathname, request, env);
       else if (pathname === "/api/_site/contact") api = handleContact(request, env);
+      else if (pathname === "/api/_site/events") api = (await import("./backend/events.mjs")).handleEvents(request, env);
       else if (pathname === "/api/check" && request.method === "POST") api = handleCheck(request, env);
       else if (pathname === "/api/credits" && request.method === "GET") {
         const { getSession, getCredits, json } = await import("./backend/db.mjs");

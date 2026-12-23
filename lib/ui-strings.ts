@@ -45,6 +45,7 @@ const primary = {
   limitLine: "Free check: up to 25 references, 3 checks a day.",
   listTooLong: "This list has {n} entries. The free check covers the first 25 — a credit pack checks the whole list.",
   dayLimitHit: "That is today's third free check. Credit packs remove the daily limit.",
+  dayLimitShort: "3 free checks used today — see the packs",
   errorEmpty: "No references found. Paste a list with one entry per line, or upload a file.",
   errorBadFile: "That file could not be read. Try a text-based PDF, DOCX, BibTeX or TXT file.",
   errorScannedPdf: "This PDF looks scanned (image pages, no text layer). A text-based PDF or the copy-pasted list will work.",

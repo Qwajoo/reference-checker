@@ -76,8 +76,40 @@ export function analyze(raw: string): RcEntry[] {
 /* File readers: text-based PDF (BT/ET text operators, Flate pages), DOCX
  * (word/document.xml out of the zip), BibTeX/TXT/TeX direct. */
 async function inflate(bytes: Uint8Array): Promise<string> {
-  const stream = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate"));
-  return await new Response(stream).text();
+  // Chromium's DecompressionStream errors on trailing junk after the zlib
+  // stream ends (PDF "endstream" padding). Trim obvious padding, then retry
+  // with progressively shorter slices until one inflates cleanly.
+  let end = bytes.length;
+  while (end > 0 && (bytes[end - 1] === 0x0d || bytes[end - 1] === 0x0a || bytes[end - 1] === 0x20)) end--;
+  for (let cut = 0; cut <= 64; cut++) {
+    const slice = end - cut;
+    if (slice <= 2) break;
+    try {
+      const stream = new Blob([bytes.subarray(0, slice) as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate"));
+      return await new Response(stream).text();
+    } catch (e) {
+      // A wrong zlib header means the stream is not Flate at all; retrying
+      // shorter slices will not help.
+      if (String(e).includes("header")) throw e;
+      /* trailing junk; retry shorter */ }
+  }
+  throw new Error("inflate failed");
+}
+
+/** One text-showing op: a Tj string, or a TJ array whose (...) strings we
+ * keep and whose bare kern numbers we drop (a large negative gap means a
+ * space between words). */
+function pdfStrings(chunk: string): string {
+  let out = "";
+  for (const t of chunk.matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj|\[((?:[^\][\\]|\\.)*)\]\s*TJ/g)) {
+    if (t[2] !== undefined) {
+      for (const s of t[2].matchAll(/\(((?:[^()\\]|\\.)*)\)|(-?[\d.]+)/g)) {
+        if (s[1] !== undefined) out += s[1];
+        else if (parseFloat(s[2]) <= -150) out += " ";
+      }
+    } else out += t[1] ?? "";
+  }
+  return out.replace(/\\([()\\])/g, "$1").replace(/\\n/g, " ");
 }
 
 async function pdfText(buf: ArrayBuffer): Promise<string> {
@@ -96,10 +128,7 @@ async function pdfText(buf: ArrayBuffer): Promise<string> {
   }
   const parts: string[] = [];
   for (const chunk of chunks) {
-    const strings = [...chunk.matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj|\[((?:[^\][\\]|\\.)*)\]\s*TJ/g)].map((r) =>
-      r[1] ?? (r[2] ?? "").replace(/><(?=([^>]*\)\s*Tj|\]\s*TJ))/g, "")
-    ).join(" ");
-    parts.push(strings.replace(/\\([()\\])/g, "$1"));
+    parts.push(pdfStrings(chunk));
   }
   // Flate-compressed page streams the latin1 sweep missed.
   if (parts.join(" ").trim().length < 40) {
@@ -112,9 +141,7 @@ async function pdfText(buf: ArrayBuffer): Promise<string> {
       idx = end + 9;
       try {
         const raw = await inflate(bytes.subarray(start, end));
-        const strings = [...raw.matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj|\[((?:[^\][\\]|\\.)*)\]\s*TJ/g)]
-          .map((r) => r[1] ?? (r[2] ?? "").replace(/(<\s*\)|>\s*Tj)/g, " "))
-          .join(" ");
+        parts.push(pdfStrings(raw));
         parts.push(strings.replace(/\\([()\\])/g, "$1"));
       } catch { /* not a flate stream */ }
     }
@@ -225,7 +252,7 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
       areaRef.current?.focus();
       return;
     }
-    if (freeToday) { setError("day_limit"); setState("error"); return; }
+    if (freeToday) { setError(""); setNotice("day_limit"); setState(entries ? "success" : "idle"); return; }
     setState("working");
     const result = analyze(source);
     if (!result.length) {
@@ -306,7 +333,7 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
           </select>
         </Field>
         <Field label={t.sampleButton} htmlFor="rc-sample">
-          <button id="rc-sample" type="button" className="ss-secondary rc-sample" onClick={() => { setSource(SAMPLE); setTab("paste"); }}>{t.sampleButton}</button>
+          <button id="rc-sample" type="button" data-shipsite-example="" className="ss-secondary rc-sample" onClick={() => { setSource(SAMPLE); setTab("paste"); }}>{t.sampleButton}</button>
         </Field>
       </Fields>
 
@@ -314,13 +341,13 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
         data-tool-primary=""
         data-tool-action="primary"
         data-jtbd-action=""
-        aria-disabled={!ready || freeToday}
+        aria-disabled={!ready}
         hint={ready ? undefined : t.notReadyHint}
         onClick={run}
         className="rc-primary"
         aria-busy={state === "working"}
       >
-        {state === "working" ? t.workingLabel : ready && !freeToday ? t.primaryLabel : t.notReadyLabel}
+        {state === "working" ? t.workingLabel : !ready ? t.notReadyLabel : freeToday ? t.dayLimitShort : t.primaryLabel}
       </PrimaryAction>
       <p className="rc-freeline">{t.freeCostLine} · {formatMessage(t.limitLine, {})}</p>
 
@@ -332,6 +359,12 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
           ) : (
             <Link href="/pricing/" className="rc-unlock-link">{t.unlockCta.replace(/\{n\}/g, String(entries?.length ?? 0))}</Link>
           )}
+        </p>
+      ) : null}
+
+      {notice === "day_limit" ? (
+        <p className="rc-notice" role="status">
+          <Link href="/pricing/" className="rc-unlock-link">{t.dayLimitShort}</Link>
         </p>
       ) : null}
 
