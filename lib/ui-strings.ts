@@ -12,13 +12,48 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  toolLabel: "Reference list checker",
+  tabPaste: "Paste text",
+  tabUpload: "Upload a file",
+  sourceLabel: "Your reference list",
+  sourcePlaceholder: "Paste your reference list here, or upload a file below.",
+  fileLabel: "Upload a PDF, DOCX, BibTeX or TXT file",
+  chooseFile: "Choose file",
+  dropHint: "PDF, DOCX, BibTeX, TXT or TeX, up to 10 MB",
+  loadedFile: "Loaded: {name}",
+  styleLabel: "Citation style",
+  sampleButton: "Load a sample list",
+  primaryLabel: "Check references",
+  notReadyLabel: "Add your references first",
+  notReadyHint: "Paste a reference list or upload a file to enable the check.",
+  workingLabel: "Checking…",
+  freeCostLine: "Free · 0 credits · runs in your browser",
+  resultLabel: "Parsed entries",
+  entryCount: "{n} entries",
+  summaryLine: "Checked {n} references: {flagged} need a second look.",
+  allClean: "Checked {n} references: no obvious problems found in the free pass.",
+  editLabel: "Entry {n} as parsed",
+  verdictOk: "Looks fine",
+  verdictFlagged: "Needs a second look",
+  clearLabel: "Clear",
+  unlockedLine: "First 5 entries are free to read and correct.",
+  blurLine: "{rest} more entries are parsed and waiting.",
+  unlockCta: "Unlock all {n} results & export report",
+  limitLine: "Free check: up to 25 references, 3 checks a day.",
+  listTooLong: "This list has {n} entries. The free check covers the first 25 — a credit pack checks the whole list.",
+  dayLimitHit: "That is today's third free check. Credit packs remove the daily limit.",
+  errorEmpty: "No references found. Paste a list with one entry per line, or upload a file.",
+  errorBadFile: "That file could not be read. Try a text-based PDF, DOCX, BibTeX or TXT file.",
+  errorScannedPdf: "This PDF looks scanned (image pages, no text layer). A text-based PDF or the copy-pasted list will work.",
+  retryLabel: "Try again",
+  privacyLine: "The free check runs entirely in your browser — nothing is uploaded.",
+  noFile: "No file chosen",
+  fileTooLarge: "That file is over 10 MB. Trim it or pick a smaller one.",
+  headerCta: "Check references",
+  skipToContent: "Skip to the tool",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

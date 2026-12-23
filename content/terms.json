@@ -1,36 +1,60 @@
 {
   "title": "Terms of Service — Reference Checker",
-  "description": "The terms for using Reference Checker: what the tool does, what it does not guarantee, how credits work, and acceptable use.",
+  "description": "Terms of Service for Reference Checker: data practices, commitments, and how to reach the operator.",
   "h1": "Terms of Service",
-  "heroText": "The rules for using Reference Checker.",
-  "ctas": [
-    {
-      "label": "Check citations free",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the terms of service for Reference Checker. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "service",
-      "title": "What the service does",
-      "body": "Reference Checker is a citation checker: it parses reference lists, matches in-text citations against the list, checks entries against public scholarly databases, and reformats entries. It is a checking aid, not a guarantee that your reference list is complete, correct or acceptable to any journal, publisher or institution."
-    },
-    {
-      "id": "credits",
-      "title": "Credits and payment",
-      "body": "Credit packs are one-time purchases whose references never expire. Prices are on the [pricing page](/pricing/), refunds on the [refund policy](/refund/). We may refuse or cancel a purchase where payment fails or use looks abusive."
-    },
-    {
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the tool on material you have the right to process, and do not try to disrupt the service or extract data from it at scale. The service is provided as is, without warranties; our liability to you is limited to what you paid us."
+      "title": "Acceptable Use",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+    },
+    {
+      "id": "warranty-boundary",
+      "title": "Warranty Boundary",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Reference Checker you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+    },
+    {
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of Reference Checker or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "WebPage",
     "name": "Terms of Service",
-    "url": "https://referencechecker.app/terms/"
+    "dateModified": "2026-12-23"
   }
 }

@@ -1,41 +1,45 @@
 {
   "title": "Privacy Policy — Reference Checker",
-  "description": "How Reference Checker handles your files and data: the free check runs on your device and uploads nothing; cloud checks send references to our server to run.",
+  "description": "Privacy Policy for Reference Checker: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "How Reference Checker handles what you give it.",
-  "ctas": [
-    {
-      "label": "Check citations free",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the privacy policy for Reference Checker. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "free-check",
-      "title": "The free check",
-      "body": "The free check runs entirely in your browser. Your file is parsed and checked on your own device and is never uploaded to us."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser, or Google AI Studio (Gemini Flash-Lite) for the paid tools that run on a server; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "cloud-checks",
-      "title": "Cloud checks",
-      "body": "A cloud reference check works differently: it sends the reference text to our server so it can be matched against Crossref, PubMed, arXiv and OpenAlex, and so messy BibTeX entries can be parsed by a stronger cloud model. We process that input to return your result and do not sell it or use it to train models."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser, or Google AI Studio (Gemini Flash-Lite) for the paid tools that run on a server handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
     },
     {
-      "id": "payments",
-      "title": "Payments and contact",
-      "body": "Payments are processed by a card processor, which holds your payment details; we never see your card number. Messages sent through the contact form are kept so the owner can read and answer them. To have a message or your cloud-check input deleted, write through the [contact page](/contact/)."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
     },
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "Details are on the [cookies page](/cookies/)."
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://referencechecker.app/privacy/"
+    "dateModified": "2026-12-23"
   }
 }

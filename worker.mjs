@@ -202,6 +202,26 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/")) {
+      const { handleAuth } = await import("./backend/auth.mjs");
+      const { handlePay } = await import("./backend/pay.mjs");
+      const { handleContact } = await import("./backend/contact.mjs");
+      const { handleCheck } = await import("./backend/check.mjs");
+      let api;
+      if (pathname.startsWith("/api/auth/")) api = handleAuth(pathname, request, env);
+      else if (pathname.startsWith("/api/pay/")) api = handlePay(pathname, request, env);
+      else if (pathname === "/api/_site/contact") api = handleContact(request, env);
+      else if (pathname === "/api/check" && request.method === "POST") api = handleCheck(request, env);
+      else if (pathname === "/api/credits" && request.method === "GET") {
+        const { getSession, getCredits, json } = await import("./backend/db.mjs");
+        const session = env.DB ? await getSession(request, env) : null;
+        api = session
+          ? json({ credits: await getCredits(env, session.google_sub) })
+          : json({ error: "auth_required" }, 401);
+      } else api = (await import("./backend/db.mjs")).json({ error: "not_found" }, 404);
+      return api;
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

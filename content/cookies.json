@@ -1,31 +1,25 @@
 {
-  "title": "Cookie Notice — Reference Checker",
-  "description": "The cookies Reference Checker uses and why: what stays in your browser after the free check and what the site sets for sign-in and payment.",
-  "h1": "Cookie Notice",
-  "heroText": "What this site stores in your browser, and why.",
-  "ctas": [
-    {
-      "label": "Check citations free",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Reference Checker",
+  "description": "Cookie Policy for Reference Checker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Reference Checker. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential storage",
-      "body": "The free check keeps your session in your browser only; closing the tab clears it. After sign-in, the site sets a small essential cookie so your credit pack is recognised. No advertising or tracking cookies are set."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "questions",
-      "title": "Questions",
-      "body": "If you want to know what your browser currently holds from us, write through the [contact page](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Cookie Notice",
-    "url": "https://referencechecker.app/cookies/"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-23"
   }
 }

@@ -1,31 +1,25 @@
 {
   "title": "Refund Policy — Reference Checker",
-  "description": "Reference Checker's refund policy for credit packs: request a refund through the contact page within 14 days and unused packs are refunded in full.",
+  "description": "Refund Policy for Reference Checker: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "When and how a credit pack can be refunded.",
-  "ctas": [
-    {
-      "label": "Check citations free",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the refund policy for Reference Checker. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "policy",
-      "title": "The policy",
-      "body": "If a pack does not work for you, write through the [contact page](/contact/) within 14 days of buying it. Packs with unused references are refunded in full to the card you paid with; a pack you have substantially used can still be refunded at our discretion. Refunds go back through the payment processor and usually appear within a few working days."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A one-off purchase takes effect when the payment succeeds and does not renew. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "related",
-      "title": "Related pages",
-      "body": "Billing questions are answered on the [pricing page](/pricing/); what we do with your payment details is on the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "WebPage",
     "name": "Refund Policy",
-    "url": "https://referencechecker.app/refund/"
+    "dateModified": "2026-12-23"
   }
 }

@@ -81,7 +81,8 @@
               "Price",
               "$0",
               "$9.99 once",
-              "$19.99 once"
+              "$19.99 once",
+              "$49.99 once"
             ],
             "status": "working",
             "recordKey": "pack-price",
@@ -92,7 +93,8 @@
               "Cloud references",
               "0",
               "2,000",
-              "8,000"
+              "8,000",
+              "40,000"
             ],
             "status": "working",
             "recordKey": "pack-quota",
@@ -102,6 +104,7 @@
             "cells": [
               "Credits expire",
               "—",
+              "never",
               "never",
               "never"
             ],
@@ -114,6 +117,7 @@
               "Renews",
               "—",
               "no",
+              "no",
               "no"
             ],
             "status": "working",
@@ -124,6 +128,7 @@
             "cells": [
               "Hallucinated-citation flags with real replacements",
               "device checks only",
+              "yes",
               "yes",
               "yes"
             ],
