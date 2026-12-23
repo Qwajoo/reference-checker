@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/entities/pack-starter.svg",
+    "/images/entities/pack-standard.svg",
+    "/images/entities/pack-pro.svg",
+    "/images/entities/pack-price.svg",
+    "/images/entities/pack-quota.svg",
+    "/images/entities/pack-expiry.svg",
+    "/images/entities/pack-renewal.svg",
+    "/images/entities/pack-hallucination.svg"
+  ],
+  "missing": []
+}

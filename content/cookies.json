@@ -1,0 +1,31 @@
+{
+  "title": "Cookie Notice — Reference Checker",
+  "description": "The cookies Reference Checker uses and why: what stays in your browser after the free check and what the site sets for sign-in and payment.",
+  "h1": "Cookie Notice",
+  "heroText": "What this site stores in your browser, and why.",
+  "ctas": [
+    {
+      "label": "Check citations free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential",
+      "title": "Essential storage",
+      "body": "The free check keeps your session in your browser only; closing the tab clears it. After sign-in, the site sets a small essential cookie so your credit pack is recognised. No advertising or tracking cookies are set."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If you want to know what your browser currently holds from us, write through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Cookie Notice",
+    "url": "https://referencechecker.app/cookies/"
+  }
+}

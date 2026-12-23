@@ -1,0 +1,386 @@
+{
+  "title": "Reference Checker — Verify Citations Free, No Sign-Up",
+  "description": "Free reference checker: paste or upload a reference list and see every entry parsed and corrected before you check it. Credit packs from $9.99 unlock the full publication check.",
+  "h1": "Reference checker: check citations before you submit",
+  "heroText": "Paste a reference list, or upload a PDF, DOCX, BibTeX or TXT file, and this reference checker splits it into individual entries you can correct on screen — free, with no sign-up, right in your browser. When you are ready for the full publication check, a one-time credit pack verifies every entry against Crossref, OpenAlex, PubMed and arXiv, flags [retracted references](/pricing/), matches in-text citations against the list, and hands back a corrected file in six citation formats.",
+  "ctas": [
+    {
+      "label": "Check a reference list now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See credit packs from $9.99",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-tool",
+      "title": "What you can do free",
+      "body": "The first screen is the tool, and it works with no account. Its limits are few, and they are stated here rather than discovered mid-task.",
+      "items": [
+        {
+          "title": "Split any list",
+          "body": "Numbered, bulleted or semi-structured lists are separated into one entry per reference, each shown with its authors, year, title and source as the parser read them."
+        },
+        {
+          "title": "Correct entries before anything else runs",
+          "body": "Every parsed entry is displayed for editing first, so a title broken across two lines or a swapped author order is fixed before it can cause a failed match."
+        },
+        {
+          "title": "Your file never leaves your device",
+          "body": "The free run happens entirely in your browser. The text or file you paste in is not uploaded anywhere to split and parse it."
+        },
+        {
+          "title": "Free limits, in plain numbers",
+          "body": "Up to 25 references per check and 3 checks a day, with no sign-up. A longer list or a fourth check moves to a credit pack."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "A check runs in four short steps, and the whole reference list is handled at once. No install and no registration sit between you and the result.",
+      "steps": [
+        {
+          "title": "Give it the list",
+          "body": "Paste the reference list straight from your manuscript, or upload a PDF, DOCX, BibTeX or TXT file. A partial list works too — one chapter's references can be checked on their own."
+        },
+        {
+          "title": "Review the parsed entries",
+          "body": "Each reference is split out and shown as the parser read it. Fix anything the parser got wrong — a mangled journal abbreviation, a missing year — before the check runs."
+        },
+        {
+          "title": "Get the free result",
+          "body": "You see the complete parsed overview of your list, with a clear line per entry, right away and at no cost."
+        },
+        {
+          "title": "Unlock the full publication check",
+          "body": "A one-time credit pack runs every entry against Crossref, OpenAlex, PubMed and arXiv, reports each result with its evidence link, and produces the corrected output in six citation formats. [Choose a credit pack](/pricing/) — from $9.99, and the credits never expire."
+        }
+      ]
+    },
+    {
+      "id": "full-check",
+      "title": "What the full publication check covers",
+      "body": "The credit pack is where this reference checker does the work a manual search cannot: verifying every entry against the databases publishers and reviewers actually use, and reporting exactly what it found.",
+      "items": [
+        {
+          "title": "Existence and identity, per entry",
+          "body": "Each reference is matched against [Crossref](https://www.crossref.org), the DOI registration agency for scholarly publications, and [OpenAlex](https://openalex.org), the open catalogue of papers and authors, so a title that resolves to a different paper than the one cited is caught."
+        },
+        {
+          "title": "Retracted references, flagged",
+          "body": "OpenAlex records a paper's retraction status, so a retracted reference is marked on the spot — before a reviewer finds it."
+        },
+        {
+          "title": "The right database for the entry",
+          "body": "PubMed is queried when the entry points at biomedical literature, and arXiv when it points at a preprint, so working papers and clinical sources are not missed by a journal-only search."
+        },
+        {
+          "title": "In-text citations against the list",
+          "body": "The check reads the citations in your pasted manuscript text and reports the ones that match no reference list entry, and the list entries that no in-text citation ever calls."
+        },
+        {
+          "title": "A DOI you can follow",
+          "body": "Every confirmed entry carries its DOI and a link to the database record it matched, so you can check any result yourself instead of trusting a score."
+        },
+        {
+          "title": "A corrected file, in your citation formats",
+          "body": "The checked list comes back export-ready in APA 7, MLA 9, Harvard, IEEE, Chicago and Vancouver, plus a PDF, CSV or BibTeX report of the findings."
+        }
+      ]
+    },
+    {
+      "id": "credit-packs",
+      "title": "One-time credit packs",
+      "body": "Checking is paid by pack, not by subscription: each pack is a one-time purchase of references that never expire and stack with any pack you buy later.",
+      "items": [
+        {
+          "title": "Per-pack differences",
+          "body": "The bigger packs are the same check at a lower per-reference price: Starter suits one thesis or one submission, Standard covers a full academic year of papers and revisions, Pro handles a lab group or a journal issue."
+        },
+        {
+          "title": "No cap inside a check",
+          "body": "A pack removes the 25-reference and 3-checks-a-day limits of the free tool: a 300-entry thesis list is checked as one job."
+        },
+        {
+          "title": "A price no smaller than stated",
+          "body": "Prices are one-time charges shown at checkout before you pay; there is no renewal, no trial conversion and no recurring billing behind a pack."
+        }
+      ],
+      "table": {
+        "caption": "Credit packs — one-time purchase, never expire",
+        "columns": [
+          "Pack",
+          "Price",
+          "References checked",
+          "Price per reference"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Starter",
+              "$9.99 once",
+              "2,000",
+              "$0.005"
+            ],
+            "status": "working",
+            "recordKey": "pack-starter",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Standard",
+              "$19.99 once",
+              "8,000",
+              "$0.0025"
+            ],
+            "status": "working",
+            "recordKey": "pack-standard",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Pro",
+              "$49.99 once",
+              "40,000",
+              "$0.00125"
+            ],
+            "status": "working",
+            "recordKey": "pack-pro",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "result-states",
+      "title": "What a result looks like",
+      "body": "Each entry comes back in one of four states, with the evidence link next to it. There is no vague score to interpret.",
+      "items": [
+        {
+          "title": "Found",
+          "body": "The entry matches a real publication in the database, and the link goes to its record so you can confirm it is the right paper, not a near-titled one."
+        },
+        {
+          "title": "Details mismatch",
+          "body": "A publication exists but the entry's year, journal or author spelling disagrees with the record — the classic typo that survives every manual read."
+        },
+        {
+          "title": "Not found",
+          "body": "No publication matches the entry. Some are preprints or grey literature; the ones that match nothing anywhere are the citations an AI writing tool invented, and this is where they surface."
+        },
+        {
+          "title": "Retracted",
+          "body": "The matched paper was retracted. The entry is flagged with the retraction record so you can replace it before submission, not after the reviewer's email."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Three entries from one pasted list, checked, and what each result told the writer.",
+      "steps": [
+        {
+          "title": "Entry 1 — details mismatch",
+          "body": "\"Nguyen, T. (2021). Sleep quality in shift workers. Journal of Occupational Health, 63(4).\" The check finds the paper but the record shows volume 62: the year was right, the volume was a typo, and the corrected entry is returned ready to paste."
+        },
+        {
+          "title": "Entry 2 — retracted",
+          "body": "\"Kowalski & Adeyemi (2018)\" matches a real paper — one that was retracted in 2022 following a data-integrity investigation. The retracted-reference flag appears with the retraction notice linked, and the writer picks a replacement source before submitting."
+        },
+        {
+          "title": "Entry 3 — not found",
+          "body": "\"Silva, M., et al. (2023), Proceedings of the 14th International Conference on Digital Health Systems\" matches nothing in Crossref, OpenAlex, PubMed or arXiv. No such proceedings volume exists; the citation traces back to a sentence an AI drafting tool produced, and the writer replaces it with a verifiable source."
+        }
+      ]
+    },
+    {
+      "id": "who-its-for",
+      "title": "Who uses it",
+      "body": "The check is built for the submission window, when every reference has to hold up at once and there is no time to verify each one by hand.",
+      "items": [
+        {
+          "title": "Graduate students",
+          "body": "A thesis or dissertation reference list runs to hundreds of entries accumulated over years; one pass before the final deposit catches the entries copied wrong in year two."
+        },
+        {
+          "title": "Researchers before submission",
+          "body": "Journals return manuscripts for citation errors that cost weeks; checking the list first removes the most mechanical round of revisions."
+        },
+        {
+          "title": "Medical and technical writers",
+          "body": "Regulatory and clinical documents cite hundreds of sources under strict citation formats, and a retracted study in a medical manuscript is a compliance problem, not a style one."
+        },
+        {
+          "title": "Editors and reviewers",
+          "body": "A manuscript's reference list can be checked against its in-text citations before review, so the discussion is about the science rather than the bibliography."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it does and does not do",
+      "body": "The tool is a citation checker, and it is honest about the boundary.",
+      "items": [
+        {
+          "title": "A reference checker, not a plagiarism checker",
+          "body": "It verifies that your citations are real, accurate and consistent. It does not compare your text against other people's work for overlap."
+        },
+        {
+          "title": "Free parsing, paid verification",
+          "body": "The free run splits and corrects your reference list on your device. Verification against the databases is what a credit pack pays for: each entry in the check is a real query against the databases, and the pack covers it."
+        },
+        {
+          "title": "Where each part runs",
+          "body": "The free parse runs in your browser and your file is never uploaded. A pack purchase sends the entries you choose to check to the site's server and back; the data handling is set out in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "No writing, no reordering, no suggestions of what to cite",
+          "body": "It does not draft, paraphrase or recommend literature. It checks the list you already have."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Check your list now",
+      "body": "Paste your reference list above and see every entry parsed and corrected — free, with no sign-up."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use the reference checker?",
+      "answer": "No. The first screen runs with no sign-up: paste or upload your reference list and the parsed entries appear immediately. Signing in only happens if you buy a credit pack, so your credits can be kept and reused."
+    },
+    {
+      "question": "What happens to the file I upload?",
+      "answer": "Free — the split and parse run in your own browser and the file is not uploaded. When a purchased check runs, the entries you submit go to the site's server for the database queries and are used only for that request."
+    },
+    {
+      "question": "Do the credits expire?",
+      "answer": "No. A pack is a one-time purchase and its references stay on your account until you use them, across devices. If you buy another pack later, the credits add together."
+    },
+    {
+      "question": "What if a result looks wrong?",
+      "answer": "Every result carries a link to the database record it matched, so the first step is to follow the DOI and compare. If the check itself is wrong — a real paper reported as not found, for instance — write to us through the contact page with the entry and what you expected, and it will be corrected."
+    },
+    {
+      "question": "Can I get a refund on a pack?",
+      "answer": "Yes, under the terms set out on the refund policy page. Packs are one-time purchases with no renewal, so there is no subscription to cancel; unused credits can simply be kept for your next submission."
+    },
+    {
+      "question": "Which citation formats can the output use?",
+      "answer": "The checked list exports in APA 7, MLA 9, Harvard, IEEE, Chicago and Vancouver, and the findings report comes as PDF, CSV or BibTeX. Pick the format your journal or department requires."
+    },
+    {
+      "question": "Is this a plagiarism checker?",
+      "answer": "No. It checks citations: that each reference is a real publication, correctly cited, not retracted, and consistent with your in-text citations. It does not compare your manuscript's text against published work."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Reference Checker — Verify Citations Free, No Sign-Up",
+        "url": "https://referencechecker.app/",
+        "description": "Free reference checker: paste or upload a reference list and see every entry parsed and corrected before you check it. Credit packs from $9.99 unlock the full publication check."
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Reference Checker",
+        "url": "https://referencechecker.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Starter",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "category": "one-time"
+          },
+          {
+            "@type": "Offer",
+            "name": "Standard",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "category": "one-time"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "49.99",
+            "priceCurrency": "USD",
+            "category": "one-time"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use the reference checker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The first screen runs with no sign-up: paste or upload your reference list and the parsed entries appear immediately. Signing in only happens if you buy a credit pack, so your credits can be kept and reused."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to the file I upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free — the split and parse run in your own browser and the file is not uploaded. When a purchased check runs, the entries you submit go to the site's server for the database queries and are used only for that request."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the credits expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A pack is a one-time purchase and its references stay on your account until you use them, across devices. If you buy another pack later, the credits add together."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a result looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every result carries a link to the database record it matched, so the first step is to follow the DOI and compare. If the check itself is wrong — a real paper reported as not found, for instance — write to us through the contact page with the entry and what you expected, and it will be corrected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund on a pack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, under the terms set out on the refund policy page. Packs are one-time purchases with no renewal, so there is no subscription to cancel; unused credits can simply be kept for your next submission."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which citation formats can the output use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The checked list exports in APA 7, MLA 9, Harvard, IEEE, Chicago and Vancouver, and the findings report comes as PDF, CSV or BibTeX. Pick the format your journal or department requires."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this a plagiarism checker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It checks citations: that each reference is a real publication, correctly cited, not retracted, and consistent with your in-text citations. It does not compare your manuscript's text against published work."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Terms of Service — Reference Checker",
+  "description": "The terms for using Reference Checker: what the tool does, what it does not guarantee, how credits work, and acceptable use.",
+  "h1": "Terms of Service",
+  "heroText": "The rules for using Reference Checker.",
+  "ctas": [
+    {
+      "label": "Check citations free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "Reference Checker is a citation checker: it parses reference lists, matches in-text citations against the list, checks entries against public scholarly databases, and reformats entries. It is a checking aid, not a guarantee that your reference list is complete, correct or acceptable to any journal, publisher or institution."
+    },
+    {
+      "id": "credits",
+      "title": "Credits and payment",
+      "body": "Credit packs are one-time purchases whose references never expire. Prices are on the [pricing page](/pricing/), refunds on the [refund policy](/refund/). We may refuse or cancel a purchase where payment fails or use looks abusive."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool on material you have the right to process, and do not try to disrupt the service or extract data from it at scale. The service is provided as is, without warranties; our liability to you is limited to what you paid us."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Service",
+    "url": "https://referencechecker.app/terms/"
+  }
+}
