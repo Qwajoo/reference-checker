@@ -116,6 +116,7 @@ async function verifyWebhookSignature(env, bodyString, headerValue) {
   const timestamp = parts.t;
   const sig = parts.v1;
   if (!timestamp || !sig) return false;
+  try {
   const pem = env.PAYMENT_MODE === "production" ? WAFFO_PROD_PUBLIC_KEY : WAFFO_TEST_PUBLIC_KEY;
   const message = `${timestamp}.${bodyString}`;
   const key = await crypto.subtle.importKey(
@@ -124,6 +125,10 @@ async function verifyWebhookSignature(env, bodyString, headerValue) {
   );
   const sigBytes = Uint8Array.from(atob(sig), (c) => c.charCodeAt(0));
   return crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sigBytes, new TextEncoder().encode(message));
+  } catch {
+  // Malformed signature or unusable key is an invalid signature, never a crash.
+  return false;
+  }
 }
 
 function cleanTag(value, re) {

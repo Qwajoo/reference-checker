@@ -67,8 +67,8 @@ export default function PricingPage() {
                     <p className="rc-plan-body"><Copy text={item.body} /></p>
                     {tier ? (
                       <>
-                        <span className="ss-primary rc-plan-cta" data-soon aria-disabled="true">Coming soon</span>
-                        <span className="rc-plan-soon-strong">Checkout not open yet — nothing can be bought today.</span>
+                        <a className="ss-primary rc-plan-cta" href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier} rel="nofollow">Buy {name} pack</a>
+                        <p className="rc-plan-soon-strong">One-time payment at checkout — no renewal, no trial conversion and no recurring billing.</p>
                       </>
                     ) : (
                       <Link className="ss-secondary rc-plan-cta" href="/#ref-split-tool">Start free</Link>
