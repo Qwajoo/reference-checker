@@ -1090,6 +1090,7 @@
     }
   ],
   "footerNote": "Reference Checker is an independent site run by its owner and is not affiliated with Crossref, OpenAlex, PubMed or arXiv. Credit packs are one-time purchases and never expire.",
+  "contactEmail": "hello@referencechecker.app",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1098,6 +1099,7 @@
       "live_payment_keys"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-NJJ749SSCH",
     "plausible": {
