@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import siteConfigJson from "@/lib/site-config.json";
+import { AccountArea } from "@/components/AccountArea";
 
 export type SiteConfig = typeof siteConfigJson;
 
@@ -42,6 +43,7 @@ export function SiteHeader({ config, currentPath }: HeaderProps) {
         </nav>
         <div className="ss-header-actions">
           <Link href="/#ref-split-tool" className="ss-secondary rc-header-cta">Check references</Link>
+          <AccountArea />
         </div>
       </div>
     </header>

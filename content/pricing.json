@@ -118,7 +118,7 @@
     {
       "id": "trust",
       "title": "Payment",
-      "body": "Once checkout opens, payments will be handled by Waffo, a verified card processor, and your card details will never reach this site. Every pack is a one-time payment and credits never expire. Until checkout opens, the free on-device checker needs no payment and no sign-up."
+      "body": "Payments are handled by Waffo, a verified card processor, and your card details will never reach this site. Every pack is a one-time payment and credits never expire. The free on-device checker needs no payment and no sign-up."
     }
   ],
   "schema": {
