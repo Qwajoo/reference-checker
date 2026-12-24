@@ -50,6 +50,12 @@ textarea:disabled,input:disabled,select:disabled{background:#E4EBE7;color:#4A5A5
 input[type="range"]{accent-color:#0B6B58;min-height:44px;}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #0B6B58;outline-offset:2px;}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+/* Before anything is entered the check step waits as a quiet outline, never the
+ * loudest thing on screen; the input step (paste area, choose-file action)
+ * leads. Once text or a file is in, the check button takes its primary look. */
+button.rc-primary[aria-disabled="true"]{background:var(--surface);color:var(--text-quiet);border:1.5px solid #9DB8B0;opacity:1;cursor:not-allowed;}
+button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
+.ss-drop .ss-file{border-color:var(--accent);color:#0B4A3D;font-weight:700;}
 /* Chrome: skip link, header, footer */
 .rc-skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:10px 16px;border-radius:0 0 var(--radius-inner) 0;z-index:50;font-weight:600;}
 .rc-skip:focus-visible{left:0;}
