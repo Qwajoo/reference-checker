@@ -15,7 +15,8 @@ _(none yet)_
 - 2026-12-23 · No dedicated Vancouver style SEO page — Vancouver is supported in the tool's citation-style selector only. — why: Owner decision in PRD v1.1 planning: vancouver style SERP is university library guides and Wikipedia, low buyer intent; tool selector support only. (from dijiang:turn_6140f8e0cb6147bbb605)
 
 ## Product decisions
-_(none yet)_
+- 2026-12-24 · Site is free-first again: /pricing/ credit packs render a non-interactive "Coming soon — checkout not open yet" line (no Buy anchors into /api/pay/checkout), and home/pricing/privacy copy says checkout opens later. Super — why: QA B1 commerce:free-first-residue on /pricing/ (2026-12-24 repair): buy links present while the approved launch state is free-first; owner approved contract declaration + live keys for the later go-live only. (from run_acf6dffc-d89)
+- 2026-12-24 · Waffo checkout is live (owner-approved): Buy anchors hit /api/pay/checkout?plan=pack-starter|pack-researcher|pack-pro; Waffo API returns create.data.data.{sessionId,checkoutUrl} (no .checkoutSession, no .id/.url); wrangl — why: Turn 5-6 debug: checkout 503 came from misparsed Waffo response fields; fixed redirect to waffo.checkoutUrl and order ref waffo.sessionId. (from run_412c5c2e-de1)
 
 ## Open issues
 - 2026-12-23 · 首页草稿已存在且已静态自检通过；未实际渲染（owner 浏览器额度 owner_browser_unavailable:daily_allowance_spent），下一环节需先渲染验证首屏再建站。 — why: render_draft 在回合 1 与回合 2 均因浏览器额度失败；草稿与契约一致但未经浏览器实测（折叠、对比度、320px 布局）。 (from run_196d5119-4af-design)
