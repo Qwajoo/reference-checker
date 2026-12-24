@@ -83,6 +83,7 @@ button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
 .rc-page-head h1{font-size:var(--text-display,var(--step-4,34px));line-height:1.15;margin:0;}
 /* Home first screen */
 .rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:900px;}
+.rc-home-hint{max-width:80ch;margin:0;padding:0 24px;font-size:16px;color:var(--text-quiet);}
 .rc-home-intro{max-width:78ch;margin:8px 0 0;padding:0 24px;font-size:17px;}
 /* Tool extras */
 .rc-tabs{display:flex;gap:8px;margin-bottom:0;}

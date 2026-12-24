@@ -2,6 +2,7 @@
   "title": "Reference Checker — Verify Citations Free, No Sign-Up",
   "description": "Free reference checker: paste or upload a reference list and see every entry parsed and corrected before you check it. Credit packs from $9.99 unlock the full publication check.",
   "h1": "Reference checker: check citations before you submit",
+  "hint": "Paste your list or upload a file and check references free — no sign-up.",
   "updated": "2026-12-29",
   "heroText": "Paste a reference list, or upload a PDF, DOCX, BibTeX or TXT file, and this reference checker splits it into individual entries you can correct on screen — free, with no sign-up, right in your browser. When you are ready for the full publication check, a one-time credit pack verifies every entry against Crossref, OpenAlex, PubMed and arXiv, flags [retracted references](/pricing/), matches in-text citations against the list, and hands back a corrected file in six citation formats.",
   "ctas": [
@@ -14,6 +15,50 @@
       "label": "See credit packs from $9.99",
       "href": "/pricing/",
       "primary": false
+    }
+  ],
+  "answers": [
+    {
+      "id": "what-it-checks",
+      "title": "What a reference checker checks (direct answer)",
+      "body": "A reference checker online reads each entry in your list and verifies the references against the scholarly databases, so the direct answer is: it checks that every citation names a real publication and that the details around it are right. Concretely, each entry is checked for:",
+      "items": [
+        {
+          "title": "That the publication exists",
+          "body": "The entry is matched against Crossref and OpenAlex (plus PubMed for biomedical sources and arXiv for preprints), so a citation to a paper that was never published — the hallmark of an AI-hallucinated reference — is caught on the spot."
+        },
+        {
+          "title": "That the details match the record",
+          "body": "Year, volume, journal and author spelling are compared with the database record, so the small typos that survive every manual read are flagged with the correct value next to them."
+        },
+        {
+          "title": "That the paper has not been retracted",
+          "body": "A retracted study is flagged with its retraction notice linked, before it reaches a reviewer."
+        },
+        {
+          "title": "That the list and the text agree",
+          "body": "In-text citations are read against the reference list, so a citation with no entry — and an entry nothing ever cites — are both reported."
+        }
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "How to check references in three steps",
+      "body": "You can check references in the tool at the top of this page in three steps, free and with no sign-up:",
+      "steps": [
+        {
+          "title": "Give it the list",
+          "body": "[Paste your reference list into the tool](#ref-split-tool), or upload a PDF, DOCX, BibTeX or TXT file. Numbered, bulleted and semi-structured lists all split cleanly."
+        },
+        {
+          "title": "Review what the parser read",
+          "body": "Every entry is shown with its authors, year, title and source. Fix anything that came across wrong — a broken title, a swapped author order — before anything else runs."
+        },
+        {
+          "title": "Verify the entries and take the result away",
+          "body": "Each entry is checked against Crossref, OpenAlex, PubMed and arXiv and comes back with its verdict and evidence link, and the corrected list is ready to paste back or export, so you can verify references before you submit. [What the full check covers](#full-check) is set out below."
+        }
+      ]
     }
   ],
   "sections": [

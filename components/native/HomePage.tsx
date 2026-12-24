@@ -49,8 +49,10 @@ const data = content as unknown as {
   title: string;
   description: string;
   h1: string;
+  hint?: string;
   updated?: string;
   heroText?: string;
+  answers?: HomeSection[];
   sections?: HomeSection[];
   faq?: { question: string; answer: string }[];
   schema?: unknown;
@@ -63,6 +65,7 @@ export default function HomePage() {
       <main id="main">
         <div className="ss-container rc-home-hero">
           <h1 className="rc-home-h1">{data.h1}</h1>
+          {data.hint ? <p className="rc-home-hint">{data.hint}</p> : null}
         </div>
         <RefSplit strings={uiStringsFor("en")} />
         {data.heroText ? (
@@ -73,6 +76,31 @@ export default function HomePage() {
             ) : null}
           </div>
         ) : null}
+
+        {(data.answers ?? []).map((section) => (
+          <Section key={section.id} id={section.id} title={section.title}>
+            {section.body ? <p><Copy text={section.body} /></p> : null}
+            {section.steps?.length ? (
+              <Points
+                ordered
+                items={section.steps.map((step, i) => ({
+                  key: step.title ?? String(i),
+                  title: <span><span className="rc-step-n" aria-hidden="true">{i + 1}</span>{step.title}</span>,
+                  text: <Copy text={step.body ?? ""} />,
+                }))}
+              />
+            ) : null}
+            {section.items?.length ? (
+              <Points
+                items={section.items.map((item, i) => ({
+                  key: item.title ?? String(i),
+                  title: item.title,
+                  text: <Copy text={item.body ?? ""} />,
+                }))}
+              />
+            ) : null}
+          </Section>
+        ))}
 
         <details className="rc-depth">
           <summary>Full detail — what the check covers, how a result reads, a worked example, who uses it, limits</summary>
