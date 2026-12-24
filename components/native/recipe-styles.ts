@@ -78,15 +78,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #0B
 .rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:900px;}
 .rc-home-intro{max-width:78ch;margin:8px 0 0;padding:0 24px;font-size:17px;}
 /* Tool extras */
-.rc-tabs{display:flex;gap:8px;margin-bottom:12px;}
+.rc-tabs{display:flex;gap:8px;margin-bottom:0;}
 .rc-tab{background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:999px;min-height:40px;padding:8px 18px;font-size:15px;font-weight:600;cursor:pointer;}
 .rc-tab:hover{border-color:var(--accent);}
 .rc-tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .rc-source{width:100%;min-height:180px;resize:vertical;font-family:inherit;font-size:16px;line-height:1.5;}
 .rc-count{font-size:15px;color:var(--text-quiet);margin-top:8px;}
 .rc-lead-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.rc-privacy{font-size:13px;color:var(--text-quiet);margin-top:8px;}
-.rc-error{background:#F5DCDC;color:#7C1D1D;border-radius:var(--radius-inner);padding:10px 14px;font-size:15px;margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.rc-privacy{font-size:13px;color:var(--text-quiet);margin-top:0;}
+/* The tool's controls stack with one visible gap, desktop and mobile alike
+ * (same pattern the kit draws for a hero tool): one column, one token. */
+.rc-root .ss-tool{display:flex;flex-direction:column;align-items:stretch;gap:var(--ss-related,14px);}
+.rc-root .ss-tool > * {margin-block:0;}
+.rc-error{background:#F5DCDC;color:#7C1D1D;border-radius:var(--radius-inner);padding:10px 14px;font-size:15px;margin-top:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
 .rc-ledger{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
 .rc-entry{position:relative;border:1px solid var(--line);border-radius:var(--radius-inner);padding:10px;background:var(--surface);}
 .rc-entry textarea{width:100%;min-height:64px;font-size:15px;}
