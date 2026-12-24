@@ -25,7 +25,7 @@ const data = content as unknown as PricingData;
 
 const TIER_IDS: Record<string, string> = {
   Starter: "pack-starter",
-  Researcher: "pack-researcher",
+  Researcher: "pack-standard",
   Pro: "pack-pro",
 };
 

@@ -6,7 +6,7 @@ import { json, getSession, getCredits, addCredits, grantOrderOnce, randomId, ori
 
 export const TIERS = [
   { id: "pack-starter", name: "Starter Pack", credits: 2000, price: 9.99 },
-  { id: "pack-researcher", name: "Researcher Pack", credits: 8000, price: 19.99, recommended: true },
+  { id: "pack-standard", name: "Researcher Pack", credits: 8000, price: 19.99, recommended: true },
   { id: "pack-pro", name: "Pro Pack", credits: 40000, price: 49.99 },
 ];
 
@@ -71,9 +71,7 @@ async function waffoGraphQL(env, query, variables) {
 }
 
 function tierById(id) {
-  // "pack-standard" is the tier id the Waffo product metadata carries (pre-1.1
-  // name); the site's pages link pack-researcher — both are the same pack.
-  return TIERS.find((t) => t.id === id || (id === "pack-standard" && t.id === "pack-researcher")) || null;
+  return TIERS.find((t) => t.id === id) || null;
 }
 
 // Waffo product id per tier, from wrangler.toml vars; the tier's canonical id,
@@ -81,7 +79,6 @@ function tierById(id) {
 function productIdFor(env, tier) {
   return (
     env[`WAFFO_PRODUCT_${tier.id.toUpperCase().replace(/-/g, "_")}`] ||
-    (tier.id === "pack-researcher" ? env.WAFFO_PRODUCT_PACK_STANDARD : "") ||
     ""
   );
 }
