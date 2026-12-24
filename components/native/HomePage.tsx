@@ -35,9 +35,15 @@ function Copy({ text }: { text: string }) {
 }
 
 type Item = { title?: string; body?: string };
-type HomeSection = { id: string; title: string; body?: string; items?: Item[] };
+type HomeTable = {
+  caption?: string;
+  columns?: string[];
+  rows?: { cells?: string[] }[];
+};
+type HomeSection = { id: string; title: string; body?: string; items?: Item[]; steps?: Item[]; table?: HomeTable };
 
 const CHIP_ORDER = ["verdict-found", "verdict-mismatch", "verdict-notfound", "verdict-retracted"];
+const EXAMPLE_CHIPS = ["verdict-mismatch", "verdict-retracted", "verdict-notfound"];
 
 const data = content as unknown as {
   title: string;
@@ -66,6 +72,33 @@ export default function HomePage() {
 
         {(data.sections ?? []).map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            {section.steps?.length ? (
+              <Points
+                ordered
+                items={section.steps.map((step, i) => ({
+                  key: step.title ?? String(i),
+                  title: <span><span className="rc-step-n" aria-hidden="true">{i + 1}</span>{step.title}</span>,
+                  text: step.body,
+                }))}
+              />
+            ) : null}
+            {section.id === "worked-example" ? (
+              <figure className="rc-example-figure">
+                <figcaption className="rc-smallprint">A checked list, as the result view shows it — three of the sample entries:</figcaption>
+                <ul className="rc-example-list">
+                  {[
+                    { chip: EXAMPLE_CHIPS[0], line: "Nakamura T, et al. (2019). J Clin Periodontol. doi:10.1111/jcpe.13012" },
+                    { chip: EXAMPLE_CHIPS[1], line: "Vasquez L, et al. (2011). Invest New Drugs. doi:10.1007/s10637-010-9580-0" },
+                    { chip: EXAMPLE_CHIPS[2], line: "Okafor C, et al. (2023). Brit J Oral Surg. — no matching record" },
+                  ].map((row, i) => (
+                    <li key={i} className="rc-example-row">
+                      <span className={`verdict-chip ${row.chip}`}>{row.chip === "verdict-mismatch" ? "Mismatch" : row.chip === "verdict-retracted" ? "Retracted" : "Not found"}</span>
+                      <code className="rc-example-ref">{row.line}</code>
+                    </li>
+                  ))}
+                </ul>
+              </figure>
+            ) : null}
             {section.items?.length ? (
               <Points
                 items={section.items.map((item, i) => ({
@@ -76,6 +109,19 @@ export default function HomePage() {
                   text: item.body,
                 }))}
               />
+            ) : null}
+            {section.table ? (
+              <figure className="rc-example-figure">
+                <table className="ss-table rc-pack-table">
+                  <caption>{section.table.caption}</caption>
+                  <thead><tr>{section.table.columns?.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                  <tbody>{section.table.rows?.map((row, i) => (
+                    <tr key={i}>{row.cells?.map((cell, j) => (
+                      j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>
+                    ))}</tr>
+                  ))}</tbody>
+                </table>
+              </figure>
             ) : null}
           </Section>
         ))}

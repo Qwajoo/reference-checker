@@ -1,5 +1,5 @@
 {
-  "title": "Reference Checker \u2014 Verify Citations Free, No Sign-Up",
+  "title": "Reference Checker — Verify Citations Free, No Sign-Up",
   "description": "Paste or upload your reference list and check every citation against Crossref, OpenAlex, PubMed and arXiv. Four-state results with evidence links, retraction and hallucinated-citation flags.",
   "brandName": "Reference Checker",
   "domain": "referencechecker.app",
@@ -9,7 +9,7 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Reference Checker \u2014 Verify Citations Free, No Sign-Up",
+      "title": "Reference Checker — Verify Citations Free, No Sign-Up",
       "description": "Free reference checker: paste or upload a reference list and see every entry parsed and corrected before you check it. Credit packs from $9.99 unlock the full publication check.",
       "index": true,
       "canonical": "/",
@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Reference Checker Pricing \u2014 One-Time Credit Packs, Never Expire",
+      "title": "Reference Checker Pricing — One-Time Credit Packs, Never Expire",
       "description": "One-time credit packs for the Reference Checker citation checker: pay once, cloud references never expire. The free reference checker runs on your device with no sign-up.",
       "index": true,
       "canonical": "/pricing/",
@@ -104,7 +104,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy \u2014 Reference Checker",
+      "title": "Privacy Policy — Reference Checker",
       "description": "How Reference Checker handles your files and data: the free check runs on your device and uploads nothing; cloud checks send references to our server to run.",
       "index": true,
       "canonical": "/privacy/",
@@ -132,7 +132,7 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Service \u2014 Reference Checker",
+      "title": "Terms of Service — Reference Checker",
       "description": "The terms for using Reference Checker: what the tool does, what it does not guarantee, how credits work, and acceptable use.",
       "index": true,
       "canonical": "/terms/",
@@ -160,11 +160,11 @@
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookie Notice \u2014 Reference Checker",
+      "title": "Cookie Notice — Reference Checker",
       "description": "The cookies Reference Checker uses and why: what stays in your browser after the free check and what the site sets for sign-in and payment.",
       "index": false,
       "canonical": "/cookies/",
-      "navLabel": "Cookie Notice \u2014 Reference Checker",
+      "navLabel": "Cookie Notice — Reference Checker",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "publicExposure": true,
@@ -187,11 +187,11 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refund Policy \u2014 Reference Checker",
+      "title": "Refund Policy — Reference Checker",
       "description": "Reference Checker's refund policy for credit packs: request a refund through the contact page within 14 days and unused packs are refunded in full.",
       "index": false,
       "canonical": "/refund/",
-      "navLabel": "Refund Policy \u2014 Reference Checker",
+      "navLabel": "Refund Policy — Reference Checker",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "publicExposure": true,
@@ -308,7 +308,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "Every entry earns its verdict.",
-      "lede": "Paste your reference list and see each entry parsed and ready to check against Crossref, OpenAlex, PubMed and arXiv \u2014 free, no sign-up."
+      "lede": "Paste your reference list and see each entry parsed and ready to check against Crossref, OpenAlex, PubMed and arXiv — free, no sign-up."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -758,7 +758,7 @@
       ],
       "states": {
         "idle": "The form waits with empty fields and a clear send button.",
-        "working": "The send button shows \"Sending\u2026\".",
+        "working": "The send button shows \"Sending…\".",
         "success": "A success line confirms the message was sent.",
         "error": "An error line names what to fix or retry.",
         "empty": "Empty fields; required marks visible."
@@ -804,7 +804,7 @@
       ],
       "output": {
         "label": "Parsed entries",
-        "description": "A numbered ledger of editable entry rows \u2014 one row per reference \u2014 each with the parsed text ready for correction, plus the entry count."
+        "description": "A numbered ledger of editable entry rows — one row per reference — each with the parsed text ready for correction, plus the entry count."
       },
       "acceptance": [
         {
@@ -885,14 +885,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1102,10 +1094,16 @@
     }
   ],
   "footerNote": "Reference Checker is an independent site run by its owner and is not affiliated with Crossref, OpenAlex, PubMed or arXiv. Credit packs are one-time purchases and never expire.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ]
+  },
   "analyticsTags": {
-    "ga4": {
-      "id": "G-NJJ749SSCH"
-    },
+    "ga4": "G-NJJ749SSCH",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "referencechecker.app"

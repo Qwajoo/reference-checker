@@ -80,46 +80,48 @@ async function inflate(bytes: Uint8Array): Promise<string> {
   return await new Response(stream).text();
 }
 
+/* Real PDF text extraction with pdf.js (handles Flate streams, object
+ * streams, subset fonts and hex strings the operator sweep cannot read). */
+type PdfjsModule = typeof import("pdfjs-dist");
+let pdfjsPromise: Promise<PdfjsModule> | null = null;
+async function loadPdfjs(): Promise<PdfjsModule> {
+  pdfjsPromise ??= import("pdfjs-dist").then((pdfjs) => {
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+      "../../node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
+      import.meta.url
+    ).toString();
+    return pdfjs;
+  });
+  return pdfjsPromise;
+}
+
 async function pdfText(buf: ArrayBuffer): Promise<string> {
-  const bytes = new Uint8Array(buf);
-  const latin = new TextDecoder("latin1").decode(bytes);
-  const chunks: string[] = [];
-  const re = /\b(BT|ET)\b/g;
-  let et = -1;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(latin))) {
-    if (m[1] === "BT") et = m.index;
-    else if (et >= 0) {
-      chunks.push(latin.slice(et, m.index));
-      et = -1;
+  const pdfjs = await loadPdfjs();
+  const doc = await pdfjs.getDocument({
+    data: new Uint8Array(buf),
+    cMapUrl: "/pdfjs/cmaps/",
+    cMapPacked: true,
+    standardFontDataUrl: "/pdfjs/standard_fonts/",
+    wasmUrl: "/pdfjs/wasm/",
+  }).promise;
+  try {
+    const pages = Math.min(doc.numPages, 80);
+    const parts: string[] = [];
+    for (let i = 1; i <= pages; i++) {
+      const page = await doc.getPage(i);
+      const content = await page.getTextContent();
+      let line = "";
+      for (const item of content.items) {
+        if ("str" in item) {
+          line += item.str + (item.hasEOL ? "\n" : " ");
+        }
+      }
+      parts.push(line);
     }
+    return parts.join("\n").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+  } finally {
+    void doc.cleanup();
   }
-  const parts: string[] = [];
-  for (const chunk of chunks) {
-    const strings = [...chunk.matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj|\[((?:[^\][\\]|\\.)*)\]\s*TJ/g)].map((r) =>
-      r[1] ?? (r[2] ?? "").replace(/><(?=([^>]*\)\s*Tj|\]\s*TJ))/g, "")
-    ).join(" ");
-    parts.push(strings.replace(/\\([()\\])/g, "$1"));
-  }
-  // Flate-compressed page streams the latin1 sweep missed.
-  if (parts.join(" ").trim().length < 40) {
-    let idx = 0;
-    while (true) {
-      const start = latin.indexOf("stream\r\n", idx) >= 0 ? latin.indexOf("stream\r\n", idx) + 8 : latin.indexOf("stream\n", idx) + 7;
-      if (start < 7) break;
-      const end = latin.indexOf("endstream", start);
-      if (end < 0) break;
-      idx = end + 9;
-      try {
-        const raw = await inflate(bytes.subarray(start, end));
-        const strings = [...raw.matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj|\[((?:[^\][\\]|\\.)*)\]\s*TJ/g)]
-          .map((r) => r[1] ?? (r[2] ?? "").replace(/(<\s*\)|>\s*Tj)/g, " "))
-          .join(" ");
-        parts.push(strings.replace(/\\([()\\])/g, "$1"));
-      } catch { /* not a flate stream */ }
-    }
-  }
-  return parts.join("\n").replace(/\s*\n\s*/g, "\n");
 }
 
 async function docxText(buf: ArrayBuffer): Promise<string> {

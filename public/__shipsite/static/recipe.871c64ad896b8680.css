@@ -1,4 +1,4 @@
-root{
+:root{
   --background:#F1F4F2;
   --surface:#FFFFFF;
   --surface-alt:#E4EBE7;
@@ -76,7 +76,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #0B
 .rc-tabs{display:flex;gap:8px;margin-bottom:12px;}
 .rc-tab{background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:999px;min-height:40px;padding:8px 18px;font-size:15px;font-weight:600;cursor:pointer;}
 .rc-tab:hover{border-color:var(--accent);}
-.rc-tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.rc-tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .rc-source{width:100%;min-height:180px;resize:vertical;font-family:inherit;font-size:16px;line-height:1.5;}
 .rc-count{font-size:15px;color:var(--text-quiet);margin-top:8px;}
 .rc-lead-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}
@@ -92,3 +92,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #0B
 .rc-unlock-cta:hover{background:#095A4B;}
 .rc-unlock-note{font-size:13px;color:var(--text);background:var(--surface);border-radius:var(--radius-inner);padding:2px 8px;}
 .rc-progress{margin-top:10px;font-size:15px;color:var(--text-quiet);}
+/* Home mid-page anchors: worked example, steps, credit-packs table */
+.rc-step-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-right:10px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;}
+.rc-example-figure{margin:20px 0 0;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;}
+.rc-example-figure figcaption{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--text-quiet);}
+.rc-example-list{list-style:none;margin:0;padding:8px 16px;display:grid;gap:10px;}
+.rc-example-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.rc-example-ref{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:14px;color:var(--text-quiet);word-break:break-word;}
+.rc-pack-table{width:100%;border-collapse:collapse;font-size:15px;}
+.rc-pack-table caption{caption-side:top;text-align:left;padding:10px 16px;color:var(--text-quiet);}
+.rc-pack-table th,.rc-pack-table td{padding:10px 16px;border-top:1px solid var(--line);text-align:left;vertical-align:top;}
+.rc-pack-table thead th{border-top:0;background:var(--surface-alt);font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;}
+/* One vertical rhythm and one prose measure across reading sections */
+main .ss-section{max-width:80ch;}
+main .ss-section + .ss-section{margin-top:var(--space-section,72px);}
