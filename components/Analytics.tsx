@@ -8,17 +8,21 @@ import siteConfig from "@/lib/site-config.json";
 import AnalyticsTags from "@/components/AnalyticsTags";
 
 type Tags = {
-  ga4?: { id?: string } | null;
+  ga4?: string | { id?: string } | null;
   plausible?: { src?: string; domain?: string } | null;
 };
+
+const ga4Id = (tags: Tags["ga4"]): string | null =>
+  typeof tags === "string" ? tags : tags?.id ?? null;
 
 export default function Analytics() {
   const tags = (siteConfig as typeof siteConfig & { analyticsTags?: Tags })
     .analyticsTags;
-  if (!tags?.ga4?.id && !tags?.plausible?.src) return null;
+  const ga4 = ga4Id(tags?.ga4);
+  if (!ga4 && !tags?.plausible?.src) return null;
   return (
     <AnalyticsTags
-      ga4Id={tags.ga4?.id ?? null}
+      ga4Id={ga4}
       plausible={tags.plausible ?? null}
     />
   );

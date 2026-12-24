@@ -1,0 +1,61 @@
+// POST /api/_site/events — the measurement sink for the page's event kit
+// (lib/shipsite-events.ts). One row per event, no dedupe, no cleanup: a
+// 90-day purge needs its own owner authorization and is never a side effect
+// of an insert.
+const ALLOWED_EVENTS = new Set([
+  "task_start",
+  "task_complete",
+  "task_error",
+  "export",
+  "cta_click",
+  "purchase",
+  "allowance_exhausted",
+  "page_view",
+]);
+
+const MAX_NAME = 64;
+const MAX_PATH = 512;
+const MAX_PROPS = 4096;
+const MAX_SID = 64;
+
+function eventId() {
+  const hex = [...crypto.getRandomValues(new Uint8Array(8))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  return `evt_${hex}`;
+}
+
+const clean = (value, max) => {
+  if (typeof value !== "string") return null;
+  const trimmed = value.slice(0, max);
+  return trimmed.length ? trimmed : null;
+};
+
+// Always 2xx: measurement must never surface an error to a visitor, even
+// when no database is bound yet.
+export function handleEvents(request, env) {
+  return (async () => {
+    try {
+      if (!env.DB) return new Response(null, { status: 202 });
+      const body = await request.json();
+      const name = clean(body?.name, MAX_NAME);
+      if (!name || !ALLOWED_EVENTS.has(name)) {
+        return Response.json({ error: "bad_event" }, { status: 400 });
+      }
+      const path = clean(body?.path, MAX_PATH);
+      const sid = clean(body?.sid, MAX_SID);
+      let props = null;
+      if (body?.props != null) {
+        props = JSON.stringify(body.props).slice(0, MAX_PROPS);
+      }
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+      )
+        .bind(eventId(), name, path, props, Date.now(), sid)
+        .run();
+      return new Response(null, { status: 204 });
+    } catch {
+      return Response.json({ error: "bad_request" }, { status: 400 });
+    }
+  })();
+}

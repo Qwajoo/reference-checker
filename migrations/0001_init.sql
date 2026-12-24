@@ -36,11 +36,12 @@ CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   created_at INTEGER
 );
 CREATE TABLE IF NOT EXISTS shipsite_events (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   path TEXT,
   props TEXT,
-  sid TEXT,
-  created_at INTEGER NOT NULL
+  occurred_at INTEGER NOT NULL,
+  sid TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_events_name ON shipsite_events(name);
+CREATE INDEX IF NOT EXISTS idx_events_occurred ON shipsite_events(occurred_at);
