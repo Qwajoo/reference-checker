@@ -179,16 +179,27 @@ export async function handlePay(pathname, request, env) {
     if (shipsiteOffer) metadata.shipsite_offer = shipsiteOffer;
     if (shipsiteMoment) metadata.shipsite_moment = shipsiteMoment;
 
-    const create = await waffoPost(env, "/v1/actions/checkout/create-session", {
+    // When the tier has no Waffo product binding, create the session with the
+    // tier's own amount instead of sending an empty productId.
+    const productId = env[`WAFFO_PRODUCT_${tier.id}`] || "";
+    const createBody = {
       storeId: env.WAFFO_STORE_ID,
-      productId: env[`WAFFO_PRODUCT_${tier.id}`] || "",
       currency: "USD",
       successUrl,
       metadata,
       expiresInSeconds: 1800,
-    }, orderId);
+    };
+    if (productId) {
+      createBody.productId = productId;
+    } else {
+      createBody.priceInfo = { amount: tier.price, currency: "USD" };
+    }
+    const create = await waffoPost(env, "/v1/actions/checkout/create-session", createBody, orderId);
     if (!create.ok || !create.data?.data?.checkoutSession?.url) {
-      return json({ error: "checkout_failed", detail: "checkout_error" }, 502);
+      // Full provider detail goes to server logs only; the visitor gets a
+      // friendly redirect back to the pricing page.
+      console.error("waffo checkout create failed", JSON.stringify(create.data || {}));
+      return Response.redirect(`${origin}/pricing/?checkout=error`, 302);
     }
     const waffo = create.data.data.checkoutSession;
     await env.DB.prepare(
