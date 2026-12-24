@@ -1,0 +1,173 @@
+{
+  "title": "Reference Checker Pricing — One-Time Credit Packs, Never Expire",
+  "description": "One-time credit packs for the Reference Checker citation checker: pay once, cloud references never expire. The free reference checker runs on your device with no sign-up.",
+  "h1": "Pricing — one-time credit packs that never expire",
+  "heroText": "Reference Checker checks citations two ways. The free reference checker runs on your own device; the paid packs unlock cloud checks that send every reference against Crossref, PubMed, arXiv and OpenAlex. You buy a pack once, the references never expire, and there is no subscription.",
+  "ctas": [
+    {
+      "label": "Check citations free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Write to us about a pack",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Credit packs",
+      "body": "Pick the pack that matches the size of your list. Every pack is a single payment, and the credits sit in your account until you use them.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "On-device checking: reference list parsing, in-text citations matched against the list, and format checks. No sign-up, no count, nothing uploaded."
+        },
+        {
+          "title": "Starter — $9.99 once",
+          "body": "2,000 cloud references for a single payment, never expiring. About $0.50 per 100 references. Suits one set of thesis references or one submitted article."
+        },
+        {
+          "title": "Standard — $19.99 once",
+          "body": "8,000 cloud references for a single payment, never expiring. About $0.25 per 100 references. Suits a long thesis or several papers."
+        },
+        {
+          "title": "Pro — $49.99 once",
+          "body": "40,000 cloud references for a single payment, never expiring. About $0.12 per 100 references. Suits editors and writers who check lists for a living."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the packs",
+      "body": "One row per difference between the packs.",
+      "table": {
+        "caption": "Pack differences",
+        "columns": [
+          "Free",
+          "Starter",
+          "Standard",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9.99 once",
+              "$19.99 once",
+              "$49.99 once"
+            ],
+            "status": "working",
+            "recordKey": "pack-price",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Cloud references",
+              "0",
+              "2,000",
+              "8,000",
+              "40,000"
+            ],
+            "status": "working",
+            "recordKey": "pack-quota",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Credits expire",
+              "—",
+              "never",
+              "never",
+              "never"
+            ],
+            "status": "working",
+            "recordKey": "pack-expiry",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Renews",
+              "—",
+              "no",
+              "no",
+              "no"
+            ],
+            "status": "working",
+            "recordKey": "pack-renewal",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Hallucinated-citation flags with real replacements",
+              "device checks only",
+              "yes",
+              "yes",
+              "yes"
+            ],
+            "status": "working",
+            "recordKey": "pack-hallucination",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers on paying, expiring and refunds."
+    },
+    {
+      "id": "trust",
+      "title": "Payment",
+      "body": "Payments are handled by a verified card processor, and your card details never reach this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Reference Checker",
+            "item": "https://referencechecker.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://referencechecker.app/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do the credits expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A pack is a one-time purchase and its cloud references stay valid until you use them, whether that takes a week or two years."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does anything renew automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no subscription and no auto-renewal. When a pack runs out, you choose whether to buy another."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

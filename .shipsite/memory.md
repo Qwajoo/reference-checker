@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+- 2026-12-23 · No dedicated Vancouver style SEO page — Vancouver is supported in the tool's citation-style selector only. — why: Owner decision in PRD v1.1 planning: vancouver style SERP is university library guides and Wikipedia, low buyer intent; tool selector support only. (from dijiang:turn_6140f8e0cb6147bbb605)
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+- 2026-12-23 · 首页草稿已存在且已静态自检通过；未实际渲染（owner 浏览器额度 owner_browser_unavailable:daily_allowance_spent），下一环节需先渲染验证首屏再建站。 — why: render_draft 在回合 1 与回合 2 均因浏览器额度失败；草稿与契约一致但未经浏览器实测（折叠、对比度、320px 布局）。 (from run_196d5119-4af-design)
+
+## Lessons
+_(none yet)_

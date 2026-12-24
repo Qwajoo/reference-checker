@@ -1,0 +1,292 @@
+// Payments for Reference Checker on Waffo (one-time credit packs, USD, never expire).
+// Thin client over Waffo's signed REST/GraphQL API (same signature scheme the
+// store script uses: RSA-SHA256 over POST\n<path>\n<timestamp>\n<sha256(body)>).
+// Runs in the Workers runtime with Web Crypto only (no node:crypto).
+import { json, getSession, getCredits, addCredits, grantOrderOnce, randomId, originOf } from "./db.mjs";
+
+export const TIERS = [
+  { id: "pack-starter", name: "Starter Pack", credits: 2000, price: 9.99 },
+  { id: "pack-standard", name: "Researcher Pack", credits: 8000, price: 19.99, recommended: true },
+  { id: "pack-pro", name: "Editor Pack", credits: 40000, price: 49.99 },
+];
+
+const WAFFO_BASE = "https://api.waffo.ai";
+
+function pemToBuffer(pem) {
+  const body = pem.replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, "");
+  const raw = atob(body);
+  const buf = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
+  return buf.buffer;
+}
+
+async function signRequest(method, path, timestamp, bodyString, privateKeyPem) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(bodyString));
+  const digestB64 = btoa(String.fromCharCode(...new Uint8Array(digest)));
+  const message = `${method}\n${path}\n${timestamp}\n${digestB64}`;
+  const key = await crypto.subtle.importKey(
+    "pkcs8", pemToBuffer(privateKeyPem),
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]
+  );
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(message));
+  return btoa(String.fromCharCode(...new Uint8Array(sig)));
+}
+
+async function waffoPost(env, path, body, idempotencyKey) {
+  const merchant = env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID;
+  const key = env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY;
+  const timestamp = Date.now().toString();
+  const bodyString = JSON.stringify(body);
+  const signature = await signRequest("POST", path, timestamp, bodyString, key);
+  const headers = {
+    "Content-Type": "application/json",
+    "x-merchant-id": merchant,
+    "x-timestamp": timestamp,
+    "x-signature": signature,
+  };
+  if (idempotencyKey) headers["x-idempotency-key"] = idempotencyKey;
+  const res = await fetch(WAFFO_BASE + path, { method: "POST", headers, body: bodyString });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+
+async function waffoGraphQL(env, query, variables) {
+  const merchant = env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID;
+  const key = env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY;
+  const timestamp = Date.now().toString();
+  const bodyString = JSON.stringify({ query, variables: variables ?? {} });
+  const signature = await signRequest("POST", "/v1/graphql", timestamp, bodyString, key);
+  const res = await fetch(WAFFO_BASE + "/v1/graphql", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-merchant-id": merchant,
+      "x-timestamp": timestamp,
+      "x-signature": signature,
+    },
+    body: bodyString,
+  });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+
+function tierById(id) {
+  return TIERS.find((t) => t.id === id) || null;
+}
+
+// Waffo webhook payload signature: the X-Waffo-Signature header carries
+// "t.<timestamp>,v1.<base64 sig>" — RSA-SHA256 over "<timestamp>.<body>" with
+// Waffo's environment public key.
+const WAFFO_TEST_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxnmRY6yMMA3lVqmAU6ZG
+b1sjL/+r/z6E+ZjkXaDAKiqOhk9rpazni0bNsGXwmftTPk9jy2wn+j6JHODD/WH/
+SCnSfvKkLIjy4Hk7BuCgB174C0ydan7J+KgXLkOwgCAxxB68t2tezldwo74ZpXgn
+F49opzMvQ9prEwIAWOE+kV9iK6gx/AckSMtHIHpUesoPDkldpmFHlB2qpf1vsFTZ
+5kD6DmGl+2GIVK01aChy2lk8pLv0yUMu18v44sLkO5M44TkGPJD9qG09wrvVG2wp
+OTVCn1n5P8P+HRLcgzbUB3OlZVfdFurn6EZwtyL4ZD9kdkQ4EZE/9inKcp3c1h4
+xwIDAQAB
+-----END PUBLIC KEY-----`;
+
+const WAFFO_PROD_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz+xApdTIb4ua+DgZKQ54
+iBsD82ybyhGCLRETONW4Jgbb3A8DUM1LqBk6r/CmTOCHqLalTQHNigvP3R5zkDNX
+iRJz6gA4MJ/+8K0+mnEE2RISQzN+Qu65TNd6svb+INm/kMaftY4uIXr6y6kchtTJ
+dwnQhcKdAL2v7h7IFnkVelQsKxDdb2PqX8xX/qwd01iXvMcpCCaXovUwZsxH2QN5
+ZKBTseJivbhUeyJCco4fdUyxOMHe2ybCVhyvim2uxAl1nkvL5L8RCWMCAV55LLo0
+9OhmLahz/DYNu13YLVP6dvIT09ZFBYU6Owj1NxdinTynlJCFS9VYwBgmftosSE1U
+dwIDAQAB
+-----END PUBLIC KEY-----`;
+
+async function verifyWebhookSignature(env, bodyString, headerValue) {
+  if (!headerValue) return false;
+  const parts = {};
+  for (const seg of headerValue.split(",")) {
+    const [k, ...rest] = seg.trim().split(".");
+    parts[k] = rest.join(".");
+  }
+  const timestamp = parts.t;
+  const sig = parts.v1;
+  if (!timestamp || !sig) return false;
+  const pem = env.PAYMENT_MODE === "production" ? WAFFO_PROD_PUBLIC_KEY : WAFFO_TEST_PUBLIC_KEY;
+  const message = `${timestamp}.${bodyString}`;
+  const key = await crypto.subtle.importKey(
+    "spki", pemToBuffer(pem),
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
+  );
+  const sigBytes = Uint8Array.from(atob(sig), (c) => c.charCodeAt(0));
+  return crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sigBytes, new TextEncoder().encode(message));
+}
+
+function cleanTag(value, re) {
+  return typeof value === "string" && re.test(value) ? value : undefined;
+}
+
+export async function handlePay(pathname, request, env) {
+  const sub = pathname.slice("/api/pay".length) || "/";
+
+  // Plan catalog: what each tier buys, straight from the pricing contract.
+  if (sub === "/plan" && request.method === "GET") {
+    const project = env.SHIPSITE_PROJECT_ID || "";
+    const keysBound = Boolean((env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID) && (env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY));
+    return json({
+      provider: "waffo",
+      keysBound,
+      mode: env.PAYMENT_MODE === "production" ? "live" : "test",
+      project,
+      currency: "USD",
+      period: "one-time",
+      free: { checksPerDay: 3, refsPerCheck: 25, credits: 0 },
+      entryOffer: { id: "pack-starter", tierId: "pack-starter", button: "Get 2,000 credits — $9.99", terms: "One-time payment. Credits never expire.", href: "/api/pay/checkout?plan=pack-starter" },
+      tiers: TIERS.map((t) => ({
+        id: t.id,
+        name: t.name,
+        credits: t.credits,
+        price: t.price,
+        recommended: Boolean(t.recommended),
+        checkout: `/api/pay/checkout?plan=${t.id}`,
+      })),
+    });
+  }
+
+  if (sub === "/status" && request.method === "GET") {
+    const ready = Boolean((env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID) && (env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY));
+    return json({ keysBound: ready, mode: env.PAYMENT_MODE === "production" ? "live" : "test", project: env.SHIPSITE_PROJECT_ID || "" });
+  }
+
+  // Checkout: creates a Waffo one-time order and redirects to its hosted page.
+  if (sub === "/checkout" && request.method === "GET") {
+    const url = new URL(request.url);
+    const tier = tierById(url.searchParams.get("plan") || "");
+    if (!tier) return json({ error: "invalid_plan" }, 400);
+    const keysBound = Boolean((env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID) && (env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY));
+    if (!keysBound) return json({ error: "payments_not_connected" }, 503);
+
+    const session = await getSession(request, env);
+    // Funnel tags from the page's checkout links, kept only when short and plain.
+    const shipsiteRef = cleanTag(url.searchParams.get("sfr"), /^[0-9a-f]{16}$/);
+    const shipsiteOffer = cleanTag(url.searchParams.get("offer"), /^[a-z0-9][a-z0-9_.-]{0,39}$/);
+    const shipsiteMoment = cleanTag(url.searchParams.get("moment"), /^(wait|limit|result|export|return|page)$/);
+
+    const origin = originOf(request);
+    const successUrl = `${origin}/api/pay/return`;
+    const orderId = randomId("rco");
+    const metadata = {
+      shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
+      shipsite_plan: tier.id,
+      shipsite_order_id: orderId,
+    };
+    if (shipsiteRef) metadata.shipsite_ref = shipsiteRef;
+    if (shipsiteOffer) metadata.shipsite_offer = shipsiteOffer;
+    if (shipsiteMoment) metadata.shipsite_moment = shipsiteMoment;
+
+    const create = await waffoPost(env, "/v1/actions/checkout/create-session", {
+      storeId: env.WAFFO_STORE_ID,
+      productId: env[`WAFFO_PRODUCT_${tier.id}`] || "",
+      currency: "USD",
+      successUrl,
+      metadata,
+      expiresInSeconds: 1800,
+    }, orderId);
+    if (!create.ok || !create.data?.data?.checkoutSession?.url) {
+      return json({ error: "checkout_failed", detail: "checkout_error" }, 502);
+    }
+    const waffo = create.data.data.checkoutSession;
+    await env.DB.prepare(
+      "INSERT INTO orders (id, google_sub, plan, amount_usd, currency, status, provider, provider_order_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    )
+      .bind(
+        orderId,
+        session?.google_sub ?? null,
+        tier.id,
+        tier.price,
+        "USD",
+        "pending",
+        "waffo",
+        waffo.id || null,
+        Date.now()
+      )
+      .run();
+    return Response.redirect(waffo.url, 302);
+  }
+
+  // Return from Waffo: retrieve the original checkout server-side before granting.
+  if (sub === "/return" && request.method === "GET") {
+    const url = new URL(request.url);
+    const sessionId = url.searchParams.get("session") || url.searchParams.get("checkout_session") || url.searchParams.get("order") || "";
+    const origin = originOf(request);
+    if (!sessionId) return Response.redirect(`${origin}/?payment=missing`, 302);
+    const row = await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ? OR id = ?").bind(sessionId, sessionId).first();
+    if (!row) return Response.redirect(`${origin}/?payment=unknown`, 302);
+    if (row.status === "paid") return Response.redirect(`${origin}/?payment=done&credits=1`, 302);
+    // Ask Waffo for the order's current status before granting anything.
+    const q = await waffoGraphQL(
+      env,
+      `query ($id: String!) { store { onetimeOrder(id: $id) { id status } } }`,
+      { id: row.provider_order_id || row.id }
+    );
+    const order = q.data?.data?.store?.onetimeOrder;
+    const status = String(order?.status || "").toLowerCase();
+    if (status !== "paid" && status !== "completed" && status !== "succeeded") {
+      return Response.redirect(`${origin}/?payment=pending`, 302);
+    }
+    const tier = tierById(row.plan);
+    const granted = await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
+    return Response.redirect(`${origin}/?payment=${granted ? "done" : "settled"}&credits=1`, 302);
+  }
+
+  // Webhook: the source of truth for purchase and refund events.
+  if (sub === "/webhook" && request.method === "POST") {
+    const bodyString = await request.text();
+    const sig = request.headers.get("x-waffo-signature") || request.headers.get("X-Waffo-Signature") || "";
+    const valid = await verifyWebhookSignature(env, bodyString, sig);
+    if (!valid) return json({ error: "invalid_signature" }, 400);
+    let event;
+    try { event = JSON.parse(bodyString); } catch { return json({ error: "invalid_body" }, 400); }
+    const type = String(event?.type || event?.eventType || "");
+    const order = event?.data?.order ?? event?.data ?? {};
+    const providerOrderId = order?.id || order?.orderId || null;
+    const metadata = order?.metadata || {};
+    const projectId = metadata.shipsite_project_id || "";
+    if (projectId && projectId !== (env.SHIPSITE_PROJECT_ID || "")) {
+      return json({ ok: true, ignored: "other_project" });
+    }
+    const localOrderId = metadata.shipsite_order_id || null;
+    if (type.includes("payment") && type.includes("success")) {
+      const row = localOrderId
+        ? await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(localOrderId).first()
+        : providerOrderId
+          ? await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ?").bind(providerOrderId).first()
+          : null;
+      if (!row) return json({ ok: true, ignored: "unknown_order" });
+      const tier = tierById(row.plan);
+      await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
+      return json({ ok: true });
+    }
+    if (type.includes("refund")) {
+      // Refunds are reviewed by hand against the refund id; nothing is granted.
+      await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'")
+        .bind(localOrderId || "").run().catch(() => {});
+      return json({ ok: true });
+    }
+    return json({ ok: true, ignored: type || "unhandled" });
+  }
+
+  // Portal: signed-in buyers manage their pack history through Waffo's customer
+  // portal when a buyer identity exists; otherwise the balance API covers it.
+  if (sub === "/portal" && request.method === "GET") {
+    const session = await getSession(request, env);
+    if (!session) return json({ error: "unauthorized" }, 401);
+    const origin = originOf(request);
+    const create = await waffoPost(env, "/v1/actions/checkout/create-session", {
+      storeId: env.WAFFO_STORE_ID,
+      buyerIdentity: session.google_sub,
+      portal: true,
+    }).catch(() => null);
+    if (create?.ok && create.data?.data?.checkoutSession?.url) {
+      return Response.redirect(create.data.data.checkoutSession.url, 302);
+    }
+    return Response.redirect(`${origin}/pricing/?portal=unavailable`, 302);
+  }
+
+  return json({ error: "not_found" }, 404);
+}

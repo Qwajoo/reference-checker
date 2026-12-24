@@ -1,0 +1,16 @@
+{
+  "name": "Reference Checker",
+  "short_name": "Reference Checker",
+  "description": "Paste or upload your reference list and check every citation against Crossref, OpenAlex, PubMed and arXiv. Four-state results with evidence links, retraction and hallucinated-citation flags.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f1f4f2",
+  "theme_color": "#f1f4f2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Contact Reference Checker",
+  "description": "Write to the Reference Checker team through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact Reference Checker",
+  "heroText": "Reference Checker is an independent site run by its owner. The message form below reaches that owner directly, and every message is read.",
+  "ctas": [
+    {
+      "label": "Check citations free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Anything about the tool or your purchase is welcome: a checked reference that looks wrong, a citation format or source database that is missing, a billing question about a credit pack, or a privacy request about data you sent us."
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The more you paste in, the faster we can act.",
+      "steps": [
+        {
+          "title": "For a wrong result",
+          "body": "Include the reference exactly as you entered it and the result you expected, so we can reproduce the check."
+        },
+        {
+          "title": "For a billing question",
+          "body": "Include roughly when you paid and which pack, so your purchase can be found."
+        },
+        {
+          "title": "For a privacy request",
+          "body": "Say what you sent and when, and whether you want it deleted or a copy of it."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot write or rewrite your manuscript, judge whether a citation is academically appropriate for your argument, or advise on publication strategy. The tool checks references; the scholarly judgment stays with you and your supervisor or editor."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Reference Checker",
+    "url": "https://referencechecker.app/contact/"
+  }
+}
