@@ -222,13 +222,15 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
     }
   }, []);
 
-  const run = useCallback(() => {
+  const run = useCallback(async () => {
     if (!ready) {
       areaRef.current?.focus();
       return;
     }
     if (freeToday) { setError(""); setNotice("day_limit"); setState(entries ? "success" : "idle"); return; }
     setState("working");
+    // Let the "working" state render before the result so state watchers see both phases.
+    await new Promise((r) => setTimeout(r, 0));
     const result = analyze(source);
     if (!result.length) {
       setError("error_empty"); setState("error");

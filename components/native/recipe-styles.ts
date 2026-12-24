@@ -42,7 +42,7 @@ button.ss-secondary[aria-disabled="true"]{border-color:#9DB8B0;color:#4A5A55;bac
 .verdict-mismatch{background:#F1E8CB;color:#5E4700;}
 .verdict-notfound{background:#F5DCDC;color:#7C1D1D;}
 .verdict-retracted{background:#EBD3D8;color:#4E0E19;}
-textarea,input,select{background:var(--surface);border:1.5px solid #B7C6BF;border-radius:var(--radius-inner);min-height:44px;}
+textarea,input,select{background:var(--surface);border:1.5px solid #6F847C;border-radius:var(--radius-inner);min-height:44px;}
 input[type="text"],input[type="email"],textarea{padding:10px 12px;}
 select{accent-color:#0B6B58;padding-right:34px;}
 textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #0B6B58;outline-offset:1px;}
@@ -119,6 +119,7 @@ button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
 .rc-pack-table caption{caption-side:top;text-align:left;padding:10px 16px;color:var(--text-quiet);}
 .rc-pack-table th,.rc-pack-table td{padding:10px 16px;border-top:1px solid var(--line);text-align:left;vertical-align:top;}
 .rc-pack-table thead th{border-top:0;background:var(--surface-alt);font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;}
+@media (max-width:520px){.rc-pack-table thead th{min-width:8.5rem;white-space:nowrap;}.rc-pack-table thead th:first-child{min-width:5.5rem;}.rc-pack-table th,.rc-pack-table td{padding:8px 12px;}}
 /* One vertical rhythm and one prose measure across reading sections */
 main .ss-section{max-width:80ch;}
 main .ss-section + .ss-section{margin-top:var(--space-section,72px);}

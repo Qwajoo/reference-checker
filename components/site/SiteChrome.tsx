@@ -19,6 +19,7 @@ export function SiteHeader({ config, currentPath }: HeaderProps) {
   const here = currentPath ?? pathname ?? "/";
   return (
     <header className="ss-header">
+      <a className="rc-skip" href="#main">Skip to main content</a>
       <div className="ss-header-row">
         <Link href="/" className="ss-brand" aria-label={`${config.brandName ?? "Reference Checker"} home`}>
           {config.brandLogo ? (

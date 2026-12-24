@@ -49,6 +49,7 @@ const data = content as unknown as {
   title: string;
   description: string;
   h1: string;
+  updated?: string;
   heroText?: string;
   sections?: HomeSection[];
   faq?: { question: string; answer: string }[];
@@ -67,6 +68,9 @@ export default function HomePage() {
         {data.heroText ? (
           <div className="ss-container">
             <p className="rc-home-intro"><Copy text={data.heroText} /></p>
+            {data.updated ? (
+              <p className="rc-smallprint rc-updated">Last updated: <time dateTime={data.updated}>{data.updated}</time></p>
+            ) : null}
           </div>
         ) : null}
 
@@ -114,6 +118,7 @@ export default function HomePage() {
             ) : null}
             {section.table ? (
               <figure className="rc-example-figure">
+                <div className="ss-scroll">
                 <table className="ss-table rc-pack-table">
                   <caption>{section.table.caption}</caption>
                   <thead><tr>{section.table.columns?.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
@@ -123,6 +128,7 @@ export default function HomePage() {
                     ))}</tr>
                   ))}</tbody>
                 </table>
+                </div>
               </figure>
             ) : null}
           </Section>

@@ -2,6 +2,7 @@
   "title": "Reference Checker — Verify Citations Free, No Sign-Up",
   "description": "Free reference checker: paste or upload a reference list and see every entry parsed and corrected before you check it. Credit packs from $9.99 unlock the full publication check.",
   "h1": "Reference checker: check citations before you submit",
+  "updated": "2026-12-29",
   "heroText": "Paste a reference list, or upload a PDF, DOCX, BibTeX or TXT file, and this reference checker splits it into individual entries you can correct on screen — free, with no sign-up, right in your browser. When you are ready for the full publication check, a one-time credit pack verifies every entry against Crossref, OpenAlex, PubMed and arXiv, flags [retracted references](/pricing/), matches in-text citations against the list, and hands back a corrected file in six citation formats.",
   "ctas": [
     {
@@ -89,7 +90,7 @@
         },
         {
           "title": "A corrected file, in your citation formats",
-          "body": "The checked list comes back export-ready in APA 7, MLA 9, Harvard, IEEE, Chicago and Vancouver, plus a PDF, CSV or BibTeX report of the findings."
+          "body": "The checked list comes back export-ready in your required citation format, plus a PDF, CSV or BibTeX report of the findings — the full list of supported formats is in the questions below."
         }
       ]
     },
@@ -233,7 +234,7 @@
         },
         {
           "title": "Where each part runs",
-          "body": "The free parse runs in your browser and your file is never uploaded. A pack purchase sends the entries you choose to check to the site's server and back; the data handling is set out in the [privacy policy](/privacy/)."
+          "body": "The free parse stays on your device, as noted above. A pack purchase sends the entries you choose to check to the site's server and back; the data handling is set out in the [privacy policy](/privacy/)."
         },
         {
           "title": "No writing, no reordering, no suggestions of what to cite",
