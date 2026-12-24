@@ -70,6 +70,8 @@ export default function HomePage() {
           </div>
         ) : null}
 
+        <details className="rc-depth">
+          <summary>Full detail — what the check covers, how a result reads, a worked example, who uses it, limits</summary>
         {(data.sections ?? []).map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             {section.steps?.length ? (
@@ -125,6 +127,7 @@ export default function HomePage() {
             ) : null}
           </Section>
         ))}
+        </details>
 
         {data.faq?.length ? (
           <Section id="faq" title="Frequently asked questions">

@@ -214,10 +214,6 @@
   ],
   "nav": [
     {
-      "label": "Reference Checker",
-      "href": "/"
-    },
-    {
       "label": "Pricing",
       "href": "/pricing/"
     }

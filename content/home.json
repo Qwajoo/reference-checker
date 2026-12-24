@@ -19,7 +19,7 @@
     {
       "id": "free-tool",
       "title": "What you can do free",
-      "body": "The first screen is the tool, and it works with no account. Its limits are few, and they are stated here rather than discovered mid-task.",
+      "body": "The first screen is the tool, and it works with no account. Its limits are few, and they are stated here rather than discovered mid-task. The depth — what the full publication check covers and who uses it — lives on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "Split any list",
@@ -128,8 +128,7 @@
               "$0.005"
             ],
             "status": "working",
-            "recordKey": "pack-starter",
-            "observedAt": "2026-12-23"
+            "recordKey": "pack-starter"
           },
           {
             "cells": [
@@ -139,8 +138,7 @@
               "$0.0025"
             ],
             "status": "working",
-            "recordKey": "pack-standard",
-            "observedAt": "2026-12-23"
+            "recordKey": "pack-standard"
           },
           {
             "cells": [
@@ -150,11 +148,9 @@
               "$0.00125"
             ],
             "status": "working",
-            "recordKey": "pack-pro",
-            "observedAt": "2026-12-23"
+            "recordKey": "pack-pro"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
+        ]
       }
     },
     {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import content from "@/content/pricing.json";
 import siteConfig from "@/lib/site-config.json";
-import { Closing, Faq, Section } from "@/components/Layout";
+import { Closing, Faq, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Copy } from "@/components/native/copy";
 
@@ -15,6 +15,7 @@ type PricingData = {
     title: string;
     body?: string;
     items?: Item[];
+    steps?: Item[];
     table?: { caption: string; columns: string[]; rows: Row[]; lastCheckedAt?: string };
   }[];
   schema: { "@graph": { "@type": string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] }[] };
@@ -105,6 +106,30 @@ export default function PricingPage() {
             ) : null}
           </Section>
         ) : null}
+
+        {(data.sections.filter((s) => !["plans", "comparison", "faq", "trust"].includes(s.id))).map((section) => (
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            {section.steps?.length ? (
+              <Points
+                ordered
+                items={section.steps.map((step, i) => ({
+                  key: step.title ?? String(i),
+                  title: <span><span className="rc-step-n" aria-hidden="true">{i + 1}</span>{step.title}</span>,
+                  text: step.body,
+                }))}
+              />
+            ) : null}
+            {section.items?.length ? (
+              <Points
+                items={section.items.map((item, i) => ({
+                  key: item.title ?? String(i),
+                  title: item.title,
+                  text: item.body,
+                }))}
+              />
+            ) : null}
+          </Section>
+        ))}
 
         {faq ? (
           <Section id={faq.id} title={faq.title} lead={faq.body}>

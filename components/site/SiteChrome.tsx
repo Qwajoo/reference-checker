@@ -19,15 +19,15 @@ export function SiteHeader({ config, currentPath }: HeaderProps) {
   const here = currentPath ?? pathname ?? "/";
   return (
     <header className="ss-header">
-      <div className="ss-header-in">
+      <div className="ss-header-row">
         <Link href="/" className="ss-brand" aria-label={`${config.brandName ?? "Reference Checker"} home`}>
           {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+            <img className="ss-brand-mark" src={config.brandLogo} alt="" width={28} height={28} />
           ) : null}
           <span>Reference Checker</span>
         </Link>
-        <nav className="ss-nav" aria-label="Main">
+        <nav className="ss-header-nav" aria-label="Main">
           {config.nav.map((link) => {
             const href = hrefOf(link);
             const path = href.replace(/\/$/, "") || "/";
@@ -39,7 +39,9 @@ export function SiteHeader({ config, currentPath }: HeaderProps) {
             );
           })}
         </nav>
-        <Link href="/#ref-split-tool" className="ss-header-cta">Check references</Link>
+        <div className="ss-header-actions">
+          <Link href="/#ref-split-tool" className="ss-secondary rc-header-cta">Check references</Link>
+        </div>
       </div>
     </header>
   );

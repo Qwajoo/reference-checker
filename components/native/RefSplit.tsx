@@ -272,7 +272,7 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
         data-tool-input="source"
         placeholder={t.sourcePlaceholder}
         value={source}
-        rows={tab === "paste" ? 7 : 2}
+        rows={tab === "paste" ? 5 : 2}
         aria-hidden={tab === "upload"}
         tabIndex={tab === "upload" ? -1 : 0}
         onChange={(e) => { setSource(e.target.value); if (error) setError(""); }}
