@@ -59,15 +59,14 @@ export default function PricingPage() {
                     <h2>{name}</h2>
                     <p className="rc-plan-price">{price}</p>
                     <p className="rc-plan-body"><Copy text={item.body} /></p>
-                    {tier ? (
-                      <p className="ss-secondary rc-plan-cta rc-plan-soon">Coming soon — not open for checkout yet</p>
-                    ) : (
+                    {tier ? null : (
                       <Link className="ss-secondary rc-plan-cta" href="/#ref-split-tool">Start free</Link>
                     )}
                   </article>
                 );
               })}
             </div>
+            <p className="ss-secondary rc-plan-soon">Coming soon — not open for checkout yet. Until then the free on-device checker covers reference parsing, in-text matching and format checks with no payment and no sign-up.</p>
           </Section>
         ) : null}
 
