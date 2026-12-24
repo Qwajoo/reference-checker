@@ -66,7 +66,7 @@ export default function PricingPage() {
                     <p className="rc-plan-price">{price}</p>
                     <p className="rc-plan-body"><Copy text={item.body} /></p>
                     {tier ? (
-                      <p className="ss-secondary rc-plan-cta">Coming soon — checkout not open yet</p>
+                      <a className="ss-primary rc-plan-cta" rel="nofollow" href={`/api/pay/checkout?plan=${tier}`}>Buy now — one-time</a>
                     ) : (
                       <Link className="ss-secondary rc-plan-cta" href="/#ref-split-tool">Start free</Link>
                     )}
@@ -74,7 +74,7 @@ export default function PricingPage() {
                 );
               })}
             </div>
-            <p className="ss-secondary rc-plan-soon">Credit packs are coming soon and not yet open for checkout — there is nothing to buy today. Every pack will be a one-time charge — no renewal, no trial conversion and no recurring billing — and its credits will never expire. The free on-device checker stays free, with no payment and no sign-up.</p>
+            <p className="ss-secondary rc-plan-soon">Every pack is a one-time charge — no renewal, no trial conversion and no recurring billing — and its credits will never expire. The free on-device checker stays free, with no payment and no sign-up.</p>
           </Section>
         ) : null}
 
