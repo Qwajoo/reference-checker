@@ -12,6 +12,7 @@ export const recipeStyles: string = `:root{
   --accent:#0B6B58;
   --on-accent:#FFFFFF;
   --band:#142B24;
+  --ss-measure:60ch;
   --on-band:#F1F4F2;
   --verdict-found:#0B6B58;
   --verdict-mismatch:#8A6A00;
@@ -25,14 +26,17 @@ html{background:var(--background);color:var(--text);font-family:'Figtree',ui-san
 h1,h2,h3,.ss-display{font-family:'Lora',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}
 .ss-header{background:var(--band);color:var(--on-band);}
 .ss-header a{color:var(--on-band);}
-button.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-inner);min-height:44px;}
-button.ss-primary:hover{background:#095A4B;}
-button.ss-primary:active{background:#07493C;}
-button.ss-primary[aria-disabled="true"]{background:var(--accent);color:var(--on-accent);opacity:.5;cursor:not-allowed;}
-button.ss-secondary{background:var(--surface);color:var(--text);border:1.5px solid #17272F;border-radius:var(--radius-inner);min-height:44px;}
-button.ss-secondary:hover{background:#E4EBE7;}
-button.ss-secondary:active{background:#D3DDD8;}
-button.ss-secondary[aria-disabled="true"]{border-color:#9DB8B0;color:#4A5A55;background:var(--surface);cursor:not-allowed;}
+/* One button language site-wide, for buttons, links and label-as-button
+ * alike: primary = accent fill, secondary = surface fill with a dark edge,
+ * same radius and height whichever element carries the class. */
+.ss-primary,button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-inner);min-height:44px;}
+a.ss-primary:hover,button.ss-primary:hover{background:#095A4B;}
+a.ss-primary:active,button.ss-primary:active{background:#07493C;}
+.ss-primary[aria-disabled="true"],button.ss-primary[aria-disabled="true"]{background:var(--accent);color:var(--on-accent);opacity:.5;cursor:not-allowed;}
+.ss-secondary,button.ss-secondary{background:var(--surface);color:var(--text);border:1.5px solid #17272F;border-radius:var(--radius-inner);min-height:44px;}
+.ss-secondary:hover,button.ss-secondary:hover{background:#E4EBE7;}
+.ss-secondary:active,button.ss-secondary:active{background:#D3DDD8;}
+.ss-secondary[aria-disabled="true"],button.ss-secondary[aria-disabled="true"]{border-color:#9DB8B0;color:#4A5A55;background:var(--surface);cursor:not-allowed;}
 .ss-drop{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);}
 .ss-drop:hover{border-color:#0B6B58;background:#F7FAF8;}
 .ss-drop:focus-visible{outline:2px solid #0B6B58;outline-offset:2px;}
@@ -122,7 +126,12 @@ button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
 .rc-pack-table th,.rc-pack-table td{padding:10px 16px;border-top:1px solid var(--line);text-align:left;vertical-align:top;}
 .rc-pack-table thead th{border-top:0;background:var(--surface-alt);font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;}
 @media (max-width:520px){.rc-pack-table thead th{min-width:8.5rem;white-space:nowrap;}.rc-pack-table thead th:first-child{min-width:5.5rem;}.rc-pack-table th,.rc-pack-table td{padding:8px 12px;}}
-/* One vertical rhythm and one prose measure across reading sections */
+/* One vertical rhythm and one prose measure across reading sections.
+ * Paragraphs and list items take the measure token (60ch, about 68 characters
+ * a line) so reading text never runs past ~75 characters; wider children such
+ * as tables keep the section's own width. */
 main .ss-section{max-width:80ch;}
+main .ss-section p,main .ss-section li{max-width:var(--ss-measure);}
+.rc-lede{max-width:var(--ss-measure);}
 main .ss-section + .ss-section{margin-top:var(--space-section,72px);}
 `;

@@ -28,7 +28,7 @@ const primary = {
   sampleButton: "Load a sample list",
   primaryLabel: "Check references",
   notReadyLabel: "Add your references first",
-  notReadyHint: "Paste a reference list or upload a file to enable the check.",
+  notReadyHint: "Give the checker a reference list to enable the check.",
   workingLabel: "Checking…",
   freeCostLine: "Free · 0 credits · runs in your browser",
   resultLabel: "Parsed entries",

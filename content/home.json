@@ -4,7 +4,7 @@
   "h1": "Reference checker: check citations before you submit",
   "hint": "Paste your list or upload a file and check references free — no sign-up.",
   "updated": "2026-12-29",
-  "heroText": "Paste a reference list, or upload a PDF, DOCX, BibTeX or TXT file, and this reference checker splits it into individual entries you can correct on screen — free, with no sign-up, right in your browser. When you are ready for the full publication check, a one-time credit pack verifies every entry against Crossref, OpenAlex, PubMed and arXiv, flags [retracted references](/pricing/), matches in-text citations against the list, and hands back a corrected file in six citation formats.",
+  "heroText": "Give the checker the reference list from your manuscript and it splits it into individual entries you can correct on screen — the split and the parse run entirely in your own browser. When you are ready for the full publication check, a one-time credit pack verifies every entry against Crossref, OpenAlex, PubMed and arXiv, flags [retracted references](/pricing/), matches in-text citations against the list, and hands back a corrected file in six citation formats.",
   "ctas": [
     {
       "label": "Check a reference list now",
@@ -58,7 +58,7 @@
       "steps": [
         {
           "title": "Give it the list",
-          "body": "[Paste your reference list into the tool](#ref-split-tool), or upload a PDF, DOCX, BibTeX or TXT file. Numbered, bulleted and semi-structured lists all split cleanly."
+          "body": "Open the [reference checker](#ref-split-tool) and give it your list — numbered, bulleted and semi-structured lists all split cleanly."
         },
         {
           "title": "Review what the parser read",
@@ -101,8 +101,8 @@
       "body": "A check runs in four short steps, and the whole reference list is handled at once. No install and no registration sit between you and the result.",
       "steps": [
         {
-          "title": "Give it the list",
-          "body": "Paste the reference list straight from your manuscript, or upload a PDF, DOCX, BibTeX or TXT file. A partial list works too — one chapter's references can be checked on their own."
+          "title": "Start with your list",
+          "body": "The list comes straight from your manuscript — a partial list works too, and one chapter's references can be checked on their own."
         },
         {
           "title": "Review the parsed entries",
@@ -300,7 +300,7 @@
     {
       "id": "closing",
       "title": "Check your list now",
-      "body": "Paste your reference list above and see every entry parsed and corrected — free, with no sign-up."
+      "body": "Head back to the tool at the top of the page, give it your list, and watch every entry come back parsed, corrected and ready to take away."
     }
   ],
   "faq": [
