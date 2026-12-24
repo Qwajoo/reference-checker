@@ -99,6 +99,44 @@ export async function grantOrderOnce(env, orderId, credits) {
   return true;
 }
 
+// Guest checkout: an opaque visitor id cookie binds a guest's order and credits
+// until they sign in, when mergeGuestOnSignIn migrates both to the Google sub.
+export const GUEST_COOKIE = "rco_guest";
+
+export function guestCookie(value, maxAgeSeconds = 180 * 86400) {
+  return {
+    "Set-Cookie": `${GUEST_COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`,
+  };
+}
+
+export function readGuestId(request) {
+  const m = request.headers.get("Cookie")?.match(new RegExp(`${GUEST_COOKIE}=([^;]+)`));
+  return m && /^[0-9a-f_-]{8,64}$/.test(m[1]) ? m[1] : null;
+}
+
+export async function mergeGuestOnSignIn(env, request, googleSub) {
+  const guestId = readGuestId(request);
+  if (!env.DB || !guestId || !googleSub) return null;
+  const guestKey = `guest:${guestId}`;
+  const moved = await env.DB.prepare(
+    "UPDATE orders SET google_sub = ? WHERE google_sub = ?"
+  ).bind(googleSub, guestKey).run();
+  const credits = await env.DB.prepare(
+    "SELECT credits FROM credit_balance WHERE google_sub = ?"
+  ).bind(guestKey).first();
+  if (credits?.credits) {
+    await addCredits(env, googleSub, credits.credits);
+    await env.DB.prepare("DELETE FROM credit_balance WHERE google_sub = ?").bind(guestKey).run();
+  }
+  return {
+    ordersMoved: moved.meta?.changes || 0,
+    creditsMoved: credits?.credits || 0,
+    clear: {
+      "Set-Cookie": `${GUEST_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
+    },
+  };
+}
+
 export function clientIp(request) {
   return (
     request.headers.get("CF-Connecting-IP") ||

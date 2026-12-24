@@ -2,7 +2,7 @@
 // When GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are not on the Worker yet the
 // feature reports itself as not ready (signInReady: false) and start/callback
 // answer 503 google_not_connected instead of pretending to work.
-import { json, getSession, getCredits, sessionCookie, clearCookie, randomId, originOf } from "./db.mjs";
+import { json, getSession, getCredits, sessionCookie, clearCookie, randomId, originOf, mergeGuestOnSignIn } from "./db.mjs";
 
 const SESSION_DAYS = 30;
 
@@ -77,11 +77,12 @@ export async function handleAuth(pathname, request, env) {
     )
       .bind(sessionId, info.sub, info.email, now, now + SESSION_DAYS * 86400000)
       .run();
+    // Carry the guest's pending orders and credits onto the Google account.
+    const merged = await mergeGuestOnSignIn(env, request, info.sub);
     const target = new URL("/?signin=done", originOf(request)).toString();
-    return new Response(null, {
-      status: 302,
-      headers: { Location: target, ...sessionCookie(sessionId, SESSION_DAYS * 86400) },
-    });
+    const headers = { Location: target, ...sessionCookie(sessionId, SESSION_DAYS * 86400) };
+    if (merged?.clear) headers["Set-Cookie"] = [headers["Set-Cookie"], merged.clear["Set-Cookie"]].join(", ");
+    return new Response(null, { status: 302, headers });
   }
 
   if (sub === "/me" && request.method === "GET") {

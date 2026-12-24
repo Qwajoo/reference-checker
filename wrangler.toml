@@ -21,7 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 SHIPSITE_PROJECT_ID = "prj_5c1b40f1-c7b"
 WAFFO_STORE_ID = "STO_6mCFjO926OcYp3OTNEFWJo"
-NEXT_PUBLIC_SITE_URL = "https://prj-5c1b40f1-c7b-reference-check.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://referencechecker.app"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[d1_databases]]
@@ -51,10 +51,13 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-5c1b40f1-c7b-reference-check.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://referencechecker-app-preview.ltao-litao.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_5c1b40f1-c7b"
 WAFFO_STORE_ID = "STO_6mCFjO926OcYp3OTNEFWJo"
+WAFFO_PRODUCT_pack-starter = "PROD_78bvJubtVq3ABsEd2lRAlv"
+WAFFO_PRODUCT_pack-researcher = "PROD_6MxsTgRE6kyf9YMn2h6JSi"
+WAFFO_PRODUCT_pack-pro = "PROD_1wjHDp8iGTCdJXJafGtW2y"
 PAYMENT_PROVIDER = "Waffo"
 ANALYTICS_GA4_ID = "G-NJJ749SSCH"
 ANALYTICS_PLAUSIBLE_DOMAIN = "referencechecker.app"
@@ -83,10 +86,13 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-5c1b40f1-c7b-reference-check.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://referencechecker.app"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_5c1b40f1-c7b"
 WAFFO_STORE_ID = "STO_6mCFjO926OcYp3OTNEFWJo"
+WAFFO_PRODUCT_pack-starter = "PROD_78bvJubtVq3ABsEd2lRAlv"
+WAFFO_PRODUCT_pack-researcher = "PROD_6MxsTgRE6kyf9YMn2h6JSi"
+WAFFO_PRODUCT_pack-pro = "PROD_1wjHDp8iGTCdJXJafGtW2y"
 PAYMENT_PROVIDER = "Waffo"
 ANALYTICS_GA4_ID = "G-NJJ749SSCH"
 ANALYTICS_PLAUSIBLE_DOMAIN = "referencechecker.app"

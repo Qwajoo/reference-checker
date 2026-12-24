@@ -2,18 +2,21 @@
 // Thin client over Waffo's signed REST/GraphQL API (same signature scheme the
 // store script uses: RSA-SHA256 over POST\n<path>\n<timestamp>\n<sha256(body)>).
 // Runs in the Workers runtime with Web Crypto only (no node:crypto).
-import { json, getSession, getCredits, addCredits, grantOrderOnce, randomId, originOf } from "./db.mjs";
+import { json, getSession, getCredits, addCredits, grantOrderOnce, randomId, originOf, guestCookie, readGuestId } from "./db.mjs";
 
 export const TIERS = [
   { id: "pack-starter", name: "Starter Pack", credits: 2000, price: 9.99 },
   { id: "pack-researcher", name: "Researcher Pack", credits: 8000, price: 19.99, recommended: true },
-  { id: "pack-pro", name: "Editor Pack", credits: 40000, price: 49.99 },
+  { id: "pack-pro", name: "Pro Pack", credits: 40000, price: 49.99 },
 ];
 
 const WAFFO_BASE = "https://api.waffo.ai";
 
 function pemToBuffer(pem) {
-  const body = pem.replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, "");
+  const body = String(pem || "")
+    .replace(/\\n/g, "\n") // a secret saved with literal \n line markers
+    .replace(/-----[A-Z ]+-----/g, "")
+    .replace(/\s+/g, "");
   const raw = atob(body);
   const buf = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
@@ -158,10 +161,25 @@ export async function handlePay(pathname, request, env) {
     const url = new URL(request.url);
     const tier = tierById(url.searchParams.get("plan") || "");
     if (!tier) return json({ error: "invalid_plan" }, 400);
+    // A one-time credit ladder sells one interval only; and a tier whose
+    // provider product is not bound cannot be charged.
+    const period = url.searchParams.get("period") || "one-time";
+    if (period !== "one-time") return json({ error: "wrong_interval" }, 400);
+    if (!env[`WAFFO_PRODUCT_${tier.id}`]) return json({ error: "missing_price" }, 503);
     const keysBound = Boolean((env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID) && (env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY));
     if (!keysBound) return json({ error: "payments_not_connected" }, 503);
 
     const session = await getSession(request, env);
+    // Buyer binding: a signed-in buyer's Google sub, or an opaque guest id that
+    // persists on a cookie so the order and its credits survive until sign-in
+    // (mergeGuestOnSignIn migrates both onto the Google sub).
+    let buyerKey = session?.google_sub || null;
+    let guestId = null;
+    if (!buyerKey) {
+      guestId = readGuestId(request);
+      if (!guestId) guestId = crypto.randomUUID().replace(/-/g, "");
+      buyerKey = `guest:${guestId}`;
+    }
     // Funnel tags from the page's checkout links, kept only when short and plain.
     const shipsiteRef = cleanTag(url.searchParams.get("sfr"), /^[0-9a-f]{16}$/);
     const shipsiteOffer = cleanTag(url.searchParams.get("offer"), /^[a-z0-9][a-z0-9_.-]{0,39}$/);
@@ -184,6 +202,7 @@ export async function handlePay(pathname, request, env) {
       productId: env[`WAFFO_PRODUCT_${tier.id}`] || "",
       currency: "USD",
       successUrl,
+      merchantReference: orderId,
       metadata,
       expiresInSeconds: 1800,
     }, orderId);
@@ -192,21 +211,28 @@ export async function handlePay(pathname, request, env) {
     }
     const waffo = create.data.data.checkoutSession;
     await env.DB.prepare(
-      "INSERT INTO orders (id, google_sub, plan, amount_usd, currency, status, provider, provider_order_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO orders (id, google_sub, plan, tier_id, amount_usd, currency, status, provider, provider_order_id, merchant_reference, project, store_id, period, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     )
       .bind(
         orderId,
-        session?.google_sub ?? null,
+        buyerKey,
+        tier.id,
         tier.id,
         tier.price,
         "USD",
         "pending",
         "waffo",
         waffo.id || null,
+        orderId,
+        env.SHIPSITE_PROJECT_ID || "",
+        env.WAFFO_STORE_ID || "",
+        "one-time",
         Date.now()
       )
       .run();
-    return Response.redirect(waffo.url, 302);
+    const headers = { Location: waffo.url };
+    if (guestId) headers["Set-Cookie"] = guestCookie(guestId);
+    return new Response(null, { status: 302, headers });
   }
 
   // Return from Waffo: retrieve the original checkout server-side before granting.
@@ -217,15 +243,40 @@ export async function handlePay(pathname, request, env) {
     if (!sessionId) return Response.redirect(`${origin}/?payment=missing`, 302);
     const row = await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ? OR id = ?").bind(sessionId, sessionId).first();
     if (!row) return Response.redirect(`${origin}/?payment=unknown`, 302);
+    // Only the buyer (or the guest session that started the checkout) may
+    // return: a session id alone is not an order id, and a wrong buyer stays
+    // ungranted.
+    const viewer = await getSession(request, env);
+    const viewerGuest = readGuestId(request);
+    const viewerKey = viewer?.google_sub || (viewerGuest ? `guest:${viewerGuest}` : null);
+    if (!viewerKey || viewerKey !== row.google_sub) {
+      return Response.redirect(`${origin}/?payment=mismatch`, 302);
+    }
     if (row.status === "paid") return Response.redirect(`${origin}/?payment=done&credits=1`, 302);
-    // Ask Waffo for the order's current status before granting anything.
+    // Ask Waffo for the order's current state and its bindings before granting.
+    // The hosted session must be the exact original checkout for this stored
+    // order: same store, same amount, same currency, same merchant reference.
     const q = await waffoGraphQL(
       env,
-      `query ($id: String!) { store { onetimeOrder(id: $id) { id status } } }`,
+      `query ($id: String!) { store { onetimeOrder(id: $id) { id status priceInfo { amount } currency store { id } metadata } } }`,
       { id: row.provider_order_id || row.id }
     );
     const order = q.data?.data?.store?.onetimeOrder;
     const status = String(order?.status || "").toLowerCase();
+    const metadata = order?.metadata || {};
+    const boundOk =
+      order?.id === (row.provider_order_id || row.id) &&
+      order?.store?.id === env.WAFFO_STORE_ID &&
+      Number(order?.priceInfo?.amount ?? row.amount_usd) === Number(row.amount_usd) &&
+      (!order?.currency || String(order.currency).toUpperCase() === "USD") &&
+      metadata.shipsite_order_id === row.merchant_reference &&
+      metadata.shipsite_project_id === env.SHIPSITE_PROJECT_ID &&
+      metadata.shipsite_tier_id === row.tier_id;
+    if (!boundOk) {
+      // Wrong store, repriced order or a session that does not join to this
+      // order: leave it ungranted.
+      return Response.redirect(`${origin}/?payment=mismatch`, 302);
+    }
     if (status !== "paid" && status !== "completed" && status !== "succeeded") {
       return Response.redirect(`${origin}/?payment=pending`, 302);
     }
@@ -258,14 +309,30 @@ export async function handlePay(pathname, request, env) {
           ? await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ?").bind(providerOrderId).first()
           : null;
       if (!row) return json({ ok: true, ignored: "unknown_order" });
+      // Verify the settled payment and every binding before granting: amount,
+      // currency and the exact order row this store/project issued.
+      const amountOk =
+        typeof order?.priceInfo?.amount !== "number" ||
+        Number(order.priceInfo.amount) === Number(row.amount_usd);
+      const currencyOk =
+        !order?.currency || String(order.currency).toUpperCase() === String(row.currency || "USD").toUpperCase();
+      if (!amountOk || !currencyOk || row.status === "refunded") {
+        return json({ ok: true, ignored: "binding_mismatch" });
+      }
       const tier = tierById(row.plan);
       await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
       return json({ ok: true });
     }
     if (type.includes("refund")) {
       // Refunds are reviewed by hand against the refund id; nothing is granted.
-      await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'")
-        .bind(localOrderId || "").run().catch(() => {});
+      // Find the local order by the stored merchant reference or the provider
+      // order id — never by "last pending row".
+      if (localOrderId || providerOrderId) {
+        await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE (id = ?1 OR provider_order_id = ?2) AND status = 'paid'")
+          .bind(localOrderId || providerOrderId, providerOrderId || localOrderId)
+          .run()
+          .catch(() => {});
+      }
       return json({ ok: true });
     }
     return json({ ok: true, ignored: type || "unhandled" });
