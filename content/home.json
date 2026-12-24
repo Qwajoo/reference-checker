@@ -22,6 +22,16 @@
       "id": "what-it-checks",
       "title": "What a reference checker checks (direct answer)",
       "body": "A reference checker online reads each entry in your list and verifies the references against the scholarly databases, so the direct answer is: it checks that every citation names a real publication and that the details around it are right. Concretely, each entry is checked for:",
+      "table": {
+        "caption": "What each reference is checked against",
+        "columns": ["What the check looks at", "What it catches"],
+        "rows": [
+          { "cells": ["Does the publication exist?", "A citation to a paper that was never published — the hallmark of an AI-hallucinated reference"] },
+          { "cells": ["Is it retracted?", "Retracted references still cited as if valid"] },
+          { "cells": ["Do the details match the record?", "Metadata errors — wrong authors, year, journal or DOI"] },
+          { "cells": ["Does the in-text citation match?", "In-text citations that point at no entry in the list"] }
+        ]
+      },
       "items": [
         {
           "title": "That the publication exists",
@@ -154,7 +164,7 @@
         },
         {
           "title": "A price no smaller than stated",
-          "body": "Credit packs are open for checkout. Prices are one-time charges shown at checkout before you pay — no renewal, no trial conversion and no recurring billing. Credits never expire. The free on-device checker stays free."
+          "body": "Credit packs are coming soon and not yet open for checkout, so no charge occurs before launch. When checkout opens, prices are one-time charges shown at checkout before you pay — no renewal, no trial conversion and no recurring billing. Credits never expire. The free on-device checker stays free."
         }
       ],
       "table": {

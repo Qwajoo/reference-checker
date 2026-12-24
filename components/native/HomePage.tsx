@@ -80,6 +80,21 @@ export default function HomePage() {
         {(data.answers ?? []).map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body ? <p><Copy text={section.body} /></p> : null}
+            {section.table ? (
+              <figure className="rc-example-figure">
+                <div className="ss-scroll">
+                <table className="ss-table rc-pack-table">
+                  <caption>{section.table.caption}</caption>
+                  <thead><tr>{section.table.columns?.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                  <tbody>{section.table.rows?.map((row, i) => (
+                    <tr key={i}>{row.cells?.map((cell, j) => (
+                      j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>
+                    ))}</tr>
+                  ))}</tbody>
+                </table>
+                </div>
+              </figure>
+            ) : null}
             {section.steps?.length ? (
               <Points
                 ordered

@@ -310,7 +310,7 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
           </select>
         </Field>
         <Field label={t.sampleButton} htmlFor="rc-sample">
-          <button id="rc-sample" type="button" data-shipsite-example="" className="ss-secondary rc-sample" onClick={() => { setSource(SAMPLE); setTab("paste"); }}>{t.sampleButton}</button>
+          <button id="rc-sample" type="button" data-shipsite-example="" className="ss-secondary rc-sample" onClick={() => { const sample = SAMPLE; setSource(sample); setTab("paste"); setError(""); setNotice(""); setEntries(analyze(sample)); setState("success"); }}>{t.sampleButton}</button>
         </Field>
       </Fields>
 

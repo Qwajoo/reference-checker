@@ -84,7 +84,8 @@ button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
 /* Home first screen */
 .rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:900px;}
 .rc-home-hint{max-width:80ch;margin:0;padding:0 24px;font-size:16px;color:var(--text-quiet);}
-.rc-home-intro{max-width:78ch;margin:8px 0 0;padding:0 24px;font-size:17px;}
+.rc-home-intro{max-width:70ch;margin:8px 0 0;padding:0 24px;font-size:17px;}
+.rc-plan-soon-strong{display:block;margin-top:6px;font-size:14px;color:var(--text-quiet);}
 /* Tool extras */
 .rc-tabs{display:flex;gap:8px;margin-bottom:0;}
 .rc-tab{background:var(--surface);color:var(--text);border:1.5px solid #17272F;border-radius:999px;min-height:40px;padding:8px 18px;font-size:15px;font-weight:600;cursor:pointer;}

@@ -19,6 +19,7 @@ _(none yet)_
 - 2026-12-24 · Waffo checkout is live (owner-approved): Buy anchors hit /api/pay/checkout?plan=pack-starter|pack-researcher|pack-pro; Waffo API returns create.data.data.{sessionId,checkoutUrl} (no .checkoutSession, no .id/.url); wrangl — why: Turn 5-6 debug: checkout 503 came from misparsed Waffo response fields; fixed redirect to waffo.checkoutUrl and order ref waffo.sessionId. (from run_412c5c2e-de1)
 
 ## Open issues
+- 2026-12-24 · QA keeps finding: commerce:free-first-residue:/pricing/ — this site launches free first (sign-in and payments are not connected yet), but /pricing/ still offers links into the Worker's sign-in or payment routes (/api/pay — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_cfe0346a-2cd-infra-qa)
 - 2026-12-23 · 首页草稿已存在且已静态自检通过；未实际渲染（owner 浏览器额度 owner_browser_unavailable:daily_allowance_spent），下一环节需先渲染验证首屏再建站。 — why: render_draft 在回合 1 与回合 2 均因浏览器额度失败；草稿与契约一致但未经浏览器实测（折叠、对比度、320px 布局）。 (from run_196d5119-4af-design)
 
 ## Lessons
