@@ -24,9 +24,9 @@ type PricingData = {
 const data = content as unknown as PricingData;
 
 const TIER_IDS: Record<string, string> = {
-  Starter: "starter",
-  Standard: "standard",
-  Pro: "pro",
+  Starter: "pack-starter",
+  Researcher: "pack-researcher",
+  Pro: "pack-pro",
 };
 
 export default function PricingPage() {
@@ -54,13 +54,13 @@ export default function PricingPage() {
                 const price = item.title.split(" — ").slice(1).join(" — ");
                 const tier = TIER_IDS[name];
                 return (
-                  <article key={name} className={`rc-plan${name === "Standard" ? " rc-plan-featured" : ""}`}>
-                    {name === "Standard" ? <p className="rc-plan-flag">Recommended</p> : null}
+                  <article key={name} className={`rc-plan${name === "Researcher" ? " rc-plan-featured" : ""}`}>
+                    {name === "Researcher" ? <p className="rc-plan-flag">Recommended</p> : null}
                     <h2>{name}</h2>
                     <p className="rc-plan-price">{price}</p>
                     <p className="rc-plan-body"><Copy text={item.body} /></p>
                     {tier ? (
-                      <p className="rc-plan-coming">Credit packs coming soon</p>
+                      <a className="ss-primary rc-plan-cta" rel="nofollow" href={`/api/pay/checkout?plan=${tier}`}>Buy {name} pack</a>
                     ) : (
                       <Link className="ss-secondary rc-plan-cta" href="/#ref-split-tool">Start free</Link>
                     )}

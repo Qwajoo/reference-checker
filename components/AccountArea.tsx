@@ -207,7 +207,7 @@ function ContinueHere({ here, options, googleReady, words }: {
     let sdk: Identity | undefined;
     const google = () => (window as Window & {google?:{accounts?:{id?:Identity}}}).google?.accounts?.id;
     async function start() {
-      const reply = await fetch("/api/auth/one-tap/nonce", { method:"POST", cache:"no-store", redirect:"error",
+      const reply = await fetch("/api/auth/one-tap/nonce", { method:"POST", cache:"no-store", redirect:"follow",
         headers:{"x-requested-with":"fetch"}, signal:controller.signal });
       if (!reply.ok) return;
       const {nonce} = await reply.json();
@@ -225,7 +225,7 @@ function ContinueHere({ here, options, googleReady, words }: {
         if (!credential || controller.signal.aborted) return;
         try {
           loginStarted();
-          const res = await fetch("/api/auth/one-tap", {method:"POST", redirect:"error", signal:controller.signal,
+          const res = await fetch("/api/auth/one-tap", {method:"POST", redirect:"follow", signal:controller.signal,
             headers:{"content-type":"application/json","x-requested-with":"fetch"},body:JSON.stringify({credential})});
           if (!res.ok || controller.signal.aborted) return;
           await refreshAccount();
@@ -257,7 +257,7 @@ function ContinueHere({ here, options, googleReady, words }: {
           emailRequest.current=pending;
           setBusy(true);
           try {
-            const res=await fetch("/api/auth/email/start",{signal:pending.signal,method:"POST",redirect:"error",
+            const res=await fetch("/api/auth/email/start",{signal:pending.signal,method:"POST",redirect:"follow",
               headers:{"content-type":"application/json","x-requested-with":"fetch"},
               body:JSON.stringify({email:new FormData(form).get("email"),returnTo:here})});
             if (!res.ok || (await res.json()).sent !== true) throw Error();

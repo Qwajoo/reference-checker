@@ -6,7 +6,7 @@ import { json, getSession, getCredits, addCredits, grantOrderOnce, randomId, ori
 
 export const TIERS = [
   { id: "pack-starter", name: "Starter Pack", credits: 2000, price: 9.99 },
-  { id: "pack-standard", name: "Researcher Pack", credits: 8000, price: 19.99, recommended: true },
+  { id: "pack-researcher", name: "Researcher Pack", credits: 8000, price: 19.99, recommended: true },
   { id: "pack-pro", name: "Editor Pack", credits: 40000, price: 49.99 },
 ];
 

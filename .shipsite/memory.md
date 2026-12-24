@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-24 · Never validate, store or treat the Waffo Live Merchant ID (26-char string starting with "MER_") as a private key. Keep the Waffo Merchant ID secret card and the Waffo Live Private Key card as two separate cards. — why: Owner's explicit instruction when wiring live Waffo checkout for referencechecker.app credit packs. (from dijiang:turn_399d2a5223d942d48eef)
 - 2026-12-23 · No dedicated Vancouver style SEO page — Vancouver is supported in the tool's citation-style selector only. — why: Owner decision in PRD v1.1 planning: vancouver style SERP is university library guides and Wikipedia, low buyer intent; tool selector support only. (from dijiang:turn_6140f8e0cb6147bbb605)
 
 ## Product decisions

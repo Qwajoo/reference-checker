@@ -118,7 +118,7 @@
     {
       "id": "trust",
       "title": "Payment",
-      "body": "Once checkout opens, payments will be handled by a verified card processor, and your card details will never reach this site. Until credit packs open for checkout, no payment is taken and no payment data is collected."
+      "body": "Payments are handled by Waffo, a verified card processor, and your card details will never reach this site. Every pack is a one-time payment and credits never expire."
     }
   ],
   "schema": {
