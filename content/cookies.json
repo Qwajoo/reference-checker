@@ -1,14 +1,14 @@
 {
   "title": "Cookie Policy — Reference Checker",
-  "description": "Cookie Policy for Reference Checker: data practices, commitments, and how to reach the operator.",
+  "description": "Cookie Policy for Reference Checker: cookies and analytics used on this site, including Google Analytics 4 and Plausible, and how to opt out.",
   "h1": "Cookie Policy",
   "heroText": "This page states the cookie policy for Reference Checker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
       "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "title": "Cookies & Analytics",
+      "body": "This site uses the following cookies and similar technologies: Essential cookies: a sign-in session cookie (rc_session) that keeps you signed in. It is set only when you sign in and is strictly necessary for the account to work. Analytics: Google Analytics 4 (GA4) may set cookies such as _ga on your device to measure site usage; this usage data is sent to Google, LLC as a third-party analytics processor. Aggregate counts: Plausible counts page views and clicks without cookies or a visitor identifier. This site uses no advertising cookies. You can block or delete cookies in your browser settings; blocking cookies does not stop you from using the tool. To opt out of Google Analytics specifically, you can install Google's Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout) or block third-party cookies in your browser."
     },
     {
       "id": "non-affiliation",
