@@ -54,7 +54,13 @@ export default function PricingPage() {
                 const price = item.title.split(" — ").slice(1).join(" — ");
                 const tier = TIER_IDS[name];
                 return (
-                  <article key={name} className={`rc-plan${name === "Researcher" ? " rc-plan-featured" : ""}`}>
+                  <article
+                    key={name}
+                    className={`rc-plan${name === "Researcher" ? " rc-plan-featured" : ""}`}
+                    data-shipsite-paywall
+                    data-shipsite-moment="pricing"
+                    data-shipsite-offer={tier}
+                  >
                     {name === "Researcher" ? <p className="rc-plan-flag">Recommended</p> : null}
                     <h2>{name}</h2>
                     <p className="rc-plan-price">{price}</p>
