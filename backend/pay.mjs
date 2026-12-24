@@ -71,7 +71,19 @@ async function waffoGraphQL(env, query, variables) {
 }
 
 function tierById(id) {
-  return TIERS.find((t) => t.id === id) || null;
+  // "pack-standard" is the tier id the Waffo product metadata carries (pre-1.1
+  // name); the site's pages link pack-researcher — both are the same pack.
+  return TIERS.find((t) => t.id === id || (id === "pack-standard" && t.id === "pack-researcher")) || null;
+}
+
+// Waffo product id per tier, from wrangler.toml vars; the tier's canonical id,
+// with the stored product id, decides which product checkout charges with.
+function productIdFor(env, tier) {
+  return (
+    env[`WAFFO_PRODUCT_${tier.id.toUpperCase().replace(/-/g, "_")}`] ||
+    (tier.id === "pack-researcher" ? env.WAFFO_PRODUCT_PACK_STANDARD : "") ||
+    ""
+  );
 }
 
 // Waffo webhook payload signature: the X-Waffo-Signature header carries
@@ -181,7 +193,7 @@ export async function handlePay(pathname, request, env) {
 
     // When the tier has no Waffo product binding, create the session with the
     // tier's own amount instead of sending an empty productId.
-    const productId = env[`WAFFO_PRODUCT_${tier.id}`] || "";
+    const productId = productIdFor(env, tier);
     const createBody = {
       storeId: env.WAFFO_STORE_ID,
       currency: "USD",
@@ -195,13 +207,14 @@ export async function handlePay(pathname, request, env) {
       createBody.priceInfo = { amount: tier.price, currency: "USD" };
     }
     const create = await waffoPost(env, "/v1/actions/checkout/create-session", createBody, orderId);
-    if (!create.ok || !create.data?.data?.checkoutSession?.url) {
+    // Waffo returns { data: { sessionId, checkoutUrl, expiresAt } }.
+    if (!create.ok || !create.data?.data?.checkoutUrl) {
       // Full provider detail goes to server logs only; the visitor gets a
       // friendly redirect back to the pricing page.
       console.error("waffo checkout create failed", JSON.stringify(create.data || {}));
       return Response.redirect(`${origin}/pricing/?checkout=error`, 302);
     }
-    const waffo = create.data.data.checkoutSession;
+    const waffo = create.data.data;
     await env.DB.prepare(
       "INSERT INTO orders (id, google_sub, plan, amount_usd, currency, status, provider, provider_order_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
     )
@@ -213,11 +226,11 @@ export async function handlePay(pathname, request, env) {
         "USD",
         "pending",
         "waffo",
-        waffo.id || null,
+        waffo.sessionId || null,
         Date.now()
       )
       .run();
-    return Response.redirect(waffo.url, 302);
+    return Response.redirect(waffo.checkoutUrl, 302);
   }
 
   // Return from Waffo: retrieve the original checkout server-side before granting.
