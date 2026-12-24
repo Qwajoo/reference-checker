@@ -142,6 +142,21 @@ export async function handlePay(pathname, request, env) {
   if (sub === "/plan" && request.method === "GET") {
     const project = env.SHIPSITE_PROJECT_ID || "";
     const keysBound = Boolean((env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID) && (env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY));
+    // A cookie-free visitor sees only the free plan and the public limits.
+    // Buyer identity and private grants (entry offer, paid tiers) need a
+    // verified session.
+    const session = await getSession(request, env);
+    if (!session) {
+      return json({
+        provider: "waffo",
+        keysBound,
+        mode: env.PAYMENT_MODE === "production" ? "live" : "test",
+        project,
+        currency: "USD",
+        period: "one-time",
+        free: { checksPerDay: 3, refsPerCheck: 25, credits: 0 },
+      });
+    }
     return json({
       provider: "waffo",
       keysBound,
@@ -218,11 +233,12 @@ export async function handlePay(pathname, request, env) {
     }
     const waffo = create.data.data;
     await env.DB.prepare(
-      "INSERT INTO orders (id, google_sub, plan, amount_usd, currency, status, provider, provider_order_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO orders (id, google_sub, buyer_email, plan, amount_usd, currency, status, provider, provider_order_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     )
       .bind(
         orderId,
         session?.google_sub ?? null,
+        session?.email ?? null,
         tier.id,
         tier.price,
         "USD",
@@ -284,6 +300,13 @@ export async function handlePay(pathname, request, env) {
           ? await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ?").bind(providerOrderId).first()
           : null;
       if (!row) return json({ ok: true, ignored: "unknown_order" });
+      // Keep the provider's buyer email so a later signed-in account with the
+      // same verified email can restore this purchase on another device.
+      const buyerEmail = String(order?.buyer?.email || order?.buyerEmail || order?.email || "").trim();
+      if (buyerEmail && !row.buyer_email) {
+        await env.DB.prepare("UPDATE orders SET buyer_email = ? WHERE id = ? AND (buyer_email IS NULL OR buyer_email = '')")
+          .bind(buyerEmail, row.id).run().catch(() => {});
+      }
       const tier = tierById(row.plan);
       await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
       return json({ ok: true });
@@ -295,6 +318,36 @@ export async function handlePay(pathname, request, env) {
       return json({ ok: true });
     }
     return json({ ok: true, ignored: type || "unhandled" });
+  }
+
+  // Restore purchase: a signed-in visitor gets back the packs they paid for on
+  // another device. Every match is verified server-side against the session
+  // (account id, or the email the buyer paid with); an order is credited once.
+  if (sub === "/restore" && request.method === "GET") {
+    const session = await getSession(request, env);
+    if (!session || !session.google_sub || !session.email) {
+      return json({ error: "unauthorized" }, 401);
+    }
+    const rows = await env.DB.prepare(
+      "SELECT id, plan, google_sub, restored_at FROM orders WHERE status = 'paid' AND (google_sub = ? OR (buyer_email IS NOT NULL AND lower(buyer_email) = lower(?)))"
+    ).bind(session.google_sub, session.email).all().catch(() => ({ results: [] }));
+    let restored = 0;
+    let creditsAdded = 0;
+    for (const row of rows.results || []) {
+      if (row.google_sub || row.restored_at) continue; // already bound and credited
+      const tier = tierById(row.plan);
+      const credits = tier ? tier.credits : 0;
+      const upd = await env.DB.prepare(
+        "UPDATE orders SET google_sub = ?, restored_at = ? WHERE id = ? AND status = 'paid' AND google_sub IS NULL AND restored_at IS NULL"
+      ).bind(session.google_sub, Date.now(), row.id).run();
+      if (upd.meta?.changes) {
+        restored += 1;
+        creditsAdded += credits;
+      }
+    }
+    if (creditsAdded > 0) await addCredits(env, session.google_sub, creditsAdded);
+    const balance = await getCredits(env, session.google_sub);
+    return json({ ok: true, restored, creditsAdded, balance });
   }
 
   // Portal: signed-in buyers manage their pack history through Waffo's customer

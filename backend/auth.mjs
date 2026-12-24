@@ -21,8 +21,12 @@ export async function handleAuth(pathname, request, env) {
   const sub = pathname.slice("/api/auth".length) || "/";
 
   if (sub === "/config" && request.method === "GET") {
+    // Platform-shaped config (components/AccountArea.tsx reads sign_in_ready /
+    // email_link_ready in snake_case); signInReady kept for older callers.
     return json({
       provider: "google",
+      sign_in_ready: googleReady(env),
+      email_link_ready: false,
       signInReady: googleReady(env),
       signUpReady: googleReady(env),
     });

@@ -4,6 +4,7 @@ import siteConfig from "@/lib/site-config.json";
 import { Closing, Faq, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Copy } from "@/components/native/copy";
+import { RestorePurchase } from "@/components/RestorePurchase";
 
 type Item = { title: string; body: string };
 type Row = { cells: string[] };
@@ -68,7 +69,6 @@ export default function PricingPage() {
                     {tier ? (
                       <>
                         <a className="ss-primary rc-plan-cta" href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier} rel="nofollow">Buy {name} pack</a>
-                        <p className="rc-plan-soon-strong">One-time payment at checkout — no renewal, no trial conversion and no recurring billing.</p>
                       </>
                     ) : (
                       <Link className="ss-secondary rc-plan-cta" href="/#ref-split-tool">Start free</Link>
@@ -78,6 +78,7 @@ export default function PricingPage() {
               })}
             </div>
             <p className="ss-secondary rc-plan-soon">Every pack is a one-time charge — no renewal, no trial conversion and no recurring billing — and its credits will never expire. The free on-device checker stays free, with no payment and no sign-up.</p>
+            <RestorePurchase />
           </Section>
         ) : null}
 
