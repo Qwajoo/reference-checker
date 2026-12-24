@@ -33,7 +33,7 @@
     {
       "id": "terms",
       "title": "Terms",
-      "body": "By using Reference Checker you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+      "body": "By using Reference Checker you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and once paid checkout opens, the price, renewal, cancellation and refund of a paid pack will be as stated on the pricing page and in the refund policy; checkout is not currently open and no payment can be made at this time."
     },
     {
       "id": "your-content",
@@ -44,6 +44,11 @@
       "id": "intellectual-property",
       "title": "Intellectual Property",
       "body": "The site's text, design, code and images belong to the operator of Reference Checker or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "governing-law",
+      "title": "Governing Law & Jurisdiction",
+      "body": "These terms and any dispute arising from use of the site are governed by the laws of the operator's place of establishment, without regard to conflict-of-law rules. The courts of that place have exclusive jurisdiction over any dispute, to the extent the law allows."
     },
     {
       "id": "changes-to-these-terms",
