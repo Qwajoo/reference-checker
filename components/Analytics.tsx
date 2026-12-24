@@ -9,6 +9,9 @@ import AnalyticsTags from "@/components/AnalyticsTags";
 
 type Tags = {
   ga4?: string | { id?: string } | null;
+  clarity?: string | null;
+  gtm?: string | null;
+  cloudflare?: string | null;
   plausible?: { src?: string; domain?: string } | null;
 };
 
@@ -19,11 +22,21 @@ export default function Analytics() {
   const tags = (siteConfig as typeof siteConfig & { analyticsTags?: Tags })
     .analyticsTags;
   const ga4 = ga4Id(tags?.ga4);
-  if (!ga4 && !tags?.plausible?.src) return null;
+  if (
+    !ga4 &&
+    !tags?.clarity &&
+    !tags?.gtm &&
+    !tags?.cloudflare &&
+    !tags?.plausible?.src
+  )
+    return null;
   return (
     <AnalyticsTags
       ga4Id={ga4}
-      plausible={tags.plausible ?? null}
+      clarity={tags?.clarity ?? null}
+      gtm={tags?.gtm ?? null}
+      cloudflare={tags?.cloudflare ?? null}
+      plausible={tags?.plausible ?? null}
     />
   );
 }
