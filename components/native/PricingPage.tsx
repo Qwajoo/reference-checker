@@ -59,14 +59,16 @@ export default function PricingPage() {
                     <h2>{name}</h2>
                     <p className="rc-plan-price">{price}</p>
                     <p className="rc-plan-body"><Copy text={item.body} /></p>
-                    {tier ? null : (
+                    {tier ? (
+                      <a className="ss-button rc-plan-cta" href={`/api/pay/checkout?plan=${tier}`} rel="nofollow">Buy {name} pack</a>
+                    ) : (
                       <Link className="ss-secondary rc-plan-cta" href="/#ref-split-tool">Start free</Link>
                     )}
                   </article>
                 );
               })}
             </div>
-            <p className="ss-secondary rc-plan-soon">Coming soon — not open for checkout yet. Until then the free on-device checker covers reference parsing, in-text matching and format checks with no payment and no sign-up.</p>
+            <p className="ss-secondary rc-plan-soon">Checkout is open. Payments are handled by Waffo, a verified card processor, and your card details never reach this site. Every pack is a one-time charge — no renewal, no trial conversion and no recurring billing — and its credits never expire. The free on-device checker stays free, with no payment and no sign-up.</p>
           </Section>
         ) : null}
 
