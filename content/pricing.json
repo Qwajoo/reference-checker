@@ -118,7 +118,7 @@
     {
       "id": "trust",
       "title": "Payment",
-      "body": "Payments are handled by Waffo, a verified card processor, and your card details will never reach this site. Every pack is a one-time payment and credits never expire. The free on-device checker needs no payment and no sign-up."
+      "body": "Payments are handled by Waffo, a verified card processor, and your card details will never reach this site. Every pack is a one-time payment and credits never expire. The free on-device checker needs no payment and no sign-up. Not sure whether a citation is real? Read the [Citation Checker Guide](/citation-checker/), which walks through verifying citations online before you pick a pack."
     }
   ],
   "schema": {

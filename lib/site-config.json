@@ -210,12 +210,27 @@
       "copyContractRef": "copy:4254e627efffb086ce69c561bf79cf8e7041d7f055168856e4338b1ef68068c7",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/citation-checker/",
+      "contentKey": "citation-checker",
+      "role": "guide",
+      "title": "Citation Checker: Verify Citations Are Real and Correct",
+      "description": "Learn what a citation checker does, how it catches missing, mismatched and AI-hallucinated citations, and how to verify your in-text citations and reference list online.",
+      "index": true,
+      "navLabel": "Citation Checker Guide",
+      "lastModified": "2026-12-25",
+      "canonical": "/citation-checker/"
     }
   ],
   "nav": [
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Citation Checker Guide",
+      "href": "/citation-checker/"
     }
   ],
   "navGroups": [],
@@ -1060,6 +1075,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Citation Checker Guide",
+          "href": "/citation-checker/"
         },
         {
           "label": "Contact",

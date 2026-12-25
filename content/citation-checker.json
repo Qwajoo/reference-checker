@@ -1,0 +1,112 @@
+{
+  "title": "Citation Checker: Verify Citations Are Real and Correct",
+  "description": "Learn what a citation checker does, how it catches missing, mismatched and AI-hallucinated citations, and how to verify your in-text citations and reference list online.",
+  "h1": "Citation Checker: How to Verify Citations Are Real and Correct Online",
+  "heroText": "A citation checker verifies that every citation in your manuscript is real, that each in-text citation matches an entry in your reference list, and that nothing you cite has been retracted. This guide explains what a check can catch, how the verification works, and how to run one on your own manuscript before you submit. Every example uses APA 7, the style the tool uses throughout.",
+  "ctas": [
+    {
+      "label": "Run a free citation check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the check works",
+      "href": "/#how-it-works"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What a citation checker actually does",
+      "body": "A citation checker does one job: it confirms that the citations in your manuscript point to real publications. That breaks into two halves. The first half is your reference list — each entry is checked against official publication databases to confirm the paper exists, with the authors, year, title and journal you recorded, and has not been retracted. The second half is your in-text citations — every (Author, year) in the body of the manuscript is matched against the list, so a citation in the text with no entry behind it, or an entry nothing in the text cites, is flagged before a reviewer finds it.\n\nIt is worth separating this from what a citation formatter does. A formatter tidies punctuation, italics and ordering so your list matches a style guide. It can produce a beautifully formatted entry for a paper that does not exist. Checking and formatting are different jobs, and a formatter cannot do the first one."
+    },
+    {
+      "id": "what-it-catches",
+      "title": "What a check can catch",
+      "body": "A proper check looks at the same failure modes a careful reviewer or editor would — it just does it for every entry, in one pass.",
+      "items": [
+        {
+          "title": "Missing entries",
+          "body": "An in-text citation with no matching reference list entry. This is the classic last-minute-edit mistake: you delete a paragraph, lose the entry, and the citation survives in the text."
+        },
+        {
+          "title": "Citation mismatches",
+          "body": "An entry whose author, year or title disagrees with the official record — a typo in a surname, a swapped pair of authors, a working-paper year carried over into the published version."
+        },
+        {
+          "title": "Entries not found",
+          "body": "Entries that cannot be located in Crossref, OpenAlex or PubMed, or in arXiv where the entry type suggests it. Some are simply badly formatted; some turn out not to exist."
+        },
+        {
+          "title": "Retracted papers",
+          "body": "Citations to papers that have been formally retracted. Citing a retracted paper is one of the fastest ways to lose an editor's trust, and it is almost invisible to manual proofreading."
+        },
+        {
+          "title": "Hallucinated citations",
+          "body": "References invented by AI writing tools: plausible authors, a real-sounding journal, a title that fits your topic — and no publication behind any of it. These get flagged as not found, and where a real close match exists, a genuine replacement is suggested."
+        }
+      ]
+    },
+    {
+      "id": "how-verification-works",
+      "title": "How the verification method works",
+      "body": "The check follows the method described on the how-it-works page, in three stages.\n\nFirst, parsing. Your manuscript text or reference list is split into individual entries. This is the step most free checkers skip or fumble — a list that runs together, wraps across lines, or mixes styles needs to be cut at the right boundaries before anything else can happen.\n\nSecond, database matching. Each parsed entry is queried against Crossref and OpenAlex, with PubMed called in when the entry looks like a biomedical citation and arXiv when it looks like a preprint. Matching uses the authors, year, title and any DOI or identifier in the entry, not a loose keyword search.\n\nThird, comparison and reporting. Every in-text citation in the body of the manuscript is compared against the parsed list, and each entry comes back with one of four statuses — found, mismatch, not found or retracted — and a link to the database evidence behind that verdict, so you can judge each flag yourself rather than taking the tool's word for it."
+    },
+    {
+      "id": "run-a-check",
+      "title": "How to run a check, step by step",
+      "body": "The whole flow takes a few minutes on the free checker on the home page. No sign-up is needed to start.",
+      "items": [
+        {
+          "title": "1. Paste or upload",
+          "body": "Paste your manuscript text or just your reference list into the checker, or upload your document — PDF, DOCX, BibTeX and plain text are all handled."
+        },
+        {
+          "title": "2. Review the parsed entries first",
+          "body": "Before matching happens, the checker shows you how it split your list into entries. This is the step to slow down for: if a title came through mangled or two authors got swapped during parsing, fixing it here means the database query runs against the right string and you avoid a false not found."
+        },
+        {
+          "title": "3. Match against the databases",
+          "body": "Each entry is checked against Crossref, OpenAlex, and PubMed or arXiv where the entry type calls for it, and each in-text citation is matched to its list entry. You get the four-status result with an evidence link per entry."
+        },
+        {
+          "title": "4. Fix what was flagged",
+          "body": "Correct the entries the check flagged — a corrected author name, a genuine replacement for a hallucinated citation, a removal for anything retracted."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Suppose you paste in this reference list, in APA 7:\n\nMartinez, R., & Chen, L. (2021). Sleep quality and recall in older adults. Journal of Cognitive Health, 14(3), 210–228.\n\nOkafor, A. (2019). Rural broadband and labor mobility. Development Economics Review, 8(2), 55–71.\n\nVance, P., & Iyer, S. (2022). Gesture-based interfaces for clinical documentation. Human Factors in Computing, 19(1), 12–30.\n\nAnd your text cites (Martinez & Chen, 2021), (Okafor, 2019) and (Vance & Iyer, 2023).\n\nAfter parsing, the checker runs each entry against the databases. The Martinez & Chen entry comes back found, with a Crossref link confirming the volume, issue and pages you recorded. The Okafor entry is found in the same way. The Vance & Iyer entry returns not found — no publication under that title exists in Crossref, OpenAlex or arXiv, which is the signature of a hallucinated citation; where a genuine close match exists, the checker proposes a real replacement you can accept or reject.\n\nMeanwhile, the in-text comparison catches (Vance & Iyer, 2023) disagreeing with the list's 2022 — a mismatch between text and list, and a second reason to look hard at that entry.\n\nThe output is the checked list with each entry's status and evidence link, so your fix is targeted: one entry to replace, one year to reconcile, nothing else to touch."
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "What the free check shows, and what comes next",
+      "body": "The free run on the home page does the parsing and splitting in your own browser: paste your list, see it cut into entries, and match your in-text citations against the list, with no sign-up and nothing uploaded. That is enough to confirm your list is structurally sound and your text and list agree with each other.\n\nWhat the free run does not do is send every entry out to Crossref, OpenAlex, PubMed and arXiv for verification against the official record, or produce the corrected, submission-ready output. That deeper check runs on credits from a one-time pack, per the free limits stated on the [home page](/). There is no subscription — you buy a pack once and the credits do not expire. The pack sizes and prices are on the [pricing page](/pricing/), so you can pick the one that matches the size of your list."
+    },
+    {
+      "id": "handoff",
+      "title": "Finish by confirming the corrected list",
+      "body": "Once you have corrected the flagged entries by hand — replaced a hallucinated citation, fixed a mismatched year, removed anything retracted — run the corrected list back through the free checker on the home page. It should parse into clean entries with nothing left flagged. That final pass is cheap and takes a minute, and it is the difference between hoping your corrections are right and knowing they are. Every example in this guide has used APA 7; that is the style the tool applies throughout, so keep your entries in APA 7 for the cleanest results."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything or create an account?",
+      "answer": "No. The checker runs in your browser on the home page, and the free run needs no sign-up."
+    },
+    {
+      "question": "What is the difference between a citation checker and a grammar or formatting tool?",
+      "answer": "Grammar and formatting tools make your citations look right; a citation checker confirms they are right — that each entry corresponds to a real, unretracted publication and matches what your text cites."
+    },
+    {
+      "question": "Which reference styles can I paste in?",
+      "answer": "The tool works throughout in APA 7, so entries formatted in APA 7 parse and match most cleanly."
+    },
+    {
+      "question": "What do the four statuses mean?",
+      "answer": "Found means the entry matched the official record; mismatch means something (author, year or title) disagrees with it; not found means no publication matched the entry in the databases; retracted means the paper has been formally withdrawn."
+    }
+  ]
+}

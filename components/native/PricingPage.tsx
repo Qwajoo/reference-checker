@@ -162,6 +162,12 @@ export default function PricingPage() {
           </Section>
         ) : null}
 
+        <p className="rc-lede">
+          Not sure a citation is real, or whether your reference list matches your in-text citations? Read the{" "}
+          <Link href="/citation-checker/">Citation Checker Guide</Link> — how to verify citations are real and correct online —
+          before you pick a pack.
+        </p>
+
         <Closing
           title="Check your references free first"
           action={<Link href="/#ref-split-tool" className="ss-secondary">Open the free reference checker</Link>}
