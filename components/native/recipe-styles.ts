@@ -101,9 +101,9 @@ button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
 .rc-plan-featured{border-color:var(--accent);box-shadow:0 0 0 2px #DFEFE9;}
 .rc-plan-soon{margin-top:18px;}
 /* Home first screen */
-.rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:900px;}
+.rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:80ch;}
 .rc-home-hint{max-width:80ch;margin:0;padding:0 24px;font-size:16px;color:var(--text-quiet);}
-.rc-home-intro{max-width:70ch;margin:8px 0 0;padding:0 24px;font-size:17px;}
+.rc-home-intro{max-width:80ch;margin:0;padding:0 24px;font-size:17px;}
 .rc-plan-soon-strong{display:block;margin-top:6px;font-size:14px;color:var(--text-quiet);}
 /* Tool extras */
 .rc-tabs{display:flex;gap:8px;margin-bottom:0;}
@@ -149,4 +149,7 @@ main .ss-section{max-width:80ch;}
 main .ss-section p,main .ss-section li{max-width:var(--ss-measure);}
 .rc-lede{max-width:var(--ss-measure);}
 main .ss-section + .ss-section{margin-top:var(--space-section,72px);}
+main > .rc-root + .ss-section, main > .rc-root + .ss-container, main > .ss-container + .ss-section{margin-top:var(--space-section,72px);}
+main > .ss-container + .rc-root, main > .rc-root{margin-top:var(--space-section,72px);}
+.rc-root + .rc-root{margin-top:0;}
 `;

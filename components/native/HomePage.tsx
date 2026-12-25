@@ -105,7 +105,22 @@ export default function HomePage() {
                 }))}
               />
             ) : null}
-            {section.items?.length ? (
+            {section.items?.length && section.id === "full-check" ? (
+              <figure className="rc-example-figure">
+                <div className="ss-scroll">
+                  <table className="ss-table rc-pack-table">
+                    <caption>What the full check covers, entry by entry</caption>
+                    <thead><tr><th scope="col">Checked</th><th scope="col">What it catches</th></tr></thead>
+                    <tbody>{section.items.map((item, i) => (
+                      <tr key={item.title ?? String(i)}>
+                        <th scope="row">{item.title}</th>
+                        <td><Copy text={item.body ?? ""} /></td>
+                      </tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              </figure>
+            ) : section.items?.length ? (
               <Points
                 items={section.items.map((item, i) => ({
                   key: item.title ?? String(i),
