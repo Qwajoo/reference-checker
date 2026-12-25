@@ -5,6 +5,7 @@ import { Closing, Faq, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Copy } from "@/components/native/copy";
 import { RestorePurchase } from "@/components/RestorePurchase";
+import { PricingBuyButton } from "@/components/PricingBuyButton";
 
 type Item = { title: string; body: string };
 type Row = { cells: string[] };
@@ -28,6 +29,14 @@ const TIER_IDS: Record<string, string> = {
   Starter: "pack-starter",
   Researcher: "pack-standard",
   Pro: "pack-pro",
+};
+
+/** One size row per pack: its references, price and price a reference. */
+const SIZES: Record<string, { refs: string; per100: string }> = {
+  Free: { refs: "on-device checks, unlimited", per100: "—" },
+  Starter: { refs: "2,000 cloud references", per100: "≈$0.50 per 100" },
+  Researcher: { refs: "8,000 cloud references", per100: "≈$0.25 per 100" },
+  Pro: { refs: "40,000 cloud references", per100: "≈$0.12 per 100" },
 };
 
 export default function PricingPage() {
@@ -65,11 +74,18 @@ export default function PricingPage() {
                     {name === "Researcher" ? <p className="rc-plan-flag">Recommended</p> : null}
                     <h2>{name}</h2>
                     <p className="rc-plan-price">{price}</p>
+                    <ul className="rc-plan-sizes">
+                      {SIZES[name] ? (
+                        <li className="rc-plan-size" data-shipsite-plan-option data-product={tier}>
+                          <span>{SIZES[name].refs}</span>
+                          <span>{price}</span>
+                          <span>{SIZES[name].per100}</span>
+                        </li>
+                      ) : null}
+                    </ul>
                     <p className="rc-plan-body"><Copy text={item.body} /></p>
                     {tier ? (
-                      <>
-                        <a className="ss-primary rc-plan-cta" href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier} rel="nofollow">Buy {name} pack</a>
-                      </>
+                      <PricingBuyButton tier={tier} name={name} />
                     ) : (
                       <Link className="ss-secondary rc-plan-cta" href="/#ref-split-tool">Start free</Link>
                     )}

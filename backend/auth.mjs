@@ -34,7 +34,15 @@ export async function handleAuth(pathname, request, env) {
 
   if (sub === "/google/start" && request.method === "GET") {
     if (!googleReady(env)) return json({ error: "google_not_connected" }, 503);
-    const state = crypto.randomUUID();
+    // A buy press by a signed-out visitor passes its checkout as returnTo, so
+    // the purchase continues on its own once the sign-in lands.
+    const wanted = new URL(request.url).searchParams.get("returnTo") ?? "";
+    const safeReturn =
+      wanted.startsWith("/") && !wanted.startsWith("//") && !wanted.includes("\\") && !wanted.includes("\n")
+        ? wanted
+        : "";
+    const state =
+      crypto.randomUUID() + (safeReturn ? "." + btoa(safeReturn).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : "");
     const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     redirect.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
     redirect.searchParams.set("redirect_uri", callbackUrl(request, env));
@@ -81,10 +89,21 @@ export async function handleAuth(pathname, request, env) {
     )
       .bind(sessionId, info.sub, info.email, now, now + SESSION_DAYS * 86400000)
       .run();
-    const target = new URL("/?signin=done", originOf(request)).toString();
+    // Honour the returnTo carried through the state, if it is still a safe
+    // local path (a UUID never contains a dot, so at most one dot exists).
+    const stateParts = (url.searchParams.get("state") ?? "").split(".");
+    let target = new URL("/?signin=done", originOf(request));
+    if (stateParts.length === 2 && stateParts[1]) {
+      try {
+        const wanted = atob(stateParts[1].replace(/-/g, "+").replace(/_/g, "/"));
+        if (wanted.startsWith("/") && !wanted.startsWith("//") && !wanted.includes("\\") && !wanted.includes("\n")) {
+          target = new URL(wanted, originOf(request));
+        }
+      } catch {}
+    }
     return new Response(null, {
       status: 302,
-      headers: { Location: target, ...sessionCookie(sessionId, SESSION_DAYS * 86400) },
+      headers: { Location: target.toString(), ...sessionCookie(sessionId, SESSION_DAYS * 86400) },
     });
   }
 

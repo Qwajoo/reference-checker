@@ -85,6 +85,21 @@ button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
 .rc-footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px;}
 .rc-footer-note{max-width:1200px;margin:0 auto;padding:0 24px 28px;font-size:13px;opacity:.7;}
 .rc-page-head h1{font-size:var(--text-display,var(--step-4,34px));line-height:1.15;margin:0;}
+/* Pricing: the pack cards stand side by side on the first screen, the
+ * recommended pack highlighted, comparison table and FAQ below. */
+#plans.ss-section{max-width:1200px;}
+.rc-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;align-items:stretch;}
+@media (max-width:640px){.rc-plan-grid{grid-template-columns:1fr;}}
+.rc-plan{position:relative;display:flex;flex-direction:column;gap:10px;margin:0;padding:22px 20px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);}
+.rc-plan h2{margin:0;font-size:20px;}
+.rc-plan-price{margin:0;font-size:26px;font-weight:700;}
+.rc-plan-flag{position:absolute;top:-12px;left:20px;margin:0;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;}
+.rc-plan-sizes{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.rc-plan-size{display:grid;gap:2px;font-size:15px;border:1px dashed var(--line);border-radius:var(--radius-inner);padding:8px 10px;}
+.rc-plan-body{font-size:14px;color:var(--text-quiet);margin:0;}
+.rc-plan-cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px 18px;border-radius:var(--radius-inner);}
+.rc-plan-featured{border-color:var(--accent);box-shadow:0 0 0 2px #DFEFE9;}
+.rc-plan-soon{margin-top:18px;}
 /* Home first screen */
 .rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:900px;}
 .rc-home-hint{max-width:80ch;margin:0;padding:0 24px;font-size:16px;color:var(--text-quiet);}

@@ -113,12 +113,12 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers on paying, expiring and refunds."
+      "body": "Short answers on paying, expiring and refunds. For how the checker itself verifies a citation, see the [Citation Checker Guide](/citation-checker/)."
     },
     {
       "id": "trust",
       "title": "Payment",
-      "body": "Payments are handled by Waffo, a verified card processor, and your card details will never reach this site. Every pack is a one-time payment and credits never expire. The free on-device checker needs no payment and no sign-up. Not sure whether a citation is real? Read the [Citation Checker Guide](/citation-checker/), which walks through verifying citations online before you pick a pack."
+      "body": "Payments are handled by Waffo, a verified card processor, and your card details will never reach this site. Every pack is a one-time payment, credits never expire, and no card details are stored here. A payment that did not go through? Write to us through the [contact form](/contact/) and we will check the charge against the order before any credit is granted."
     }
   ],
   "schema": {
