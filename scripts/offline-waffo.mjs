@@ -85,7 +85,7 @@ console.log("offline-waffo: rejection tests (plans empty per offline-checkout.js
 // 5. webhook with a wrong/absent signature is rejected before any grant.
 {
   const env = makeEnv(makeDB(), { PAYMENT_TEST_MERCHANT_ID: "MER_test", PAYMENT_TEST_PRIVATE_KEY: "k" });
-  await reject("webhook_bad_signature", () => handlePay("/api/pay/webhook", req("https://preview.example/api/pay/webhook", { method: "POST", body: JSON.stringify({ type: "payment.success", data: { id: "x" } }), headers: { "content-type": "application/json", "x-waffo-signature": "t.1,v1.deadbeef" } }), env), { status: 400, error: "invalid_signature" });
+  await reject("webhook_bad_signature", () => handlePay("/api/pay/webhook", req("https://preview.example/api/pay/webhook", { method: "POST", body: JSON.stringify({ type: "payment.success", data: { id: "x" } }), headers: { "content-type": "application/json", "x-waffo-signature": "t.1,v1.deadbeef" } }), env), { status: 401, error: "invalid_signature" });
 }
 // 6. unknown /api/pay route is a 404 (no fallthrough into selling).
 {

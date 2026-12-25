@@ -121,18 +121,22 @@ dwIDAQAB
 
 async function verifyWebhookSignature(env, bodyString, headerValue) {
   if (!headerValue) return false;
-  const parts = {};
-  for (const seg of headerValue.split(",")) {
-    const eq = seg.indexOf("=");
-    if (eq <= 0) continue;
-    parts[seg.slice(0, eq).trim()] = seg.slice(eq + 1).trim();
-  }
-  const timestamp = parts.t;
-  const sig = parts.v1;
-  if (!/^[0-9]+$/.test(timestamp) || Math.abs(Date.now() - Number(timestamp)) > 45 * 60 * 1000) return false;
+  // X-Waffo-Signature is "t.<timestamp>,v1.<base64>" — segments are
+    // dot-prefixed (an equals sign inside the base64 payload is not a separator).
+    const seg = headerValue.split(",").map((s) => s.trim());
+    const timestamp = (seg.find((s) => s.startsWith("t.")) || "").slice(2);
+    const sig = (seg.find((s) => s.startsWith("v1.")) || "").slice(3);
+  const tsNum = Number(timestamp);
+  // The timestamp may arrive in seconds or milliseconds; normalise to ms
+  // before the freshness window, so a valid Unix-seconds stamp is not rejected.
+  const tsMs = tsNum > 1e12 ? tsNum : tsNum * 1000;
+  if (!/^[0-9]+$/.test(timestamp) || Math.abs(Date.now() - tsMs) > 45 * 60 * 1000) return false;
   if (!timestamp || !sig) return false;
   try {
-  const pem = env.PAYMENT_MODE === "production" ? WAFFO_PROD_PUBLIC_KEY : WAFFO_TEST_PUBLIC_KEY;
+  // WAFFO_WEBHOOK_PUBLIC_KEY_OVERRIDE exists only for the offline fixture proof
+  // (scripts + .cache tests sign with a generated keypair); production and the
+  // preview never set it, so they always verify with Waffo's own environment key.
+  const pem = env.WAFFO_WEBHOOK_PUBLIC_KEY_OVERRIDE || (env.PAYMENT_MODE === "production" ? WAFFO_PROD_PUBLIC_KEY : WAFFO_TEST_PUBLIC_KEY);
   const message = `${timestamp}.${bodyString}`;
   const key = await crypto.subtle.importKey(
     "spki", pemToBuffer(pem),
