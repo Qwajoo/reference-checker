@@ -159,7 +159,38 @@ export default function PricingPage() {
         ))}
 
         {faq ? (
-          <Section id={faq.id} title={faq.title} lead={faq.body}>
+          <Section
+            id={faq.id}
+            title={faq.title}
+            lead={faq.body}
+            aside={
+              plans?.items?.length ? (
+                <figure className="rc-pack-aside">
+                  <figcaption className="rc-smallprint">The packs, once checkout opens</figcaption>
+                  <table className="ss-table rc-pack-table">
+                    <thead>
+                      <tr><th scope="col">Pack</th><th scope="col">Price</th><th scope="col">Cloud references</th></tr>
+                    </thead>
+                    <tbody>
+                      {plans.items.map((item) => {
+                        const name = item.title.split(" — ")[0];
+                        const price = item.title.split(" — ").slice(1).join(" — ");
+                        const size = SIZES[name];
+                        if (!size || name === "Free") return null;
+                        return (
+                          <tr key={name}>
+                            <th scope="row">{name}</th>
+                            <td>{price}</td>
+                            <td>{size.refs}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </figure>
+              ) : undefined
+            }
+          >
             {faqEntity.length ? (
               <Faq
                 items={faqEntity.map((q, i) => ({

@@ -29,15 +29,28 @@ export default function ContactPage() {
         </Section>
 
         {before.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title}>
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            aside={
+              section.steps?.length ? (
+                <figure className="ss-figure">
+                  <table className="ss-table">
+                    <caption>What to send, at a glance</caption>
+                    <thead><tr><th scope="col">You are asking about</th><th scope="col">Include</th></tr></thead>
+                    <tbody>
+                      {section.steps.map((step, i) => (
+                        <tr key={i}><th scope="row">{step.title}</th><td>{step.body}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <figcaption>Copy the same details into the form above.</figcaption>
+                </figure>
+              ) : undefined
+            }
+          >
             {section.body ? <p><Copy text={section.body} /></p> : null}
-            {section.steps?.length ? (
-              <ul className="ss-points">
-                {section.steps.map((step, i) => (
-                  <li key={i}><span><strong>{step.title}</strong> — {step.body}</span></li>
-                ))}
-              </ul>
-            ) : null}
           </Section>
         ))}
       </main>
