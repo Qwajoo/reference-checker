@@ -9,6 +9,8 @@ const ALLOWED_EVENTS = new Set([
   "export",
   "cta_click",
   "purchase",
+  "checkout_started",
+  "first_paid_use",
   "allowance_exhausted",
   "page_view",
 ]);

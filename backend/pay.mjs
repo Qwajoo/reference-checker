@@ -12,6 +12,67 @@ export const TIERS = [
 
 const WAFFO_BASE = "https://api.waffo.ai";
 
+// Funnel event sink (exp-measure-funnel-20261225). Never throws: a failed
+// event write must not break checkout, return or webhook handling.
+async function writeFunnelEvent(env, name, path, props) {
+  try {
+    const hex = Array.from(crypto.getRandomValues(new Uint8Array(8)))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    )
+      .bind(`evt_${hex}`, name, path, props ? JSON.stringify(props) : null, Date.now(), null)
+      .run();
+  } catch (e) {
+    console.error("funnel event write failed", name, e?.message || e);
+  }
+}
+
+async function purchaseEventExists(env, orderId) {
+  try {
+    const row = await env.DB.prepare(
+      "SELECT id FROM shipsite_events WHERE name = 'purchase' AND props LIKE ? LIMIT 1"
+    )
+      .bind(`%"order_id":"${orderId}"%`)
+      .first();
+    return Boolean(row);
+  } catch {
+    return false;
+  }
+}
+
+// purchase (+ first_paid_use on the buyer's first paid grant), deduped by
+// order_id so webhook retries never double-count.
+export async function writePurchaseFunnel(env, row, tier) {
+  if (!row || !tier) return;
+  try {
+    if (!(await purchaseEventExists(env, row.id))) {
+      await writeFunnelEvent(env, "purchase", "/pricing/", {
+        plan_id: tier.id,
+        order_id: row.id,
+        amount_usd: tier.price,
+        provider: "waffo",
+      });
+    }
+    const firstPaid = row.google_sub
+      ? !(await env.DB.prepare(
+          "SELECT id FROM orders WHERE google_sub = ? AND status = 'paid' AND id != ? LIMIT 1"
+        )
+          .bind(row.google_sub, row.id)
+          .first())
+      : false;
+    if (firstPaid) {
+      await writeFunnelEvent(env, "first_paid_use", "/pricing/", {
+        plan_id: tier.id,
+        order_id: row.id,
+      });
+    }
+  } catch (e) {
+    console.error("funnel purchase write failed", e?.message || e);
+  }
+}
+
 function pemToBuffer(pem) {
   const body = pem.replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, "");
   const raw = atob(body);
@@ -274,6 +335,15 @@ export async function handlePay(pathname, request, env) {
         Date.now()
       )
       .run();
+    await writeFunnelEvent(env, "checkout_started", "/pricing/", {
+      plan_id: tier.id,
+      order_id: orderId,
+      provider: "waffo",
+      moment: shipsiteMoment || null,
+      offer: shipsiteOffer || null,
+      sfr: shipsiteRef || null,
+      path: "/pricing/",
+    });
     return Response.redirect(waffo.checkoutUrl, 302);
   }
 
@@ -299,6 +369,7 @@ export async function handlePay(pathname, request, env) {
     }
     const tier = tierById(row.plan);
     const granted = await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
+    if (granted) await writePurchaseFunnel(env, row, tier);
     return Response.redirect(`${origin}/?payment=${granted ? "done" : "settled"}&credits=1`, 302);
   }
 
@@ -347,7 +418,8 @@ export async function handlePay(pathname, request, env) {
           .bind(buyerEmail, row.id).run().catch(() => {});
       }
       const tier = tierById(row.plan);
-      await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
+      const grantedWebhook = await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
+      if (grantedWebhook) await writePurchaseFunnel(env, row, tier);
       return json({ ok: true });
     }
     if (type.startsWith("refund")) {
