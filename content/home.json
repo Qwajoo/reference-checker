@@ -3,7 +3,7 @@
   "description": "Free reference checker: paste or upload a reference list and see every entry parsed and corrected before you check it. Credit packs from $9.99 unlock the full publication check.",
   "h1": "Reference checker: check citations before you submit",
   "hint": "Paste your list or upload a file and check references free — no sign-up.",
-  "updated": "2026-12-29",
+  "updated": "2026-12-26",
   "heroText": "Give the checker the reference list from your manuscript and it splits it into individual entries you can correct on screen — the split and the parse run entirely in your own browser. When you are ready for the full publication check, a one-time credit pack verifies every entry against Crossref, OpenAlex, PubMed and arXiv, flags [retracted references](/pricing/), matches in-text citations against the list, and hands back a corrected file in six citation formats.",
   "ctas": [
     {
