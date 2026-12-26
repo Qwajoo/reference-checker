@@ -34,9 +34,9 @@ const TIER_IDS: Record<string, string> = {
 /** One size row per pack: its references, price and price a reference. */
 const SIZES: Record<string, { refs: string; per100: string }> = {
   Free: { refs: "3 free checks a day · up to 25 references a check", per100: "Free" },
-  Starter: { refs: "2,000 cloud references", per100: "≈$0.50 per 100" },
-  Researcher: { refs: "8,000 cloud references", per100: "≈$0.25 per 100" },
-  Pro: { refs: "40,000 cloud references", per100: "≈$0.12 per 100" },
+  Starter: { refs: "2,000 cloud references", per100: "$0.005 per reference" },
+  Researcher: { refs: "8,000 cloud references", per100: "$0.0025 per reference" },
+  Pro: { refs: "40,000 cloud references", per100: "$0.00125 per reference" },
 };
 
 export default function PricingPage() {
