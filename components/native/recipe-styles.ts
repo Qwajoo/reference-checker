@@ -61,9 +61,9 @@ button.rc-primary[aria-disabled="true"]{background:var(--surface);color:var(--te
 button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
 .ss-drop .ss-file{border-color:var(--accent);color:#0B4A3D;font-weight:700;}
 /* Chrome: skip link, header, footer */
-.rc-skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:10px 16px;border-radius:0 0 var(--radius-inner) 0;z-index:50;font-weight:600;}
-.rc-skip:focus-visible{left:0;}
-.rc-skip{transition:none;}
+.rc-skip{position:fixed;left:16px;top:-120px;background:var(--surface);color:var(--text);padding:10px 16px;border-radius:var(--radius-inner);z-index:100;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:none;}
+.rc-skip:focus,.rc-skip:focus-visible{top:12px;left:16px;outline:2px solid var(--accent);outline-offset:2px;}
+main#main:focus{outline:none;}
 .ss-header{font-size:16px;}
 .rc-header-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:12px 24px;}
 .rc-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-family:'Lora',Georgia,serif;font-size:18px;text-decoration:none;color:var(--on-band);}
@@ -102,8 +102,8 @@ button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
 .rc-plan-soon{margin-top:18px;}
 /* Home first screen */
 .rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:80ch;}
-.rc-home-hint{max-width:80ch;margin:0;padding:0 24px;font-size:16px;color:var(--text-quiet);}
-.rc-home-intro{max-width:80ch;margin:0;padding:0 24px;font-size:17px;}
+.rc-home-hint{margin:0;padding:0;font-size:16px;color:var(--text-quiet);}
+.rc-home-intro{margin:0;padding:0;font-size:17px;}
 .rc-plan-soon-strong{display:block;margin-top:6px;font-size:14px;color:var(--text-quiet);}
 /* Tool extras */
 .rc-tabs{display:flex;gap:8px;margin-bottom:0;}
@@ -145,11 +145,14 @@ button.rc-primary[aria-disabled="true"]:hover{background:var(--surface);}
  * Paragraphs and list items take the measure token (60ch, about 68 characters
  * a line) so reading text never runs past ~75 characters; wider children such
  * as tables keep the section's own width. */
-main .ss-section{max-width:80ch;}
+main{--ss-measure:760px;--ss-lead:880px;}
+main .ss-section{margin-top:0;padding-block:var(--ss-section);}
+main .ss-section:not(.ss-band) + .ss-section:not(.ss-band){margin-top:0;padding-block-start:var(--ss-section);}
 main .ss-section p,main .ss-section li{max-width:var(--ss-measure);}
-.rc-lede{max-width:var(--ss-measure);}
-main .ss-section + .ss-section{margin-top:var(--space-section,72px);}
-main > .rc-root + .ss-section, main > .rc-root + .ss-container, main > .ss-container + .ss-section{margin-top:var(--space-section,72px);}
-main > .ss-container + .rc-root, main > .rc-root{margin-top:var(--space-section,72px);}
+main .ss-head,main .ss-lead,main .ss-section h1,main .ss-section h2,main .ss-section h3,main h1,main h2,main h3,.rc-lede,.rc-home-h1,.rc-home-hint,.rc-home-intro{max-width:880px;text-wrap:balance;}
+.rc-lede{max-width:880px;text-wrap:balance;}
+main p,main li{text-wrap:pretty;}
+main > .rc-root{margin-top:0;}
 .rc-root + .rc-root{margin-top:0;}
+.rc-who-img{display:block;width:100%;max-width:760px;height:auto;border-radius:var(--radius-inner);border:1px solid var(--line);margin-top:16px;}
 `;

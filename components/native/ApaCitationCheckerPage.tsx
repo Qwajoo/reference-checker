@@ -23,7 +23,7 @@ export default function ApaCitationCheckerPage() {
   return (
     <>
       <SiteHeader config={siteConfig} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <div className="ss-container rc-page-head">
           <h1>{data.h1}</h1>
           <p className="rc-lede"><Copy text={data.heroText} /></p>

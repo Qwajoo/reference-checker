@@ -62,7 +62,7 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader config={siteConfig} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <div className="ss-container rc-home-hero">
           <h1 className="rc-home-h1">{data.h1}</h1>
           {data.hint ? <p className="rc-home-hint">{data.hint}</p> : null}
@@ -136,6 +136,16 @@ export default function HomePage() {
           <summary>Full detail — what the check covers, how a result reads, a worked example, who uses it, limits</summary>
         {(data.sections ?? []).map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            {section.id === "who-its-for" ? (
+              <img
+                className="rc-who-img"
+                src="/images/who-desk.png"
+                alt="Abstract rows of muted lines, each ending in a small coloured dot"
+                width={800}
+                height={600}
+                loading="lazy"
+              />
+            ) : null}
             {section.steps?.length ? (
               <Points
                 ordered
