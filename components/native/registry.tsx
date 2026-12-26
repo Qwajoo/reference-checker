@@ -12,6 +12,7 @@ import TermsPage from "./TermsPage";
 import CookiesPage from "./CookiesPage";
 import RefundPage from "./RefundPage";
 import CitationCheckerPage from "./CitationCheckerPage";
+import ApaCitationCheckerPage from "./ApaCitationCheckerPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -32,5 +33,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/refund/": RefundPage,
   "/citation-checker/": CitationCheckerPage,
+  "/apa-citation-checker/": ApaCitationCheckerPage,
 };
 

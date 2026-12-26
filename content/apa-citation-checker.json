@@ -1,0 +1,80 @@
+{
+  "title": "APA Citation Checker: Verify Reference Lists",
+  "description": "Check APA reference lists with our free APA citation checker. Review parsed entries, then unlock database verification and evidence links with credits.",
+  "h1": "APA Citation Checker",
+  "heroText": "Paste your APA reference list into the checker on this page and review how each entry is read before checking begins. You can fine-tune the authors, year, title and source, then run the check without signing up. The free result is a parsed overview, not proof that the publications exist. Use a one-time credit pack when you want publication checks against Crossref, OpenAlex, PubMed and arXiv, with evidence links and corrected output.",
+  "ctas": [
+    {
+      "label": "Explore the general citation checker",
+      "href": "/citation-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-the-apa-checker-works",
+      "title": "How to check an APA reference list here",
+      "body": "This page is a working APA-focused entry point to the same [reference checker](/) used across the site, not a separate formatting engine. Paste a reference list into the tool, or use an upload option offered by the checker. Parsing happens first: the tool splits the text into entries and identifies the authors, year, title and source for each one.\n\nAlways inspect that review step. APA punctuation, line wrapping, an edited title or an unusual source can affect how an entry is divided. Correct a surname, restore missing title words or move a year back to the right field before running the check. These edits matter because a database search can only use the information supplied to it.\n\nThe free workflow gives you the parsed overview with no sign-up. You can process up to 25 references per check and run 3 checks a day. A list larger than that allowance, or a fourth check on the same day, is handed off to a credit pack. Free parsing helps you see and correct the structure of your list; it does not confirm that the entries match real publications."
+    },
+    {
+      "id": "free-parsing-and-database-verification",
+      "title": "What credits add beyond free parsing",
+      "body": "An entry can look perfectly plausible and still be invented, or it can describe a real paper with the wrong year or author. A credit pack runs publication checks against Crossref, OpenAlex, PubMed and arXiv, using the reviewed entry details rather than treating the reference as a formatting exercise. The results distinguish publications that are found from mismatches, entries that are not found and retracted work.\n\nDatabase results include evidence links so you can open the underlying record and judge the match yourself. [Crossref](https://www.crossref.org/) maintains publication metadata and DOI records, while the other sources extend coverage across biomedical literature and preprints. Credits also provide corrected output to help you apply the verified record details. Current pack sizes and prices are listed on the [pricing page](/pricing/). There is no subscription — you buy a pack once and the credits do not expire."
+    },
+    {
+      "id": "sample-apa-result",
+      "title": "Sample APA output: what a publication check shows",
+      "body": "The sample below illustrates the kind of entry-level output a full publication check is designed to provide. It is an illustrative preview, not a report generated for your list. Each entry keeps its APA text beside a publication status and, where available, a link to supporting database evidence.\n\nThe review step comes before results like these. If “Vance & Iyer” were accidentally parsed as the title and 2022 disappeared from the year field, correcting those fields before checking would give the database query a much better chance of finding the intended record.",
+      "items": [
+        {
+          "title": "Found — Martinez, R., & Chen, L. (2021). Sleep quality and recall in older adults. Journal of Cognitive Health, 14(3), 210–228.",
+          "body": "The publication record is located and its principal details align with the submitted entry. An evidence link leads to the database record so you can inspect the match, rather than relying only on the status label."
+        },
+        {
+          "title": "Mismatch — Okafor, A. (2019). Rural broadband and labor mobility. Development Economics Review, 8(2), 55–71.",
+          "body": "A publication matches closely, but at least one supplied detail disagrees with its record. The mismatch result is a prompt to compare author names, publication year, title, journal and publication details against the linked evidence."
+        },
+        {
+          "title": "Not found — Vance, P., & Iyer, S. (2022). Gesture-based interfaces for clinical documentation. Human Factors in Computing, 19(1), 12–30.",
+          "body": "The queried sources did not return a publication that can be matched to this entry. That can indicate an AI-hallucinated reference, but a spelling error, an incomplete title or another parsing mistake can also explain it, so revisit the review fields and the evidence before deleting it."
+        },
+        {
+          "title": "Retracted — an otherwise matching publication with a retraction notice",
+          "body": "A retracted result means the publication record is connected to a formal retraction, not merely that its APA punctuation is wrong. Follow the evidence link to read the notice and decide how the citation should be handled in your manuscript."
+        }
+      ]
+    },
+    {
+      "id": "apa-7-formatting-notes",
+      "title": "APA 7 notes for a cleaner reference list",
+      "body": "APA 7 conventions and publication verification solve different problems. A reference can be formatted correctly and still name a nonexistent paper, while a real paper can appear in a reference list with faulty punctuation or capitalization. Use the conventions below as a manual review guide, with the official [APA Style reference guidance](https://apastyle.apa.org/style-grammar-guidelines/references) as the authority for full rules.\n\nFor a journal article, put the author or authors first, with surnames followed by initials, and place the publication year in parentheses after them: Martinez, R., & Chen, L. (2021). Use an ampersand before the final author in a two-author reference, and follow the year with a period. Arrange the reference list alphabetically by the first author's surname; author-date order also governs how citations are abbreviated in text, such as (Martinez & Chen, 2021).\n\nUse sentence case for an article title: capitalize the first word, the first word after a colon and proper nouns, rather than capitalizing every major word. In “Sleep quality and recall in older adults,” the journal article title is not italicized. Italicize the journal title and volume number, but not the issue number in parentheses: *Journal of Cognitive Health*, *14*(3), 210–228. Include the page range after the issue and end a conventional journal reference with a period.\n\nA DOI belongs at the end in URL form: https://doi.org/... . Do not put “Retrieved from” in front of it, and avoid ending the DOI with a period that a reader might mistake for part of the address. Book titles use sentence case and italics, with publisher information rather than a journal volume and page range. These conventions help you format sources consistently; database verification instead checks whether a corresponding publication record exists and whether its authors, year, title and source agree with your entry."
+    },
+    {
+      "id": "what-the-check-does-not-cover",
+      "title": "Record verification is not full APA style checking",
+      "body": "This APA citation checker verifies reference records and mismatches. It does not certify complete APA 7 compliance or inspect every formatting detail. It is not a substitute for reviewing italics, hanging indents, double spacing, alphabetical ordering, punctuation around every source type, page-specific rules or how your in-text citations are written.\n\nThe same boundary applies after a database match: a “found” result concerns the publication record, not the typography of your bibliography. Treat the general [citation checker](/citation-checker/) explanation as background on verification methods, and use APA Style guidance for style decisions. The checker does not promise APA 7, BibTeX or other format-export buttons that are not present on the page."
+    },
+    {
+      "id": "run-your-apa-check",
+      "title": "Run the checker on your own list",
+      "body": "Start with the reference list you intend to submit, review every parsed author, year, title and source, and fix parsing errors before you interpret any result. Then decide whether the free parsed overview is enough for the moment or whether you need database verification with evidence links and corrected output.\n\n[Check references](#checker)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this checker verify APA formatting?",
+      "answer": "Only partly, and not in the way an APA proofreader would. It parses reference entries into fields and can show that details are missing or organized unexpectedly, but its publication check is concerned with bibliographic records and mismatches. It does not certify complete APA 7 compliance. You should still review sentence case, italics, punctuation, ordering, indentation and the treatment of your particular source type against current APA Style guidance. A found result means the publication record supports the entry's core details; it is not a pass mark for every formatting convention."
+    },
+    {
+      "question": "Are my references checked against real publications?",
+      "answer": "Not during free parsing. That stage splits and structures your list and gives you a parsed overview, which is useful for spotting dropped words, merged entries and misplaced fields, but it cannot establish that a paper exists. Publication verification is a credit-based stage. It checks reviewed entries against Crossref, OpenAlex, PubMed and arXiv, returning publication statuses such as found, mismatch, not found or retracted. Evidence links let you inspect the database records directly instead of accepting an unexplained verdict, which is especially important before acting on a not-found result."
+    },
+    {
+      "question": "What are the exact free limits?",
+      "answer": "You can paste a reference list, review and fine-tune the parsed authors, year, title and source, and receive the parsed overview free with no sign-up. The allowance is up to 25 references per check and 3 checks a day. Free parsing does not include publication verification in external databases. If your list is larger than the per-check allowance, or you try to run a fourth check within the daily allowance, the tool hands you off to a credit pack so you can continue with paid verification."
+    },
+    {
+      "question": "What do credits unlock?",
+      "answer": "Credits unlock publication checks against Crossref, OpenAlex, PubMed and arXiv for the entries you submit. You receive status results for real publication records, mismatches, entries not found and retracted work, together with evidence links you can open and assess. Corrected output is also supplied to help you revise entries using verified record details. This is deeper verification than free parsing, not a guarantee of complete APA formatting. Pack sizes and current prices are shown on the pricing page, and pack credits do not expire."
+    }
+  ]
+}

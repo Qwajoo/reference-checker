@@ -31,6 +31,7 @@ export default function CitationCheckerPage() {
               </Link>
             ))}
           </div>
+          <p>Related APA tool: <Link href="/apa-citation-checker/">APA Citation Checker</Link></p>
         </div>
 
         {data.sections.map((section) => (

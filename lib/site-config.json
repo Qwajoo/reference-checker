@@ -221,6 +221,17 @@
       "navLabel": "Citation Checker Guide",
       "lastModified": "2026-12-25",
       "canonical": "/citation-checker/"
+    },
+    {
+      "path": "/apa-citation-checker/",
+      "contentKey": "apa-citation-checker",
+      "role": "tool_variant",
+      "title": "APA Citation Checker: Verify Your Reference List",
+      "description": "Check APA reference lists with our free APA citation checker. Review parsed entries, then unlock database verification and evidence links with credits.",
+      "index": true,
+      "navLabel": "APA Citation Checker",
+      "lastModified": "2026-12-26",
+      "canonical": "/apa-citation-checker/"
     }
   ],
   "nav": [
@@ -1075,6 +1086,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "APA Citation Checker",
+          "href": "/apa-citation-checker/"
         },
         {
           "label": "Citation Checker Guide",
