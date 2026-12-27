@@ -26,18 +26,20 @@ export default function ApaCitationCheckerPage() {
       <main id="main" tabIndex={-1}>
         <div className="ss-container rc-page-head">
           <h1>{data.h1}</h1>
-          <p className="rc-lede"><Copy text={data.heroText} /></p>
-          <div className="rc-lead-line" style={{ justifyContent: "flex-start", gap: "12px", marginTop: "20px" }}>
-            {data.ctas.map((cta) => (
-              <Link key={`${cta.href}-${cta.label}`} href={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"}>
-                {cta.label}
-              </Link>
-            ))}
-          </div>
         </div>
 
         <div id="checker" className="ss-container" style={{ scrollMarginTop: "96px" }}>
           <RefSplit strings={strings} />
+          <div className="rc-tool-after">
+            <p className="rc-lede"><Copy text={data.heroText} /></p>
+            <div className="rc-lead-line" style={{ justifyContent: "flex-start", gap: "12px", marginTop: "20px" }}>
+              {data.ctas.map((cta) => (
+                <Link key={`${cta.href}-${cta.label}`} href={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"}>
+                  {cta.label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
 
         {data.sections.map((section) => (

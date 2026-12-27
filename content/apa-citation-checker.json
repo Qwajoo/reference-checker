@@ -74,7 +74,7 @@
     },
     {
       "question": "What do credits unlock?",
-      "answer": "Credits unlock publication checks against Crossref, OpenAlex, PubMed and arXiv for the entries you submit. You receive status results for real publication records, mismatches, entries not found and retracted work, together with evidence links you can open and assess. Corrected output is also supplied to help you revise entries using verified record details. This is deeper verification than free parsing, not a guarantee of complete APA formatting. Pack sizes and current prices are shown on the pricing page, and pack credits do not expire."
+      "answer": "Credits unlock publication checks against Crossref, OpenAlex, PubMed and arXiv for the entries you submit. You receive status results for real publication records, mismatches, entries not found and retracted work, together with evidence links you can open and assess. Corrected output is also supplied to help you revise entries using verified record details. This is deeper verification than free parsing, not a guarantee of complete APA formatting. Run the free parsed overview first to catch split and field errors, and decide on database verification once the reviewed entries read the way you intend."
     }
   ]
 }
