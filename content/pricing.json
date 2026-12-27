@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Free — $0",
-          "body": "On-device checking: reference list parsing, in-text citations matched against the list, and format checks. Up to 3 checks a day with 25 references a check — no sign-up, nothing uploaded."
+          "body": "On-device checking: reference list parsing, in-text citations matched against the list, and format checks. Up to 25 references per check, 3 checks per day — no sign-up, nothing uploaded."
         },
         {
           "title": "Starter — $9.99 once",
@@ -158,6 +158,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. There is no subscription and no auto-renewal. When a pack runs out, you choose whether to buy another."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many references can I check for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Up to 25 references per check, 3 checks per day on the free on-device checker, with no sign-up and nothing uploaded."
             }
           }
         ]
