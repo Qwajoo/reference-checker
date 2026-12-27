@@ -41,6 +41,9 @@ export function handleEvents(request, env) {
       if (!env.DB) return new Response(null, { status: 202 });
       const body = await request.json();
       const name = clean(body?.name, MAX_NAME);
+      if (name === "trial_task") {
+        return Response.json({ error: "bad_event" }, { status: 400 });
+      }
       if (!name || !ALLOWED_EVENTS.has(name)) {
         return Response.json({ error: "bad_event" }, { status: 400 });
       }

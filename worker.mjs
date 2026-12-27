@@ -216,7 +216,7 @@ export default {
         const { handleEvents } = await import("./backend/events.mjs");
         api = handleEvents(request, env);
       }
-      else if (pathname === "/api/check" && request.method === "POST") api = handleCheck(request, env);
+      else if (pathname === "/api/check" && request.method === "POST") api = handleCheck(request, env, ctx);
       else if (pathname === "/api/credits" && request.method === "GET") {
         const { getSession, getCredits, json } = await import("./backend/db.mjs");
         const session = env.DB ? await getSession(request, env) : null;

@@ -5,6 +5,7 @@
 // retraction detection -> per-entry verdict + evidence links.
 // GEMINI_API_KEY unset => regex parse only (deterministic fallback).
 import { json, getSession, getCredits, randomId } from "./db.mjs";
+import { recordTrialTask, TRIAL_TASK_PROJECT_ID } from "./trial-task.mjs";
 
 const DOI_RE = /\b10\.\d{4,9}\/[^\s"<>]+[^\s"<>.,;]/i;
 const YEAR_RE = /\b(19|20)\d{2}\b/;
@@ -73,8 +74,9 @@ function doiOf(entry) {
 }
 
 // Gemini (Flash-Lite) deep parse: structured fields for one messy entry.
-async function geminiParse(env, text) {
+async function geminiParse(env, text, meta) {
   if (!env.GEMINI_API_KEY) return null; // deterministic regex parse stays in charge
+  if (meta) meta.usedGemini = true;
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
     {
@@ -146,7 +148,7 @@ async function verifyArxiv(parsed) {
   return titles.length ? { title: titles[0], source: "arxiv" } : null;
 }
 
-async function verifyEntry(entry, env) {
+async function verifyEntry(entry, env, meta) {
   const raw = entryText(entry);
   let parsed = {
     title: titleOf(raw),
@@ -156,7 +158,7 @@ async function verifyEntry(entry, env) {
   // Dirty entries (no DOI, malformed) go through Gemini for structured fields.
   const looksDirty = !parsed.doi && (!parsed.title || parsed.title.split(" ").length < 4);
   if (looksDirty) {
-    const better = await geminiParse(env, raw);
+    const better = await geminiParse(env, raw, meta);
     if (better?.title) parsed = {
       title: better.title ?? parsed.title,
       year: String(better.year ?? parsed.year ?? ""),
@@ -215,7 +217,16 @@ async function verifyEntry(entry, env) {
 
 const MAX_ENTRIES = 500;
 
-export async function handleCheck(request, env) {
+async function logicalJobId(session, body, entries) {
+  if (typeof body?.job_id === "string" && body.job_id.trim() && body.job_id.length <= 128) {
+    return body.job_id.trim();
+  }
+  const bytes = new TextEncoder().encode(JSON.stringify(["check_job", session.google_sub, entries]));
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return "job_" + Array.from(digest.slice(0, 12), (n) => n.toString(16).padStart(2, "0")).join("");
+}
+
+export async function handleCheck(request, env, ctx) {
   if (request.method !== "POST") return json({ error: "not_found" }, 404);
   const session = await getSession(request, env);
   if (!session) return json({ error: "auth_required" }, 401);
@@ -228,20 +239,64 @@ export async function handleCheck(request, env) {
   entries = entries.map(entryText).filter(Boolean).slice(0, MAX_ENTRIES);
   if (!entries.length) return json({ error: "no_entries" }, 400);
 
-  const balance = await getCredits(env, session.google_sub);
-  if (balance < entries.length) return json({ error: "allowance_exhausted", remaining_credits: balance }, 402);
+  // Server-only settlement measurement on existing shipsite_events. Facts come
+  // only from server evidence: /api/check reserves paid pack credits atomically;
+  // there is no server-enforced 30-day free allowance here, so allowance and
+  // covered_from stay null (continuous cross-client coverage is not proven).
+  const analyticsAllowed = request.headers.get("Sec-GPC") !== "1" &&
+    request.headers.get("DNT") !== "1" &&
+    request.headers.get("x-shipsite-block-analytics") !== "1";
+  const baseTask = {
+    projectId: TRIAL_TASK_PROJECT_ID,
+    production: true,
+    realVisitor: true,
+    analyticsAllowed,
+    probe: Boolean(request.headers.get("x-shipsite-probe")) || body?.probe === true,
+    sample: body?.sample === true,
+    test: body?.test === true || request.headers.get("x-shipsite-test") === "1",
+  };
+  const settle = async (outcome, access, jobId, costMicros) => {
+    await recordTrialTask(env.DB, {
+      ...baseTask,
+      jobId,
+      outcome,
+      access,
+      costMicros,
+      allowance: null,
+      hit: false,
+      coveredFrom: null,
+      completedAt: new Date().toISOString(),
+    }).catch(() => {});
+  };
 
-  const verdicts = [];
-  for (const entry of entries) {
-    verdicts.push(await verifyEntry(entry, env));
+  const jobId = await logicalJobId(session, body, entries);
+  const balance = await getCredits(env, session.google_sub);
+  if (balance < entries.length) {
+    await settle("error", null, jobId, 0);
+    return json({ error: "allowance_exhausted", remaining_credits: balance }, 402);
   }
 
-  // Atomic decrement: only subtract if the balance still covers the run, so a
-  // concurrent tab can never drive the balance negative.
+  // Atomic decrement FIRST (reserve the entitlement): only subtract if the
+  // balance still covers the run, so a concurrent tab can never drive it below 0.
   const spent = await env.DB.prepare(
     "UPDATE credit_balance SET credits = credits - ?, updated_at = ? WHERE google_sub = ? AND credits >= ?"
   ).bind(entries.length, Date.now(), session.google_sub, entries.length).run();
-  if (!spent.meta?.changes) return json({ error: "allowance_exhausted", remaining_credits: balance }, 402);
+  if (!spent.meta?.changes) {
+    await settle("error", null, jobId, 0);
+    return json({ error: "allowance_exhausted", remaining_credits: balance }, 402);
+  }
+
+  const meta = { usedGemini: false };
+  const verdicts = [];
+  try {
+    for (const entry of entries) {
+      verdicts.push(await verifyEntry(entry, env, meta));
+    }
+  } catch (err) {
+    await settle("error", "paid", jobId, meta.usedGemini ? null : 0);
+    throw err;
+  }
+
   await env.DB.prepare(
     "INSERT INTO check_runs (id, google_sub, entries, created_at) VALUES (?, ?, ?, ?)"
   ).bind(randomId("run"), session.google_sub, entries.length, Date.now()).run().catch(() => {});
@@ -249,6 +304,7 @@ export async function handleCheck(request, env) {
   const counts = {};
   for (const v of verdicts) counts[v.status] = (counts[v.status] ?? 0) + 1;
   const remaining = await getCredits(env, session.google_sub);
+  await settle(verdicts.length === entries.length ? "ok" : "error", "paid", jobId, meta.usedGemini ? null : 0);
   return json({
     entries: verdicts,
     counts,
