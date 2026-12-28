@@ -27,27 +27,29 @@ export default function FakeCitationCheckerPage() {
       <main id="main" tabIndex={-1}>
         <div className="ss-container rc-page-head">
           <h1>{data.h1}</h1>
-          {data.heroText ? <p className="rc-lede"><Copy text={data.heroText} /></p> : null}
-          {data.ctas?.length ? (
-            <div className="ss-actions">
-              {data.ctas.map((cta) => (
-                <Link key={cta.href + cta.label} href={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"}>
-                  {cta.label}
-                </Link>
-              ))}
-            </div>
-          ) : null}
+        </div>
+
+        <div id="checker" className="ss-container">
+          <RefSplit strings={uiStringsFor("en")} />
+          <div className="rc-tool-after">
+            {data.heroText ? <p className="rc-lede"><Copy text={data.heroText} /></p> : null}
+            {data.ctas?.length ? (
+              <div className="ss-actions">
+                {data.ctas.map((cta) => (
+                  <Link key={cta.href + cta.label} href={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"}>
+                    {cta.label}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </div>
 
         {data.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
-            {section.body?.split(/\n\n+/).map((block, i) =>
-              block.trim() === "{{checker}}" ? (
-                <RefSplit key={`checker-${i}`} strings={uiStringsFor("en")} />
-              ) : (
-                <p key={i}><Copy text={block} /></p>
-              )
-            )}
+            {section.body?.split(/\n\n+/).filter((block) => block.trim() !== "{{checker}}").map((block, i) => (
+              <p key={i}><Copy text={block} /></p>
+            ))}
             {section.items?.length ? (
               <Points
                 items={section.items.map((item, i) => ({
