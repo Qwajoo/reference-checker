@@ -143,7 +143,8 @@ main#main:focus{outline:none;}
 main{--ss-measure:760px;--ss-lead:880px;}
 main .ss-section{margin-top:0;padding-block:var(--ss-section);}
 main .ss-section:not(.ss-band) + .ss-section:not(.ss-band){margin-top:0;padding-block-start:var(--ss-section);}
-main > .ss-container,main > .rc-root,main > details.rc-depth{margin-top:0;margin-bottom:0;padding-block:var(--ss-section);}
+main > .ss-container,main > .rc-root{margin-top:0;margin-bottom:0;padding-block:var(--ss-section);}
+main > details.rc-depth{margin-top:0;margin-bottom:0;padding-block:var(--space-xs);}
 main > .ss-container:first-child,main > .ss-section:first-child{padding-block-start:0;}
 main > .ss-container .rc-tool-after{margin-top:var(--space-l);}
 main .ss-section p,main .ss-section li{max-width:var(--ss-measure);}
