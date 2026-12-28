@@ -63,7 +63,7 @@ export default function HomePage() {
     <>
       <SiteHeader config={siteConfig} />
       <main id="main" tabIndex={-1}>
-        <div className="ss-container rc-home-hero">
+        <div className="rc-home-hero">
           <h1 className="rc-home-h1">{data.h1}</h1>
           {data.hint ? <p className="rc-home-hint">{data.hint}</p> : null}
         </div>

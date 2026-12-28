@@ -1,7 +1,7 @@
 import Link from "next/link";
 import content from "@/content/apa-citation-checker.json";
 import siteConfig from "@/lib/site-config.json";
-import { Cards, Faq, Section } from "@/components/Layout";
+import { Cards, Closing, Faq, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import RefSplit from "@/components/native/RefSplit";
 import { Copy } from "@/components/native/copy";
@@ -71,6 +71,12 @@ export default function ApaCitationCheckerPage() {
             }))}
           />
         </Section>
+
+        <Closing
+          title="Add your references first"
+          line="Paste your APA reference list into the checker above and run the check before you submit."
+          action={<Link href="#checker" className="ss-primary">Run the APA check</Link>}
+        />
       </main>
       <SiteFooter config={siteConfig} />
     </>

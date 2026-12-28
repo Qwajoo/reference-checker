@@ -153,7 +153,7 @@ main > .ss-container:first-child,main > .ss-section:first-child{padding-block-st
 main > .ss-container .rc-tool-after{margin-top:var(--space-l);}
 main .ss-section p,main .ss-section li{max-width:var(--ss-measure);}
 main .ss-head,main .ss-lead,main .ss-section h1,main .ss-section h2,main .ss-section h3,main h1,main h2,main h3,.rc-lede,.rc-home-h1,.rc-home-hint,.rc-home-intro{max-width:880px;text-wrap:balance;}
-.rc-lede{max-width:880px;text-wrap:balance;}
+.rc-lede{max-width:56ch;text-wrap:balance;}
 main p,main li{text-wrap:pretty;}
 .rc-root + .rc-root{margin-top:0;}
 .rc-who-img{display:block;width:100%;max-width:760px;height:auto;border-radius:var(--radius-inner);border:1px solid var(--line);margin-top:16px;}

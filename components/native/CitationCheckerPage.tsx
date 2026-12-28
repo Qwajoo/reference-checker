@@ -35,7 +35,22 @@ export default function CitationCheckerPage() {
         </div>
 
         {data.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.items?.length ? section.body : undefined}>
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            lead={section.items?.length ? section.body : undefined}
+            aside={section.items?.length ? (
+              <nav aria-label="On this page">
+                <h3 className="ss-point-title">On this page</h3>
+                <ul>
+                  {data.sections.map((s) => (
+                    <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            ) : undefined}
+          >
             {section.items?.length ? (
               <Points
                 items={section.items.map((item, i) => ({
