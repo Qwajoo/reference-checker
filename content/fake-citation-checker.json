@@ -1,0 +1,72 @@
+{
+  "title": "Fake Citation Checker: Spot Fabricated References",
+  "description": "Use a fake citation checker to spot AI-hallucinated references: parse your list free, inspect entries and run full publication checks with credits.",
+  "h1": "Fake Citation Checker: How to Spot AI-Hallucinated and Fabricated References",
+  "heroText": "A fake citation checker answers a specific question: does the publication in this reference exist, and does the real record match the authors, title and publication details you wrote? Use the checker below to parse your reference list and inspect it immediately, then run full database checks on entries you need verified. This guide walks you through parsing, checking and interpreting doubtful results without mistaking a formatting problem for fabrication.",
+  "ctas": [
+    {
+      "label": "Run the fake citation checker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the general Citation Checker guide",
+      "href": "/citation-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "run-the-checker",
+      "title": "Start with your reference list",
+      "body": "{{checker}}\n\nPaste a list into the checker above, or [open the checker on the home page](/) if you prefer to work there. You do not need to sign up to parse your references and inspect the parsed list.\n\nFor a trustworthy result, resist the temptation to send a messy list straight to a database. Reference checkers can only query the entries they are given. A run-on paragraph, a missing surname or a title broken by a line wrap can turn a genuine publication into a misleading lookup. The steps below show how to prepare the list, run the appropriate check and use the evidence rather than reacting to a single label."
+    },
+    {
+      "id": "verification-not-formatting",
+      "title": "Verification is different from citation formatting",
+      "body": "Detecting a fabricated or AI-hallucinated reference is a verification task. The core questions are whether the cited publication exists and whether the publication that does exist matches the entry in front of you. A title, author list and year can look scholarly while referring to nothing in the published record.\n\nFormatting is a separate job. Correct punctuation, italicization, capitalization and reference-list order can make an invented citation look polished. Likewise, a real paper can be cited with imperfect APA punctuation and still be genuine. A style checker cannot settle existence, and a database match does not certify that your bibliography style is correct.\n\nAI-generated references are especially good at exploiting that distinction. A model may combine a plausible researcher surname, a recognizable journal, a convincing year and a title that fits the surrounding paragraph. None of those elements proves that the combination was ever published. The useful check is therefore against publication records, followed by a comparison of the metadata in the record with the metadata in your entry."
+    },
+    {
+      "id": "paste-upload-and-review",
+      "title": "Paste or upload, then correct the parsed entries",
+      "body": "You can paste a reference list directly into the checker or upload your material in PDF, DOCX, BibTeX, TXT or TeX format. Pasting just the bibliography is often the cleanest route when your manuscript also contains headings, tables, figure captions and prose that could be mistaken for reference text.\n\nAfter parsing, review the entries before starting publication checks. The checker shows where it has separated one reference from the next; that preview is a working draft, not yet a verdict. Correct entries that were split or joined incorrectly, then tidy obvious transcription errors in the strings that will be matched. Manual editing here is fine-tuning the automatic parse, not rebuilding the bibliography by hand.",
+      "items": [
+        {
+          "title": "Look for broken boundaries",
+          "body": "Two short references may have been merged into one long entry, or a long reference may have been split after an author list or journal name. Separate merged entries and combine the fragments that belong together."
+        },
+        {
+          "title": "Repair damaged metadata",
+          "body": "PDF extraction can leave line breaks inside titles, stray hyphenation, page numbers embedded mid-reference or TeX commands where readable text belongs. Restore the title and author string so the lookup describes the work you intended to cite."
+        },
+        {
+          "title": "Check the decisive fields",
+          "body": "Before matching, make sure each entry has a coherent author list, year, title and source. If you included a DOI, confirm that it was copied completely and is not followed by punctuation that belongs to the bibliography rather than the identifier."
+        },
+        {
+          "title": "Keep doubtful originals visible",
+          "body": "Do not overwrite a suspicious entry with a citation you merely hope is right. Preserve the original list outside the checker so you can compare your edits, check the source manuscript and explain any change later."
+        }
+      ]
+    },
+    {
+      "id": "free-parse-and-full-check",
+      "title": "Know what the free parse proves — and what needs a full check",
+      "body": "The free browser check parses up to 25 references and allows 3 checks a day. This parsing and overview helps you see the structure of your bibliography and catch practical problems such as merged entries or incomplete references. It does not by itself prove that a publication exists. An invented reference can be cleanly separated, consistently punctuated and completely plausible-looking while still having no matching record.\n\nFor existence and metadata verification, the full publication check uses one-time credits. It verifies entries against Crossref, OpenAlex, PubMed and arXiv, selecting sources according to the kind of publication, and flags retracted references. Results are reported by their relationship to the publication record: found, mismatch, not found or retracted, with evidence you can inspect for flagged entries.\n\nCredits come from one-time packs rather than a subscription, and unused credits do not expire. You can review pack options on the [pricing page](/pricing/) when you decide which entries need full checking."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: from a suspect list to an evidence-based decision",
+      "body": "The following is an illustrative walkthrough of the kind of four-status output to expect; the titles are constructed for this example rather than offered as real publications. Suppose an AI-assisted draft ends with these entries:\n\nHartley, M., & Webb, J. (2020). Memory consolidation during language learning. Journal of Applied Cognition, 18(4), 401–419.\n\nSato, N. (2021). Coastal cities and heat exposure. Urban Climate Studies, 12(2), 88–103.\n\nBell, T., & Owusu, K. (2022). Remote triage in rural clinics. Journal of Community Medicine, 31(1), 14–29.\n\nNolan, E. (2018). Soil carbon after repeated drought. Agricultural Systems Review, 9(3), 155–170.\n\nBefore checking, suppose the paste joins Hartley & Webb to Sato. Separate them and repair Sato’s title where a line break left a fragment behind. Also notice that Bell & Owusu was copied with its initials incomplete. Use the manuscript or your source notes to restore the entry you meant to cite; do not guess an initial simply to make the string look tidy.\n\nIn a full-check result shaped like this example, Hartley & Webb returns found. The metadata and database evidence agree on the publication, so the existence question is settled for that entry. Sato returns mismatch: a close publication is located, but the year or source details differ from your entry. That points you to compare the original manuscript or PDF against the linked record rather than discard the reference.\n\nBell & Owusu returns not found. After you confirm that its title, authors and year were entered as intended, this becomes your strongest fabrication lead: an AI may have supplied a realistic-looking reference with no corresponding publication. Nolan returns retracted, a different problem altogether. A retracted work can be real and findable, so existence alone would have given you false reassurance.\n\nThe resulting action list is therefore specific. Keep Hartley & Webb, reconcile Sato with its evidence record, investigate and replace or remove Bell & Owusu after manual confirmation, and reassess Nolan because of its retraction. You do not need to rewrite the whole bibliography."
+    },
+    {
+      "id": "interpret-doubtful-results",
+      "title": "Interpret not found and mismatch results with care",
+      "body": "A not found result is evidence to investigate, not an automatic conviction. Missing matches can follow from a surname typo, an incorrect year, a title copied from a preprint or earlier working-paper version, extra words left in the title by parsing, or incomplete coverage for the particular kind of publication. The same entry can also fail if it was merged with its neighbour during parsing. Check those explanations before calling a reference fabricated.\n\nUse the evidence supplied by the full check. Open the database evidence links and compare the record with your original entry field by field. A close title with different authors is not the same situation as an exact title with a one-year discrepancy. For a mismatch, decide whether your citation contains the error or whether the located record is only a similar work. For a not found entry, try a clean manual search using a distinctive phrase from the title together with one author surname, then check a publisher page or DOI if you locate a candidate.\n\nTreat fabrication as a conclusion supported by repeated, consistent evidence: the intended reference cannot be located, no corrected version resolves the lookup, the metadata cannot be traced to a reliable source and the entry does not appear in a trusted copy of the source you drew it from. If you cannot verify it, do not leave it in a submission merely because removing it is inconvenient. Either find the real source and cite it accurately, rewrite the sentence so it does not rely on an unsupported claim, or remove the unsupported claim.\n\nRetracted results deserve direct action even though they prove existence. Read the linked record to confirm that the retraction applies to the paper you cited, then decide whether your argument can stand without it. Do not respond to a retraction flag by changing the year or title until the warning disappears."
+    },
+    {
+      "id": "related-checking-guides",
+      "title": "Continue with the guide that fits your whole bibliography",
+      "body": "If you need the broader workflow for reference-list verification, in-text citations and retracted or mismatched entries, read the [Citation Checker guide](/citation-checker/). If your bibliography uses APA style and you also want to separate style corrections from publication verification, use the [APA Citation Checker guide](/apa-citation-checker/).\n\nWhen your references are ready to check, return to the [checker](/), review the parsed entries and run the level of verification your evidence requires."
+    }
+  ]
+}

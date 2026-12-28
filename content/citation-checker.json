@@ -43,7 +43,7 @@
         },
         {
           "title": "Hallucinated citations",
-          "body": "References invented by AI writing tools: plausible authors, a real-sounding journal, a title that fits your topic — and no publication behind any of it. These get flagged as not found, and where a real close match exists, a genuine replacement is suggested."
+          "body": "References invented by AI writing tools: plausible authors, a real-sounding journal, a title that fits your topic — and no publication behind any of it. These get flagged as not found, and where a real close match exists, a genuine replacement is suggested. For a dedicated walkthrough of spotting fabricated and AI-invented references, see the [Fake Citation Checker guide](/fake-citation-checker/)."
         }
       ]
     },

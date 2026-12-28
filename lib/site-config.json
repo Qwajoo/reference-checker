@@ -232,6 +232,17 @@
       "navLabel": "APA Citation Checker",
       "lastModified": "2026-12-26",
       "canonical": "/apa-citation-checker/"
+    },
+    {
+      "path": "/fake-citation-checker/",
+      "contentKey": "fake-citation-checker",
+      "role": "guide",
+      "title": "Fake Citation Checker: Spot Fabricated References",
+      "description": "Use a fake citation checker to spot AI-hallucinated references: parse your list free, inspect entries and run full publication checks with credits.",
+      "index": true,
+      "navLabel": "Fake Citation Checker",
+      "lastModified": "2026-12-28",
+      "canonical": "/fake-citation-checker/"
     }
   ],
   "nav": [
@@ -242,6 +253,10 @@
     {
       "label": "Citation Checker Guide",
       "href": "/citation-checker/"
+    },
+    {
+      "label": "Fake Citation Checker",
+      "href": "/fake-citation-checker/"
     }
   ],
   "navGroups": [],
@@ -1094,6 +1109,10 @@
         {
           "label": "Citation Checker Guide",
           "href": "/citation-checker/"
+        },
+        {
+          "label": "Fake Citation Checker",
+          "href": "/fake-citation-checker/"
         },
         {
           "label": "Contact",
