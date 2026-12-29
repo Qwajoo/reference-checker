@@ -65,11 +65,11 @@ export default function HomePage() {
       <main id="main" tabIndex={-1}>
         <div className="rc-home-hero">
           <h1 className="rc-home-h1">{data.h1}</h1>
-          {data.hint ? <p className="rc-home-hint">{data.hint}</p> : null}
         </div>
         <RefSplit strings={uiStringsFor("en")} />
         {data.heroText ? (
-          <div className="ss-container">
+          <div>
+            {data.hint ? <p className="rc-home-hint">{data.hint}</p> : null}
             <p className="rc-home-intro"><Copy text={data.heroText} /></p>
             {data.updated ? (
               <p className="rc-smallprint rc-updated">Last updated: <time dateTime={data.updated}>{data.updated}</time></p>
