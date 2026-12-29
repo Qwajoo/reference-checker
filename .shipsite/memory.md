@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-29 · 首页外链锚文本只使用品牌词（brand，如 Reference Checker / referencechecker.app）与长尾变体词（keyword_variant，如 free reference checker、check references online 等），停止追加精确匹配锚文本（exact match）以外的纯主词 exact 堆砌；同时 2026-12-31 至 2027-01-04 保护期内不动首页直答区、/ci — owner's words: "后续所有首页外链强制切向品牌词（brand）与长尾变体词（keyword_variant），停止继续追加 exact 锚文本。保护期 2026-12-31 至 2027-01-04 不动首页直答区、/citation-checker、/apa-citation-checker、/fake-citation-checker，不改定价 $9.99/$19.99/$49.99 永不过期额度包。" (from dijiang:turn_5203f4878087452cb399)
 
 ## Never do
 - 2026-12-24 · Never validate, store or treat the Waffo Live Merchant ID (26-char string starting with "MER_") as a private key. Keep the Waffo Merchant ID secret card and the Waffo Live Private Key card as two separate cards. — why: Owner's explicit instruction when wiring live Waffo checkout for referencechecker.app credit packs. (from dijiang:turn_399d2a5223d942d48eef)
