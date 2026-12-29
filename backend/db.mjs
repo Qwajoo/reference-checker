@@ -46,7 +46,30 @@ export function originOf(request) {
   return `${url.protocol}//${url.host}`;
 }
 
+async function sha256HexLocal(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export async function getSession(request, env) {
+  if (!env.DB) return null;
+  const cookie = request.headers.get("Cookie") || "";
+  const bridgeToken = cookie.match(/(?:^|;\s*)shipsite_session=([^;]+)/)?.[1];
+  if (bridgeToken) {
+    try {
+      const tokenHash = await sha256HexLocal(decodeURIComponent(bridgeToken).trim());
+      const row = await env.DB.prepare(
+        "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1"
+      ).bind(tokenHash).first();
+      if (row && row.user_sub) {
+        const parsed = Date.parse(row.expires_at);
+        const expMs = Number.isFinite(parsed) ? parsed : Number(row.expires_at);
+        if (expMs > Date.now()) {
+          return { id: row.id, google_sub: row.user_sub, email: row.user_email || null, bridge: true };
+        }
+      }
+    } catch { /* shipsite_sessions not created yet */ }
+  }
   const id = cookies(request)[SESSION_COOKIE];
   if (!id || !env.DB) return null;
   const row = await env.DB.prepare(
