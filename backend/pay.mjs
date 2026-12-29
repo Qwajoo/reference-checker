@@ -288,6 +288,7 @@ export async function handlePay(pathname, request, env) {
     const metadata = {
       shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
       shipsite_plan: tier.id,
+      shipsite_tier_id: tier.id,
       shipsite_order_id: orderId,
     };
     if (shipsiteRef) metadata.shipsite_ref = shipsiteRef;
@@ -509,6 +510,12 @@ export async function fulfillStripeEvent(event, env) {
     }
     return true;
   }
+
+  // Only completion events grant; anything else the relay forwards has no
+  // business effect here. An unpaid session stays pending (acknowledged,
+  // not granted) so a retry after async settlement can still grant.
+  if (type !== "checkout.session.completed" && type !== "checkout.session.async_payment_succeeded") return false;
+  if (object?.payment_status && object.payment_status !== "paid") return true;
 
   const localOrderId = String(metadata.shipsite_order_id || object?.client_reference_id || "");
   const providerOrderId = String(object?.id || object?.payment_intent || "");

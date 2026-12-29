@@ -97,7 +97,7 @@ main#main:focus{outline:none;}
 .rc-plan-soon{margin-top:18px;}
 /* Home first screen */
 .rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:80ch;}
-.rc-home-hint{margin:0;padding:0;font-size:16px;color:var(--text-quiet);}
+.rc-home-hint{margin:0 0 var(--ss-related);padding:0;font-size:16px;color:var(--text-quiet);}
 .rc-home-intro{margin:0;padding:0;font-size:17px;}
 .rc-plan-soon-strong{display:block;margin-top:6px;font-size:14px;color:var(--text-quiet);}
 /* Tool extras */
