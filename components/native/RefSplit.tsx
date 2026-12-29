@@ -359,7 +359,6 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
       >
         {state === "working" ? t.workingLabel : !ready ? t.notReadyLabel : freeToday ? t.dayLimitShort : t.primaryLabel}
       </PrimaryAction>
-      <p className="rc-freeline">{t.freeCostLine} · {formatMessage(t.limitLine, {})}</p>
 
       {state === "error" && errors[error] ? (
         <p className="rc-error" role="alert">
@@ -429,6 +428,7 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
 
       <p className="rc-privacy">{t.privacyLine}</p>
     </ToolFrame>
+    <p className="rc-freeline">{t.freeCostLine} · {formatMessage(t.limitLine, {})}</p>
     </div>
   );
 }
