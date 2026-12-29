@@ -50,6 +50,7 @@ const primary = {
   errorBadFile: "That file could not be read. Try a text-based PDF, DOCX, BibTeX or TXT file.",
   errorScannedPdf: "This PDF looks scanned (image pages, no text layer). A text-based PDF or the copy-pasted list will work.",
   retryLabel: "Try again",
+  freeScopeNote: "Free check scope: reviews citation formatting and structure only — it does not verify whether a source exists or is genuine. Existence and authenticity checks require external database lookup with a paid verification check.",
   privacyLine: "The free check runs entirely in your browser — nothing is uploaded.",
   noFile: "No file chosen",
   fileTooLarge: "That file is over 10 MB. Trim it or pick a smaller one.",

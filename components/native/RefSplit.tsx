@@ -25,14 +25,40 @@ const SAMPLE = [
   "2. Dubois, M. (2022). Citation hygiene for graduate students.",
 ].join("\n");
 
-/** Split pasted text into entries: blank lines and numbered/bulleted starts
- * mark a new entry; a line that continues the previous one joins it. */
+/** Split pasted text into entries: blank lines always split; a single newline
+ * also starts a new entry when the line looks like a fresh reference (numbering
+ * prefix, author surname + initials/name with a year, author + (year), or a
+ * year start) while indented, DOI/URL and volume/page lines stay continuations
+ * of the entry above. */
 export function splitRefs(raw: string): string[] {
   const text = raw.replace(/\r\n?/g, "\n").replace(/[ \t]+$/gm, "").trim();
   if (!text) return [];
-  const starts = (line: string) =>
-    /^\s*(\d{1,3}\s*[.)]\s|\[\d{1,3}\]\s|\d{1,3}\s|[-•*]\s|•\s)/.test(line) ||
-    /^[A-ZÀ-Ý\u0400-\u04FF][A-Za-zÀ-ÿ'’\u0400-\u04FF .-]+,\s*[A-Za-z]/.test(line);
+
+  const numberedRe = /^(?:\[\d{1,3}\]|\d{1,3}[.)])\s+|^[-•*]\s+/;
+  const urlOrDoiRe = /^(?:https?:\/\/|doi\.org\/|doi:)/i;
+  const volPageRe = /^(?:vol\.|no\.|pp?\.)\s*\d|^\d{1,3}\(\d+\)/i;
+  const hasYearRe = /\b(?:18|19|20)\d{2}[a-z]?\b/;
+
+  const looksLikeNewReference = (t: string): boolean => {
+    if (numberedRe.test(t) || /^\(\d{4}[a-z]?\)/.test(t)) return true;
+    // "Surname, X." or "Surname, X. Y." — not a mid-author-list "Smith, J., & ..."
+    const initialAuthor = /^[\p{Lu}][\p{L}'’-]*(?:[\s-][\p{L}'’-]+)*,\s*[\p{Lu}]\.(?:\s*[\p{Lu}]\.)*/u.test(t);
+    if (initialAuthor && !/^[\p{Lu}][\p{L}'’-]*(?:[\s-][\p{L}'’-]+)*,\s*[\p{Lu}]\.(?:\s*,|\s+&\s*)/u.test(t)) {
+      return true;
+    }
+    const hasYear = hasYearRe.test(t);
+    // "Surname, First." (MLA / Chicago) — require a year on the line so a
+    // wrapped place-publisher line like "New York, Penguin Books." stays joined.
+    const fullNameAuthor = /^[\p{Lu}][\p{L}'’-]+(?:[\s-][\p{L}'’-]+)*,\s*[\p{Lu}][\p{L}'’-]{1,30}(?:\s+[\p{Lu}]\.)?\./u.test(t);
+    if (fullNameAuthor && hasYear) return true;
+    // Corporate / institutional author before "(year)": "World Health Organization. (2021)."
+    if (/^[\p{Lu}][\p{L}'’&-]+(?:\s+[\p{L}'’&-]+){0,10}\.?\s*\(\d{4}[a-z]?\)/u.test(t)) return true;
+    return false;
+  };
+
+  const prevComplete = (cur: string) =>
+    /[.!?”")\]]\s*$/.test(cur) || urlOrDoiRe.test(cur) || /\S+\.(?:org|com|net)\/\S+$/i.test(cur) || /\b\d{4}[a-z]?\)?\.?$/.test(cur);
+
   const paras = text.split(/\n\s*\n+/);
   const entries: string[] = [];
   for (const para of paras) {
@@ -40,8 +66,15 @@ export function splitRefs(raw: string): string[] {
     let current = "";
     for (const line of lines) {
       const t = line.trim();
-      const numbered = /^\s*(\d{1,3}\s*[.)]\s|\[\d{1,3}\]\s|[-•*]\s|•\s)/.test(t);
-      if (!current || (numbered && t.length > 12) || (current && starts(t) && /[.!?”"')]\s*$/.test(current))) {
+      const numbered = numberedRe.test(t);
+      const indented = /^[ \t]/.test(line);
+      const continuationOnly = indented || urlOrDoiRe.test(t) || volPageRe.test(t);
+      const strongAuthorYear = /\(\d{4}[a-z]?\)/.test(t) && looksLikeNewReference(t);
+      const isNew =
+        !current ||
+        (numbered && t.length > 8) ||
+        (!continuationOnly && looksLikeNewReference(t) && (prevComplete(current) || strongAuthorYear));
+      if (isNew) {
         if (current) entries.push(current);
         current = t;
       } else {
@@ -353,6 +386,7 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
             </p>
             <p className="rc-count" data-entry-count>{formatMessage(t.entryCount, { n: entries.length })}</p>
           </div>
+          <p className="rc-scope-note" data-free-scope-note>{t.freeScopeNote}</p>
           <ol className="rc-ledger">
             {entries.slice(0, MAX_FREE_REFS).map((entry, i) => (
               <li key={i} className="rc-row" data-locked={i >= UNLOCKED_FREE ? "" : undefined}>

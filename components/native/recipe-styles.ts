@@ -114,6 +114,7 @@ main#main:focus{outline:none;}
 .rc-count{font-size:15px;color:var(--text-quiet);margin-top:8px;}
 .rc-lead-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}
 .rc-privacy{font-size:13px;color:var(--text-quiet);margin-top:0;}
+.rc-scope-note{font-size:13px;line-height:1.5;color:var(--text-quiet);margin:0 0 10px;}
 /* The tool's controls stack with one visible gap, desktop and mobile alike
  * (same pattern the kit draws for a hero tool): one column, one token. */
 .rc-root .ss-tool{display:flex;flex-direction:column;align-items:stretch;gap:var(--ss-related,10px);}
