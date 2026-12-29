@@ -119,6 +119,13 @@ main#main:focus{outline:none;}
  * (same pattern the kit draws for a hero tool): one column, one token. */
 .rc-root .ss-tool{display:flex;flex-direction:column;align-items:stretch;gap:var(--ss-related,10px);}
 .rc-root .ss-tool > * {margin-block:0;}
+/* Desktop: inputs on the left, the result beside them on the right, so the
+ * whole loop (paste, upload, settings, sample, start, result) fits one
+ * 1440x900 screen. Below 900px the tool stacks as one column again. */
+@media (min-width:900px){
+  .rc-root .ss-tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:28px;row-gap:var(--ss-related,10px);align-items:start;align-content:start;}
+  .rc-root .ss-tool > .rc-result{grid-column:2;grid-row:1 / span 40;}
+}
 .rc-error{background:#F5DCDC;color:#7C1D1D;border-radius:var(--radius-inner);padding:10px 14px;font-size:15px;margin-top:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
 .rc-ledger{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
 .rc-entry{position:relative;border:1px solid var(--line);border-radius:var(--radius-inner);padding:8px;background:var(--surface);}
@@ -154,6 +161,9 @@ main > details.rc-depth{margin-top:0;margin-bottom:0;padding-block:var(--space-x
 main > .ss-container:first-child,main > .ss-section:first-child{padding-block-start:0;}
 main > .ss-container .rc-tool-after{margin-top:var(--space-l);}
 main .ss-section p,main .ss-section li{max-width:var(--ss-measure);}
+/* Every section's content sits on the page's shared content edge (the same
+ * line the page head and the tool block use), not the wider feature line. */
+main .ss-section:not([data-reading]):not(.ss-band) > .ss-container{grid-column:content;}
 main .ss-head,main .ss-lead,main .ss-section h1,main .ss-section h2,main .ss-section h3,main h1,main h2,main h3,.rc-lede,.rc-home-h1,.rc-home-hint,.rc-home-intro{max-width:880px;text-wrap:balance;}
 .rc-lede{max-width:56ch;text-wrap:balance;}
 main p,main li{text-wrap:pretty;}
