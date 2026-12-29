@@ -2,7 +2,7 @@
 // When GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are not on the Worker yet the
 // feature reports itself as not ready (signInReady: false) and start/callback
 // answer 503 google_not_connected instead of pretending to work.
-import { json, getSession, getCredits, sessionCookie, clearCookie, randomId, originOf } from "./db.mjs";
+import { json, getSession, getCredits, sessionCookie, clearCookie, randomId, originOf, sha256HexLocal } from "./db.mjs";
 
 const SESSION_DAYS = 30;
 
@@ -108,19 +108,69 @@ export async function handleAuth(pathname, request, env) {
   }
 
   if (sub === "/me" && request.method === "GET") {
+    // Unbound fallback. The bridge module answers this route when its broker
+    // secrets are bound; this keeps legacy direct sessions and any
+    // shipsite_sessions rows the broker already wrote valid in the same shape.
     const session = await getSession(request, env);
-    if (!session) return json({ signedIn: false }, 200);
+    if (!session) return json({ signedIn: false }, 401);
+    let name = null, picture = null;
+    try {
+      const identity = await env.DB.prepare(
+        "SELECT name, picture FROM shipsite_auth_identities WHERE user_sub = ? LIMIT 1"
+      ).bind(session.google_sub).first();
+      if (identity) { name = identity.name || null; picture = identity.picture || null; }
+    } catch { /* identity table optional on legacy sign-ins */ }
+    let plan = "free", subscription = false;
+    try {
+      const paid = await env.DB.prepare(
+        "SELECT e.plan_key, e.subscription_id FROM main.shipsite_entitlements e " +
+        "JOIN main.shipsite_pay_orders o ON o.id = e.order_id " +
+        "WHERE e.subject = ? AND e.user_sub = ? AND e.status = 'active' AND o.status = 'paid' " +
+        "ORDER BY e.current_period_end DESC LIMIT 1"
+      ).bind("user:" + session.google_sub, session.google_sub).first();
+      if (paid && typeof paid.plan_key === "string" && paid.plan_key !== "free") {
+        plan = paid.plan_key;
+        subscription = typeof paid.subscription_id === "string" && paid.subscription_id.startsWith("sub_");
+      }
+    } catch { /* entitlement tables optional */ }
     return json({
       signedIn: true,
       email: session.email,
+      user: { email: session.email, name, picture },
+      plan,
+      subscription,
       credits: await getCredits(env, session.google_sub),
     });
   }
 
-  if (sub === "/logout" && request.method === "POST") {
-    const id = request.headers.get("Cookie")?.match(/rc_session=([^;]+)/)?.[1];
-    if (id && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(id).run();
-    return json({ ok: true }, 200, clearCookie());
+  if (sub === "/logout" && (request.method === "POST" || request.method === "GET")) {
+    const header = request.headers.get("Cookie") || "";
+    const legacyId = header.match(/(?:^|;\s*)rc_session=([^;]+)/)?.[1];
+    const bridgeToken = header.match(/(?:^|;\s*)shipsite_session=([^;]+)/)?.[1];
+    if (env.DB) {
+      try {
+        if (legacyId) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(legacyId).run();
+      } catch { /* legacy table optional */ }
+      try {
+        if (bridgeToken) {
+          const tokenHash = await sha256HexLocal(decodeURIComponent(bridgeToken).trim());
+          await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).run();
+        }
+      } catch { /* bridge table optional */ }
+    }
+    const wantsJson =
+      (request.headers.get("x-requested-with") || "").toLowerCase() === "fetch" ||
+      (request.headers.get("accept") || "").includes("application/json");
+    const headers = new Headers({ "Cache-Control": "no-store" });
+    for (const name of ["shipsite_session", "shipsite_session_hint", "rc_session"]) {
+      headers.append("Set-Cookie", `${name}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    }
+    if (wantsJson) {
+      headers.set("Content-Type", "application/json; charset=utf-8");
+      return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+    }
+    headers.set("Location", new URL("/", originOf(request)).toString());
+    return new Response(null, { status: 303, headers });
   }
 
   return json({ error: "not_found" }, 404);
