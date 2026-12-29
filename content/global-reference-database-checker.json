@@ -1,0 +1,89 @@
+{
+  "title": "Global Reference Database Checker — Crossref, OpenAlex, PubMed, arXiv",
+  "description": "Check references against global databases. See found, mismatch, not found and retracted results per entry, with evidence links from Crossref, OpenAlex, PubMed and arXiv.",
+  "h1": "Global Reference Database Checker",
+  "heroText": "Paste a reference list into the global reference database checker on this page — or upload a PDF, DOCX, BibTeX or TXT file — and edit the parsed entries exactly as on the home tool. Then run the check that queries Crossref, OpenAlex, and PubMed or arXiv when the entry type suggests it. Every entry comes back with one of four statuses and, where a record exists, an evidence link to the database that matched it. Parsing and editing run in your browser with no account; database verification with evidence links is the full publication check.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "four-databases-coverage",
+      "title": "Four databases, four different coverage strengths",
+      "body": "A reference database checker is only as good as the sources behind it, and no single database covers every kind of publication. This checker queries several in one pass and picks up PubMed or arXiv when the entry type suggests them, so each reference is matched against the source most likely to hold its official record.",
+      "items": [
+        {
+          "title": "Crossref",
+          "body": "The DOI registration agency's record of published journal articles, books and conference proceedings. Strongest at matching journal articles with a DOI, and the source where retraction notices registered by publishers surface."
+        },
+        {
+          "title": "OpenAlex",
+          "body": "A broad scholarly index spanning journals, preprints and works across disciplines and languages. Strongest at matching entries a narrower publisher index might miss, and a second signal for retraction status."
+        },
+        {
+          "title": "PubMed",
+          "body": "The biomedical literature database. Queried when the entry's title, journal or subject suggests a medical or life-sciences publication, where its records are the most complete."
+        },
+        {
+          "title": "arXiv",
+          "body": "The preprint server for physics, mathematics, computer science and related fields. Queried when an entry looks like a preprint, so unpublished work can still be verified against a real record."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: all four statuses at once",
+      "body": "The tool on this page is preloaded with an editable sample list chosen so a single run produces every outcome the engine can report. Run it as-is, or edit an entry first to see how the fields you change become the query. The sample output shows exactly what your own results will look like:",
+      "items": [
+        {
+          "title": "Found",
+          "body": "The entry matches an official record. A status label and an evidence link to the matching Crossref or OpenAlex record appear beside the entry, so you can open the source and confirm it yourself."
+        },
+        {
+          "title": "Mismatch",
+          "body": "The publication exists, but a field disagrees with the official record — the evidence link shows the real title, authors, year and DOI side by side with yours."
+        },
+        {
+          "title": "Not found",
+          "body": "No record matches the entry in any queried database. That does not automatically mean the citation is fake, but it means you should verify it by hand before submitting."
+        },
+        {
+          "title": "Retracted",
+          "body": "The record exists and carries a retraction notice. The result shows the retraction note alongside the evidence link, so you know the paper was published but has since been withdrawn."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-database-verification",
+      "title": "Free local parsing vs database verification",
+      "body": "The checker works in two stages, and it helps to know which one you are in. Parsing, splitting and editing run entirely in your browser: the free stage, with no account needed, where you paste or upload a list, watch it split into entries, and correct any field the parser misread. Nothing is sent anywhere during this stage.\n\nDatabase verification is the second stage — the full publication check this site sells as part of its credit-based offering. It sends your reviewed fields to Crossref, OpenAlex and, where relevant, PubMed or arXiv, compares what comes back with each entry, and returns the four statuses with evidence links and retraction notes. If you want the full picture of what each stage includes, the [citation checker](/citation-checker/) home page lays it out."
+    },
+    {
+      "id": "reading-a-mismatch",
+      "title": "How to read a mismatch before changing your reference list",
+      "body": "A mismatch means the entry exists but a field disagrees with the official record — it is the opposite of not found, and usually the easiest problem to fix. Before rewriting anything, open the evidence link and compare each field against the database record:\n\n• Title: check for dropped subtitle words or a paraphrased title.\n• Authors: look for swapped author order or a missing co-author.\n• Year: a wrong year is the most common mismatch — online-first dates and print dates often differ.\n• Journal: check for an abbreviated journal name where the record uses the full title, or the reverse.\n• DOI: if the DOI resolves to a different paper, trust the database record over the string in your draft.\n\nA wrong year or swapped author order is a fixable entry, not a fake. Correct the field in the entry editor, re-run the check, and a mismatch typically becomes a clean found result with a working evidence link. The citations that stay not found after correction are the ones worth treating seriously — if you suspect an invented reference, the [fake citation checker](/fake-citation-checker/) walks through what those look like."
+    },
+    {
+      "id": "upload-a-pdf",
+      "title": "Upload a PDF instead of pasting",
+      "body": "If your references live in a manuscript, you can hand in the file rather than copying text out. The checker accepts PDF, DOCX, BibTeX and TXT uploads. The parser reads the reference list from the document, splits it into entries, and fills the same editable fields you get from a paste — authors, year, title, source and identifiers — so you can review and correct them before running the database check.\n\nUploads are not stored and are not used for training. The file is processed to extract your references and nothing more."
+    },
+    {
+      "id": "run-your-list",
+      "title": "Check your references against the databases",
+      "body": "The tool is ready at the top of this page with the sample list preloaded. Clear it, paste your own references or upload your file, review the parsed entries, and run the check to see found, mismatch, not found and retracted results with evidence links for your own list."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can this reference database checker verify preprints and biomedical papers?",
+      "answer": "Yes. The check queries Crossref and OpenAlex for every entry, and additionally queries PubMed or arXiv when the entry type suggests a biomedical paper or a preprint, so those publications are matched against the database that holds their official record."
+    },
+    {
+      "question": "Do I need an account to use the global reference database checker?",
+      "answer": "No. Parsing and editing your list run in your browser with no account. Database verification with evidence links is part of the site's full publication check."
+    },
+    {
+      "question": "What is the difference between a mismatch and a fake citation?",
+      "answer": "A mismatch means the publication exists and a record was found, but one of your fields disagrees with it — fix the field and re-check. Not found means no database record matched at all, which is when you should verify the source by hand or look at the fake citation checker guidance."
+    }
+  ]
+}
