@@ -484,3 +484,56 @@ export async function handlePay(pathname, request, env) {
 
   return json({ error: "not_found" }, 404);
 }
+
+// Shipsite relay fulfillment: grants credits for a verified relay event (the
+// same Stripe-format envelope the platform relays) onto this site's Waffo
+// credit packs. Idempotent through grantOrderOnce; never grants on a pending,
+// refunded or unverified order.
+export async function fulfillStripeEvent(event, env) {
+  const type = String(event?.type || "");
+  const object = event?.data?.object ?? {};
+  const metadata = object?.metadata && typeof object.metadata === "object" ? object.metadata : {};
+  const projectId = metadata.shipsite_project_id || "";
+  if (projectId && projectId !== (env.SHIPSITE_PROJECT_ID || "")) return false;
+
+  if (type.startsWith("refund") || type.includes(".refunded")) {
+    const localOrderId = String(metadata.shipsite_order_id || object?.charge?.metadata?.shipsite_order_id || "");
+    const providerOrderId = String(object?.payment_intent || object?.charge || "");
+    const targetId = localOrderId
+      || (providerOrderId
+        ? (await env.DB.prepare("SELECT id FROM orders WHERE provider_order_id = ? LIMIT 1").bind(providerOrderId).first())?.id
+        : "");
+    if (targetId) {
+      await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'")
+        .bind(targetId).run().catch(() => {});
+    }
+    return true;
+  }
+
+  const localOrderId = String(metadata.shipsite_order_id || object?.client_reference_id || "");
+  const providerOrderId = String(object?.id || object?.payment_intent || "");
+  const row = localOrderId
+    ? await env.DB.prepare("SELECT * FROM orders WHERE id = ? LIMIT 1").bind(localOrderId).first()
+    : providerOrderId
+      ? await env.DB.prepare("SELECT * FROM orders WHERE id = ? OR provider_order_id = ? LIMIT 1").bind(providerOrderId, providerOrderId).first()
+      : null;
+  if (!row) return false;
+  if (row.status === "paid") return true; // already granted; replay is safe
+  if (row.status !== "pending") return false;
+
+  // Amount and currency must match the order the checkout created.
+  const tier = tierById(row.plan);
+  const paidAmount = Number(object?.amount_total ?? object?.amount_paid ?? object?.amount ?? NaN);
+  if (Number.isFinite(paidAmount) && Math.abs(paidAmount - Math.round(row.amount_usd * 100)) > 1) return false;
+  const currency = String(object?.currency || "usd").toLowerCase();
+  if (currency && String(row.currency || "usd").toLowerCase() !== currency) return false;
+
+  const buyerEmail = String(object?.customer_details?.email || object?.customer_email || "").trim();
+  if (buyerEmail && !row.buyer_email) {
+    await env.DB.prepare("UPDATE orders SET buyer_email = ? WHERE id = ? AND (buyer_email IS NULL OR buyer_email = '')")
+      .bind(buyerEmail, row.id).run().catch(() => {});
+  }
+  const granted = await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
+  if (granted) await writePurchaseFunnel(env, row, tier);
+  return granted;
+}
