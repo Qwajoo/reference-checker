@@ -243,6 +243,17 @@
       "navLabel": "Fake Citation Checker",
       "lastModified": "2026-12-28",
       "canonical": "/fake-citation-checker/"
+    },
+    {
+      "path": "/global-reference-database-checker/",
+      "contentKey": "global-reference-database-checker",
+      "role": "tool_variant",
+      "title": "Global Reference Database Checker — Crossref, OpenAlex, PubMed, arXiv",
+      "description": "Check references against global databases. See found, mismatch, not found and retracted results per entry, with evidence links from Crossref, OpenAlex, PubMed and arXiv.",
+      "index": true,
+      "navLabel": "Global database checker",
+      "lastModified": "2026-12-26",
+      "canonical": "/global-reference-database-checker/"
     }
   ],
   "nav": [
@@ -1113,6 +1124,10 @@
         {
           "label": "Fake Citation Checker",
           "href": "/fake-citation-checker/"
+        },
+        {
+          "label": "Global database checker",
+          "href": "/global-reference-database-checker/"
         },
         {
           "label": "Contact",

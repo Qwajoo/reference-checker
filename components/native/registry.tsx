@@ -14,6 +14,7 @@ import RefundPage from "./RefundPage";
 import CitationCheckerPage from "./CitationCheckerPage";
 import ApaCitationCheckerPage from "./ApaCitationCheckerPage";
 import FakeCitationCheckerPage from "./FakeCitationCheckerPage";
+import GlobalReferenceDatabaseCheckerPage from "./GlobalReferenceDatabaseCheckerPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/citation-checker/": CitationCheckerPage,
   "/apa-citation-checker/": ApaCitationCheckerPage,
   "/fake-citation-checker/": FakeCitationCheckerPage,
+  "/global-reference-database-checker/": GlobalReferenceDatabaseCheckerPage,
 };
 

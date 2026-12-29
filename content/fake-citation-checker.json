@@ -66,7 +66,7 @@
     {
       "id": "related-checking-guides",
       "title": "Continue with the guide that fits your whole bibliography",
-      "body": "If you need the broader workflow for reference-list verification, in-text citations and retracted or mismatched entries, read the [Citation Checker guide](/citation-checker/). If your bibliography uses APA style and you also want to separate style corrections from publication verification, use the [APA Citation Checker guide](/apa-citation-checker/).\n\nWhen your references are ready to check, return to the [checker](/), review the parsed entries and run the level of verification your evidence requires."
+      "body": "If you need the broader workflow for reference-list verification, in-text citations and retracted or mismatched entries, read the [Citation Checker guide](/citation-checker/). If your bibliography uses APA style and you also want to separate style corrections from publication verification, use the [APA Citation Checker guide](/apa-citation-checker/). And if you want to see exactly how the engine matches entries against Crossref, OpenAlex, PubMed and arXiv — the four statuses and the evidence links each result carries — read the [Global Reference Database Checker guide](/global-reference-database-checker/).\n\nWhen your references are ready to check, return to the [checker](/), review the parsed entries and run the level of verification your evidence requires."
     }
   ]
 }
