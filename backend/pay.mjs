@@ -22,7 +22,7 @@ async function writeFunnelEvent(env, name, path, props) {
     await env.DB.prepare(
       "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
     )
-      .bind(`evt_${hex}`, name, path, props ? JSON.stringify(props) : null, Date.now(), null)
+      .bind(`evs_${hex}`, name, path, props ? JSON.stringify(props) : null, new Date().toISOString(), null)
       .run();
   } catch (e) {
     console.error("funnel event write failed", name, e?.message || e);
@@ -49,6 +49,7 @@ export async function writePurchaseFunnel(env, row, tier) {
   try {
     if (!(await purchaseEventExists(env, row.id))) {
       await writeFunnelEvent(env, "purchase", "/pricing/", {
+        plan: tier.id,
         plan_id: tier.id,
         order_id: row.id,
         amount_usd: tier.price,
@@ -337,7 +338,10 @@ export async function handlePay(pathname, request, env) {
       )
       .run();
     await writeFunnelEvent(env, "checkout_started", "/pricing/", {
+      plan: tier.id,
       plan_id: tier.id,
+      offer_id: shipsiteOffer || "",
+      amount_usd: tier.price,
       order_id: orderId,
       provider: "waffo",
       moment: shipsiteMoment || null,
@@ -428,8 +432,13 @@ export async function handlePay(pathname, request, env) {
         ? (await env.DB.prepare("SELECT id FROM orders WHERE provider_order_id = ? LIMIT 1").bind(providerOrderId).first())?.id
         : "");
       if (targetId) {
-        await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'")
-          .bind(targetId).run().catch(() => {});
+        const updated = await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'")
+          .bind(targetId).run().catch(() => null);
+        if (updated && (updated.meta?.changes ?? 0) > 0) {
+          const refunded = await env.DB.prepare("SELECT id, plan, amount_usd FROM orders WHERE id = ? LIMIT 1")
+            .bind(targetId).first().catch(() => null);
+          if (refunded) await writeFunnelEvent(env, "refund", "/pricing/", { plan: refunded.plan, amount_usd: refunded.amount_usd });
+        }
       }
       return json({ ok: true });
     }
@@ -505,8 +514,13 @@ export async function fulfillStripeEvent(event, env) {
         ? (await env.DB.prepare("SELECT id FROM orders WHERE provider_order_id = ? LIMIT 1").bind(providerOrderId).first())?.id
         : "");
     if (targetId) {
-      await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'")
-        .bind(targetId).run().catch(() => {});
+      const updated = await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'")
+        .bind(targetId).run().catch(() => null);
+      if (updated && (updated.meta?.changes ?? 0) > 0) {
+        const refunded = await env.DB.prepare("SELECT id, plan, amount_usd FROM orders WHERE id = ? LIMIT 1")
+          .bind(targetId).first().catch(() => null);
+        if (refunded) await writeFunnelEvent(env, "refund", "/pricing/", { plan: refunded.plan, amount_usd: refunded.amount_usd });
+      }
     }
     return true;
   }

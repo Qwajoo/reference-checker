@@ -287,7 +287,7 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
   };
 
   return (
-    <div className="rc-root" data-capability="ref-split" data-operation="tool-spec" data-state={state} data-product-demo="public-sample">
+    <div className="rc-root">
     <ToolFrame
       id="ref-split-tool"
       label={t.toolLabel}
@@ -343,7 +343,9 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
           </select>
         </Field>
         <Field label={t.sampleButton} htmlFor="rc-sample">
-          <button id="rc-sample" type="button" data-shipsite-example="" data-demo-sample="" className="ss-secondary rc-sample" onClick={() => { const sample = SAMPLE; setSource(sample); setTab("paste"); setError(""); setNotice(""); setEntries(analyze(sample)); setState("success"); }}>{t.sampleButton}</button>
+          <span data-product-demo="public-sample">
+            <button id="rc-sample" type="button" data-shipsite-example="" data-demo-sample="" className="ss-secondary rc-sample" onClick={() => { const sample = SAMPLE; setSource(sample); setTab("paste"); setError(""); setNotice(""); setEntries(analyze(sample)); setState("success"); }}>{t.sampleButton}</button>
+          </span>
         </Field>
       </Fields>
 
