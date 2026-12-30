@@ -10,6 +10,8 @@ const ALLOWED_EVENTS = new Set([
   "cta_click",
   "purchase",
   "checkout_started",
+  "paywall_shown",
+  "funnel_deadclicks",
   "first_paid_use",
   "allowance_exhausted",
   "page_view",
@@ -39,7 +41,15 @@ export function handleEvents(request, env) {
   return (async () => {
     try {
       if (!env.DB) return new Response(null, { status: 202 });
-      const body = await request.json();
+      // sendBeacon sends without a content type, so request.json() throws.
+      // Read the raw body and parse it; 400 only when it is genuinely not JSON.
+      let body;
+      const raw = await request.text();
+      try {
+        body = JSON.parse(raw);
+      } catch {
+        return Response.json({ error: "bad_request" }, { status: 400 });
+      }
       const name = clean(body?.name, MAX_NAME);
       if (name === "trial_task") {
         return Response.json({ error: "bad_event" }, { status: 400 });
