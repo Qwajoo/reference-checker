@@ -215,7 +215,7 @@ export default {
       const { handleCheck } = await import("./backend/check.mjs");
       let api;
       if (pathname.startsWith("/api/auth/")) api = handleAuth(pathname, request, env);
-      else if (pathname.startsWith("/api/pay/")) api = handlePay(pathname, request, env);
+      else if (pathname.startsWith("/api/pay/")) api = handlePay(pathname, request, env, ctx);
       else if (pathname === "/api/_site/contact") api = handleContact(request, env);
       else if (pathname === "/api/_site/events" && request.method === "POST") {
         const { handleEvents } = await import("./backend/events.mjs");
@@ -274,5 +274,11 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  async scheduled(_event, env, ctx) {
+    const task = import("./backend/pay.mjs").then((m) => m.reconcileStaleCheckouts(env, { limit: 25 })).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(task);
+    else await task;
   },
 };

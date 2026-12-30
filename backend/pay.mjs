@@ -216,7 +216,28 @@ function cleanTag(value, re) {
   return typeof value === "string" && re.test(value) ? value : undefined;
 }
 
-export async function handlePay(pathname, request, env) {
+function isSignInRequirement(status, data) {
+  if (status === 401) return true;
+  const code = String(data?.code || data?.error?.code || data?.error || data?.data?.error?.code || "").toLowerCase();
+  return ["login_required", "sign_in_required", "authentication_required", "auth_required", "unauthorized"].includes(code);
+}
+
+const CHECKOUT_LIFETIME_MS = 1800 * 1000;
+
+function parseExpiryMs(raw, fallbackMs) {
+  if (typeof raw === "number" && Number.isFinite(raw) && raw > 0) {
+    return raw < 1e12 ? raw * 1000 : raw;
+  }
+  if (typeof raw === "string" && raw.trim()) {
+    const asNumber = Number(raw);
+    if (Number.isFinite(asNumber) && asNumber > 0) return asNumber < 1e12 ? asNumber * 1000 : asNumber;
+    const parsed = Date.parse(raw);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return fallbackMs;
+}
+
+export async function handlePay(pathname, request, env, ctx) {
   const sub = pathname.slice("/api/pay".length) || "/";
 
   // Plan catalog: what each tier buys, straight from the pricing contract.
@@ -266,25 +287,53 @@ export async function handlePay(pathname, request, env) {
       const id = productIdFor(env, t);
       if (id) products[t.id] = id;
     }
+    scheduleBackgroundReconcile(env, ctx);
     return json({ provider: "waffo", keysBound, mode: prod ? "live" : "test", project: env.SHIPSITE_PROJECT_ID || "", products, store: env.WAFFO_STORE_ID });
   }
 
   // Checkout: creates a Waffo one-time order and redirects to its hosted page.
   if (sub === "/checkout" && request.method === "GET") {
     const url = new URL(request.url);
-    const tier = tierById(url.searchParams.get("plan") || "");
-    if (!tier) return json({ error: "invalid_plan" }, 400);
-    const keysBound = payKeysBound(env);
-    if (!keysBound) return json({ error: "payments_not_connected" }, 503);
+    const planParam = url.searchParams.get("plan") || "";
+    const tier = tierById(planParam);
+    const probeFlags = {
+      ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
+      ...(env.SHIPSITE_ENVIRONMENT !== "production" ? { test: true } : {}),
+    };
+    if (!tier) {
+      await writeFunnelEvent(env, "checkout_error", "/pricing/", {
+        plan_id: planParam.slice(0, 64) || null,
+        provider: "waffo",
+        reason: "invalid_plan",
+        stage: "plan_validation",
+        ...probeFlags,
+      });
+      return json({ error: "invalid_plan" }, 400);
+    }
 
-    const session = await getSession(request, env);
     // Funnel tags from the page's checkout links, kept only when short and plain.
     const shipsiteRef = cleanTag(url.searchParams.get("sfr"), /^[0-9a-f]{16}$/);
     const shipsiteOffer = cleanTag(url.searchParams.get("offer"), /^[a-z0-9][a-z0-9_.-]{0,39}$/);
     const shipsiteMoment = cleanTag(url.searchParams.get("moment"), /^(wait|limit|result|export|return|page)$/);
+    const shipsiteVariant = cleanTag(url.searchParams.get("variant"), /^[a-z0-9][a-z0-9_.-]{0,39}$/);
+    const offerId = shipsiteOffer || tier.id;
 
     const origin = originOf(request);
     const orderId = randomId("rco");
+    if (!payKeysBound(env)) {
+      await writeFunnelEvent(env, "checkout_error", "/pricing/", {
+        plan_id: tier.id,
+        offer_id: offerId,
+        order_id: orderId,
+        provider: "waffo",
+        reason: "other",
+        stage: "keys_unavailable",
+        ...probeFlags,
+      });
+      return json({ error: "payments_not_connected" }, 503);
+    }
+
+    const session = await getSession(request, env);
     const successUrl = `${origin}/api/pay/return?order=${encodeURIComponent(orderId)}`;
     const metadata = {
       shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
@@ -295,6 +344,7 @@ export async function handlePay(pathname, request, env) {
     if (shipsiteRef) metadata.shipsite_ref = shipsiteRef;
     if (shipsiteOffer) metadata.shipsite_offer = shipsiteOffer;
     if (shipsiteMoment) metadata.shipsite_moment = shipsiteMoment;
+    if (shipsiteVariant) metadata.shipsite_variant = shipsiteVariant;
 
     // When the tier has no Waffo product binding, create the session with the
     // tier's own amount instead of sending an empty productId.
@@ -312,43 +362,114 @@ export async function handlePay(pathname, request, env) {
     } else {
       createBody.priceInfo = { amount: tier.price, currency: "USD" };
     }
-    const create = await waffoPost(env, "/v1/actions/checkout/create-session", createBody, orderId);
+
+    let create = null;
+    try {
+      create = await waffoPost(env, "/v1/actions/checkout/create-session", createBody, orderId);
+    } catch (e) {
+      console.error("waffo checkout session request threw", e?.message || e);
+      await writeFunnelEvent(env, "checkout_error", "/pricing/", {
+        plan_id: tier.id,
+        offer_id: offerId,
+        order_id: orderId,
+        provider: "waffo",
+        reason: "timeout_or_network",
+        stage: "session_create_network",
+        ...probeFlags,
+      });
+      return Response.redirect(`${origin}/pricing/?checkout=error`, 302);
+    }
+
     // Waffo returns { data: { sessionId, checkoutUrl, expiresAt } }.
     if (!create.ok || !create.data?.data?.checkoutUrl) {
       // Full provider detail goes to server logs only; the visitor gets a
-      // friendly redirect back to the pricing page.
-      console.error("waffo checkout create failed", JSON.stringify(create.data || {}));
+      // friendly redirect back to the pricing page (never a confirmation modal).
+      console.error("waffo checkout create failed", create.status);
+      if (isSignInRequirement(create.status, create.data)) {
+        await writeFunnelEvent(env, "checkout_sign_in_required", "/pricing/", {
+          plan_id: tier.id,
+          offer_id: offerId,
+          order_id: orderId,
+          provider: "waffo",
+          session_id: create.data?.data?.sessionId || null,
+          reason: "sign_in_required",
+          ...probeFlags,
+        });
+        await writeFunnelEvent(env, "checkout_error", "/pricing/", {
+          plan_id: tier.id,
+          offer_id: offerId,
+          order_id: orderId,
+          provider: "waffo",
+          reason: "other",
+          stage: "sign_in_required",
+          ...probeFlags,
+        });
+      } else {
+        await writeFunnelEvent(env, "checkout_error", "/pricing/", {
+          plan_id: tier.id,
+          offer_id: offerId,
+          order_id: orderId,
+          provider: "waffo",
+          reason: "other",
+          stage: "session_create",
+          ...probeFlags,
+        });
+      }
       return Response.redirect(`${origin}/pricing/?checkout=error`, 302);
     }
     const waffo = create.data.data;
-    await env.DB.prepare(
-      "INSERT INTO orders (id, google_sub, buyer_email, plan, amount_usd, currency, status, provider, provider_order_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-    )
-      .bind(
-        orderId,
-        session?.google_sub ?? null,
-        session?.email ?? null,
-        tier.id,
-        tier.price,
-        "USD",
-        "pending",
-        "waffo",
-        waffo.sessionId || null,
-        Date.now()
+    const createdAt = Date.now();
+    const expiresAtMs = parseExpiryMs(waffo.expiresAt, createdAt + CHECKOUT_LIFETIME_MS);
+    try {
+      await env.DB.prepare(
+        "INSERT INTO orders (id, google_sub, buyer_email, plan, amount_usd, currency, status, provider, provider_order_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
       )
-      .run();
+        .bind(
+          orderId,
+          session?.google_sub ?? null,
+          session?.email ?? null,
+          tier.id,
+          tier.price,
+          "USD",
+          "pending",
+          "waffo",
+          waffo.sessionId || null,
+          createdAt
+        )
+        .run();
+    } catch (e) {
+      // Never leave an unrecorded payable checkout without a trace: report the
+      // local persistence failure, still redirect the buyer to the live page.
+      console.error("checkout order insert failed", e?.message || e);
+      await writeFunnelEvent(env, "checkout_error", "/pricing/", {
+        plan_id: tier.id,
+        offer_id: offerId,
+        order_id: orderId,
+        provider: "waffo",
+        reason: "other",
+        stage: "order_persist",
+        ...probeFlags,
+      });
+    }
     await writeFunnelEvent(env, "checkout_started", "/pricing/", {
       plan: tier.id,
       plan_id: tier.id,
-      offer_id: shipsiteOffer || "",
+      offer_id: offerId,
+      variant: shipsiteVariant || null,
       amount_usd: tier.price,
       order_id: orderId,
       provider: "waffo",
+      session_id: waffo.sessionId || waffo.id || null,
+      expires_at: new Date(expiresAtMs).toISOString(),
+      expires_at_ms: expiresAtMs,
+      expires_in_seconds: 1800,
       moment: shipsiteMoment || null,
       offer: shipsiteOffer || null,
       sfr: shipsiteRef || null,
       path: "/pricing/",
+      ...probeFlags,
     });
+    scheduleBackgroundReconcile(env, ctx);
     return Response.redirect(waffo.checkoutUrl, 302);
   }
 
@@ -557,4 +678,149 @@ export async function fulfillStripeEvent(event, env) {
   const granted = await grantOrderOnce(env, row.id, tier ? tier.credits : 0);
   if (granted) await writePurchaseFunnel(env, row, tier);
   return granted;
+}
+
+
+const RECONCILE_MIN_INTERVAL_MS = 5 * 60 * 1000;
+let lastReconcileKickAt = 0;
+
+function emailDeliveryConfigured(env) {
+  return typeof env.RESEND_API_KEY === "string" && env.RESEND_API_KEY.trim().length > 0;
+}
+
+function isWaffoPaidStatus(status) {
+  const s = String(status || "").toLowerCase().trim();
+  if (!s || s.includes("unpaid") || s.includes("refund")) return false;
+  return s.includes("paid") || ["completed", "succeeded", "success", "fulfilled", "settled"].includes(s);
+}
+
+// Code-level audit summary: distinguishes paid and still-open orders from
+// verified expired-unpaid orders. Non-visitable; never shown to visitors.
+export async function checkoutReconciliationSummary(env, nowMs = Date.now()) {
+  const cutoff = nowMs - CHECKOUT_LIFETIME_MS;
+  const summary = { paid: 0, still_open: 0, stale_pending: 0, expired_unpaid: 0, other: 0, reminders_suppressed: { consent_not_recorded: 0, channel_unavailable: 0, manual_review_only: 0 } };
+  if (!env?.DB) return summary;
+  try {
+    const openRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE status = 'pending' AND created_at > ?").bind(cutoff).first();
+    const staleRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE status = 'pending' AND created_at <= ?").bind(cutoff).first();
+    const paidRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE status = 'paid'").first();
+    const expiredRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE status = 'expired'").first();
+    const allRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders").first();
+    summary.still_open = Number(openRow?.n || 0);
+    summary.stale_pending = Number(staleRow?.n || 0);
+    summary.paid = Number(paidRow?.n || 0);
+    summary.expired_unpaid = Number(expiredRow?.n || 0);
+    summary.other = Math.max(0, Number(allRow?.n || 0) - summary.still_open - summary.stale_pending - summary.paid - summary.expired_unpaid);
+  } catch {
+    return summary;
+  }
+  try {
+    const rem = await env.DB.prepare("SELECT reason, COUNT(*) AS n FROM checkout_reminders WHERE status = 'suppressed' GROUP BY reason").all();
+    for (const r of rem?.results || []) {
+      if (r.reason in summary.reminders_suppressed) summary.reminders_suppressed[r.reason] = Number(r.n || 0);
+    }
+  } catch { /* table not created yet */ }
+  return summary;
+}
+
+// Reconcile stale pending orders whose real 30-minute Waffo checkout lifetime
+// has elapsed without payment. Idempotent, never expires an already-paid order,
+// emits at most one checkout_expired funnel event per order, and NEVER sends
+// reminders or contacts buyers automatically. Only explicit order-scoped buyer
+// opt-in plus a genuinely configured email channel could permit one reminder;
+// otherwise the reminder is recorded as suppressed and nothing is sent.
+export async function reconcileStaleCheckouts(env, { nowMs = Date.now(), limit = 10, lookupProvider = true } = {}) {
+  const cutoff = nowMs - CHECKOUT_LIFETIME_MS;
+  const audit = { examined: 0, verified_expired_unpaid: 0, expired_unpaid: 0, paid_at_provider: 0, still_open: 0, already_processed: 0, lookup_unavailable: 0, reminder_suppressed: 0 };
+  if (!env?.DB) return audit;
+  let rows = [];
+  try {
+    const res = await env.DB.prepare(
+      "SELECT id, plan, amount_usd, status, provider, provider_order_id, created_at FROM orders WHERE status = 'pending' AND created_at <= ? ORDER BY created_at ASC LIMIT ?"
+    ).bind(cutoff, Math.max(1, Math.min(100, Number(limit) || 10))).all();
+    rows = res?.results || [];
+  } catch {
+    return audit;
+  }
+
+  const lookupReady = lookupProvider && payKeysBound(env) && Boolean(env.WAFFO_STORE_ID);
+  for (const row of rows) {
+    const createdMs = Number(row.created_at);
+    if (!Number.isFinite(createdMs) || nowMs < createdMs + CHECKOUT_LIFETIME_MS) { audit.still_open += 1; continue; }
+    audit.examined += 1;
+
+    let verifiedByProvider = false;
+    if (lookupReady) {
+      try {
+        const q = await waffoGraphQL(env, "query ($s: String!, $ext: String!) { onetimeOrders(storeId: $s, limit: 5, filter: { orderMerchantExternalId: { eq: $ext } }) { id status } }", { s: env.WAFFO_STORE_ID, ext: row.id });
+        const body = q.data || q.json;
+        if (q.ok && !body?.errors && Array.isArray(body?.data?.onetimeOrders)) {
+          verifiedByProvider = true;
+          const remoteStatuses = body.data.onetimeOrders.map((o) => o?.status);
+          if (remoteStatuses.some(isWaffoPaidStatus)) {
+            audit.paid_at_provider += 1;
+            continue; // never expire a provider-paid order
+          }
+        } else {
+          audit.lookup_unavailable += 1;
+          continue; // unverifiable: leave pending for a later pass, never contact
+        }
+      } catch {
+        audit.lookup_unavailable += 1;
+        continue;
+      }
+    }
+
+    let changes = 0;
+    try {
+      const upd = await env.DB.prepare("UPDATE orders SET status = 'expired' WHERE id = ? AND status = 'pending'").bind(row.id).run();
+      changes = Number(upd?.meta?.changes || 0);
+    } catch {
+      continue;
+    }
+    if (changes < 1) {
+      audit.already_processed += 1; // paid or expired concurrently: leave untouched
+      continue;
+    }
+    audit.expired_unpaid += 1;
+    if (verifiedByProvider) audit.verified_expired_unpaid += 1;
+
+    try {
+      const existing = await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = 'checkout_expired' AND props LIKE ? LIMIT 1")
+        .bind(`%"order_id":"${row.id}"%`).first();
+      if (!existing) {
+        await writeFunnelEvent(env, "checkout_expired", "/pricing/", {
+          order_id: row.id,
+          plan_id: row.plan,
+          provider: row.provider || "waffo",
+          amount_usd: row.amount_usd ?? undefined,
+          expires_at: new Date(createdMs + CHECKOUT_LIFETIME_MS).toISOString(),
+          reason: "checkout_expired_unpaid",
+        });
+      }
+    } catch { /* funnel reporting never blocks state reconciliation */ }
+
+    let consent = null;
+    try {
+      consent = await env.DB.prepare("SELECT order_id, email FROM checkout_reminder_consents WHERE order_id = ? LIMIT 1").bind(row.id).first();
+    } catch { consent = null; }
+    const reason = !consent || !consent.order_id
+      ? "consent_not_recorded"
+      : (!emailDeliveryConfigured(env) || !consent.email ? "channel_unavailable" : "manual_review_only");
+    try {
+      const rec = await env.DB.prepare(
+        "INSERT OR IGNORE INTO checkout_reminders (order_id, status, reason, recorded_at) VALUES (?, 'suppressed', ?, ?)"
+      ).bind(row.id, reason, nowMs).run();
+      if (Number(rec?.meta?.changes || 0) > 0) audit.reminder_suppressed += 1;
+    } catch { /* consent/reminder tables not created yet */ }
+  }
+  return audit;
+}
+
+function scheduleBackgroundReconcile(env, ctx) {
+  if (!env?.DB || !ctx || typeof ctx.waitUntil !== "function") return;
+  const now = Date.now();
+  if (now - lastReconcileKickAt < RECONCILE_MIN_INTERVAL_MS) return;
+  lastReconcileKickAt = now;
+  ctx.waitUntil(reconcileStaleCheckouts(env, { limit: 15 }).catch(() => {}));
 }

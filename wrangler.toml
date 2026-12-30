@@ -50,6 +50,9 @@ enabled = true
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[env.preview.triggers]
+crons = ["*/15 * * * *"]
+
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5c1b40f1-c7b-reference-check.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
@@ -85,6 +88,9 @@ enabled = true
 
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
+
+[env.production.triggers]
+crons = ["*/15 * * * *"]
 
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5c1b40f1-c7b-reference-check.shipsite-preview.dev"
