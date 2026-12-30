@@ -8,14 +8,25 @@ const ALLOWED_EVENTS = new Set([
   "task_error",
   "export",
   "cta_click",
-  "purchase",
-  "checkout_started",
   "paywall_shown",
   "funnel_deadclicks",
   "first_paid_use",
   "allowance_exhausted",
   "page_view",
 ]);
+
+// Written only by the Worker's checkout / webhook code straight into D1 with
+// an "evs_" id. A browser POSTing these is refused with 400 and stores nothing.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 
 const MAX_NAME = 64;
 const MAX_PATH = 512;
@@ -51,22 +62,32 @@ export function handleEvents(request, env) {
         return Response.json({ error: "bad_request" }, { status: 400 });
       }
       const name = clean(body?.name, MAX_NAME);
-      if (name === "trial_task") {
-        return Response.json({ error: "bad_event" }, { status: 400 });
-      }
-      if (!name || !ALLOWED_EVENTS.has(name)) {
+      if (
+        !name ||
+        !EVENT_NAME_RE.test(name) ||
+        name === "trial_task" ||
+        SERVER_ONLY_EVENTS.has(name) ||
+        !ALLOWED_EVENTS.has(name)
+      ) {
         return Response.json({ error: "bad_event" }, { status: 400 });
       }
       const path = clean(body?.path, MAX_PATH);
       const sid = clean(body?.sid, MAX_SID);
       let props = null;
       if (body?.props != null) {
-        props = JSON.stringify(body.props).slice(0, MAX_PROPS);
+        if (typeof body.props !== "object" || Array.isArray(body.props)) {
+          return Response.json({ error: "bad_event" }, { status: 400 });
+        }
+        const serialized = JSON.stringify(body.props);
+        if (serialized.length > MAX_PROPS) {
+          return Response.json({ error: "bad_event" }, { status: 400 });
+        }
+        props = serialized;
       }
       await env.DB.prepare(
         "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
       )
-        .bind(eventId(), name, path, props, Date.now(), sid)
+        .bind(eventId(), name, path, props, new Date().toISOString(), sid)
         .run();
       return new Response(null, { status: 204 });
     } catch {
