@@ -13,6 +13,12 @@ const ALLOWED_EVENTS = new Set([
   "first_paid_use",
   "allowance_exhausted",
   "page_view",
+  // Browser-safe checkout status/error reports. Payment truth (purchase,
+  // refund, checkout_started/completed/expired, payment_failed) stays below.
+  "checkout_error",
+  "login_required",
+  "checkout_sign_in_required",
+  "checkout_client_status",
 ]);
 
 // Written only by the Worker's checkout / webhook code straight into D1 with
