@@ -75,7 +75,7 @@ export default function ApaCitationCheckerPage() {
         <Closing
           title="Add your references first"
           line="Paste your APA reference list into the checker above and run the check before you submit."
-          action={<Link href="#checker" className="ss-primary">Run the APA check</Link>}
+          action={<Link href="#checker" className="ss-primary">{strings.primaryLabel}</Link>}
         />
       </main>
       <SiteFooter config={siteConfig} />
