@@ -103,7 +103,7 @@ main#main:focus{outline:none;}
 /* Home first screen */
 .rc-home-h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0;padding:28px 0 16px;max-width:80ch;}
 .rc-home-hint{margin:0 0 var(--ss-related);padding:0;font-size:16px;color:var(--text-quiet);}
-.rc-home-intro{margin:0;padding:0;font-size:17px;}
+.rc-home-intro{margin:0;padding:0;font-size:17px;max-width:56ch;}
 .rc-plan-soon-strong{display:block;margin-top:6px;font-size:14px;color:var(--text-quiet);}
 /* Tool extras */
 .rc-tabs{display:flex;gap:8px;margin-bottom:0;}
@@ -145,6 +145,7 @@ main#main:focus{outline:none;}
 .rc-example-list{list-style:none;margin:0;padding:8px 16px;display:grid;gap:10px;}
 .rc-example-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
 .rc-example-ref{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:14px;color:var(--text-quiet);word-break:break-word;}
+.rc-pack-summary{margin:24px 0 0;max-width:720px;}
 .rc-pack-table{width:100%;border-collapse:collapse;font-size:15px;}
 .rc-pack-table caption{caption-side:top;text-align:left;padding:10px 16px;color:var(--text-quiet);}
 .rc-pack-table th,.rc-pack-table td{padding:10px 16px;border-top:1px solid var(--line);text-align:left;vertical-align:top;}
@@ -165,7 +166,8 @@ main .ss-section p,main .ss-section li{max-width:var(--ss-measure);}
 /* Every section's content sits on the page's shared content edge (the same
  * line the page head and the tool block use), not the wider feature line. */
 main .ss-section:not([data-reading]):not(.ss-band) > .ss-container{grid-column:content;}
-main .ss-head,main .ss-lead,main .ss-section h1,main .ss-section h2,main .ss-section h3,main h1,main h2,main h3,.rc-lede,.rc-home-h1,.rc-home-hint,.rc-home-intro{max-width:880px;text-wrap:balance;}
+main .ss-head,main .ss-lead,main .ss-section h1,main .ss-section h2,main .ss-section h3,main h1,main h2,main h3,.rc-lede,.rc-home-h1,.rc-home-hint{max-width:880px;text-wrap:balance;}
+.rc-page-head.ss-container{inline-size:auto;margin-inline:0;}
 .rc-lede{max-width:56ch;text-wrap:balance;}
 main p,main li{text-wrap:pretty;}
 .rc-root + .rc-root{margin-top:0;}

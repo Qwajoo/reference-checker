@@ -79,7 +79,7 @@
     },
     {
       "question": "Do I need an account to use the global reference database checker?",
-      "answer": "No. Parsing and editing your list run in your browser with no account. Database verification with evidence links is part of the site's full publication check."
+      "answer": "No. You can paste or upload a list and edit the parsed entries straight away without signing in."
     },
     {
       "question": "What is the difference between a mismatch and a fake citation?",

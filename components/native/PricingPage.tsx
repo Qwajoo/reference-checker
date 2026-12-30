@@ -93,6 +93,29 @@ export default function PricingPage() {
                 );
               })}
             </div>
+            <figure className="rc-pack-aside rc-pack-summary">
+                  <figcaption className="rc-smallprint">The packs, once checkout opens</figcaption>
+                  <table className="ss-table rc-pack-table">
+                    <thead>
+                      <tr><th scope="col">Pack</th><th scope="col">Price</th><th scope="col">Cloud references</th></tr>
+                    </thead>
+                    <tbody>
+                      {(plans.items ?? []).map((item) => {
+                        const name = item.title.split(" — ")[0];
+                        const price = item.title.split(" — ").slice(1).join(" — ");
+                        const size = SIZES[name];
+                        if (!size || name === "Free") return null;
+                        return (
+                          <tr key={name}>
+                            <th scope="row">{name}</th>
+                            <td>{price}</td>
+                            <td>{size.refs}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </figure>
             <p className="ss-secondary rc-plan-soon">Every pack is a one-time charge — no renewal, no trial conversion and no recurring billing — and its credits will never expire. The free on-device checker stays free, with no payment and no sign-up.</p>
             <RestorePurchase />
           </Section>
@@ -163,33 +186,6 @@ export default function PricingPage() {
             id={faq.id}
             title={faq.title}
             lead={faq.body}
-            aside={
-              plans?.items?.length ? (
-                <figure className="rc-pack-aside">
-                  <figcaption className="rc-smallprint">The packs, once checkout opens</figcaption>
-                  <table className="ss-table rc-pack-table">
-                    <thead>
-                      <tr><th scope="col">Pack</th><th scope="col">Price</th><th scope="col">Cloud references</th></tr>
-                    </thead>
-                    <tbody>
-                      {plans.items.map((item) => {
-                        const name = item.title.split(" — ")[0];
-                        const price = item.title.split(" — ").slice(1).join(" — ");
-                        const size = SIZES[name];
-                        if (!size || name === "Free") return null;
-                        return (
-                          <tr key={name}>
-                            <th scope="row">{name}</th>
-                            <td>{price}</td>
-                            <td>{size.refs}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </figure>
-              ) : undefined
-            }
           >
             {faqEntity.length ? (
               <Faq
