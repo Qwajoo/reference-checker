@@ -287,7 +287,7 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
   };
 
   return (
-    <div className="rc-root">
+    <div className="rc-root" data-capability="ref-split">
     <ToolFrame
       id="ref-split-tool"
       label={t.toolLabel}
