@@ -193,7 +193,7 @@ async function docxText(buf: ArrayBuffer): Promise<string> {
   throw new Error("no document.xml");
 }
 
-export default function RefSplit({ strings: t }: { strings: UiStrings }) {
+export default function RefSplit({ strings: t, inlineUnlockNotice = false }: { strings: UiStrings; inlineUnlockNotice?: boolean }) {
   const [tab, setTab] = useState<"paste" | "upload">("paste");
   const [source, setSource] = useState("");
   const [style, setStyle] = useState("apa7");
@@ -379,54 +379,71 @@ export default function RefSplit({ strings: t }: { strings: UiStrings }) {
         </p>
       ) : null}
 
-      {entries && entries.length ? (
-        <div className="rc-result" data-tool-output="" data-demo-result="" data-state={state === "success" ? "result" : ""}>
-          <div className="rc-result-head">
-            <p className="rc-summary">
-              {flagged ? formatMessage(t.summaryLine, { n: entries.length, flagged }) : formatMessage(t.allClean, { n: entries.length })}
-            </p>
-            <p className="rc-count" data-entry-count>{formatMessage(t.entryCount, { n: entries.length })}</p>
-          </div>
-          <p className="rc-scope-note" data-free-scope-note>{t.freeScopeNote}</p>
-          <ol className="rc-ledger">
-            {entries.slice(0, MAX_FREE_REFS).map((entry, i) => (
-              <li key={i} className="rc-row" data-locked={i >= UNLOCKED_FREE ? "" : undefined}>
-                <span className="rc-row-num">{i + 1}</span>
-                <div className="rc-row-body">
-                  <div
-                    className="rc-row-text"
-                    role="textbox"
-                    aria-multiline="true"
-                    aria-label={formatMessage(t.editLabel, { n: i + 1 })}
-                    contentEditable
-                    suppressContentEditableWarning
-                    onBlur={(e) => setEntry(i, e.currentTarget.textContent ?? "")}
-                  >
-                    {entry.text}
-                  </div>
-                  {entry.flags.length ? (
-                    <p className="rc-flags">
-                      <span className="verdict-chip verdict-mismatch">{t.verdictFlagged}</span>
-                      {entry.flags.map((f) => <span key={f} className="rc-flag">{f}</span>)}
-                    </p>
-                  ) : (
-                    <p className="rc-flags"><span className="verdict-chip verdict-found">{t.verdictOk}</span></p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-          {truncated ? (
-            <div className="rc-unlock">
-              <p>{formatMessage(t.blurLine, { rest: entries.length - UNLOCKED_FREE })}</p>
-              <Link href="/pricing/" className="ss-primary rc-unlock-cta" data-shipsite-cta data-shipsite-moment="result">
-                {formatMessage(t.unlockCta, { n: entries.length })}
-              </Link>
-              <p className="rc-unlock-note">{t.unlockedLine}</p>
+      {entries && entries.length ? (() => {
+        const visible = entries.slice(0, MAX_FREE_REFS);
+        const renderRow = (entry: RcEntry, i: number, lockedRow: boolean) => (
+          <li key={i} className="rc-row" data-locked={i >= UNLOCKED_FREE ? "" : undefined}>
+            <span className="rc-row-num">{i + 1}</span>
+            <div className="rc-row-body">
+              <div
+                className="rc-row-text"
+                role="textbox"
+                aria-multiline="true"
+                aria-readonly={lockedRow ? true : undefined}
+                aria-label={formatMessage(t.editLabel, { n: i + 1 })}
+                contentEditable={!lockedRow}
+                suppressContentEditableWarning
+                onBlur={(e) => { if (!lockedRow) setEntry(i, e.currentTarget.textContent ?? ""); }}
+              >
+                {entry.text}
+              </div>
+              {entry.flags.length ? (
+                <p className="rc-flags">
+                  <span className="verdict-chip verdict-mismatch">{t.verdictFlagged}</span>
+                  {entry.flags.map((f) => <span key={f} className="rc-flag">{f}</span>)}
+                </p>
+              ) : (
+                <p className="rc-flags"><span className="verdict-chip verdict-found">{t.verdictOk}</span></p>
+              )}
             </div>
-          ) : null}
-        </div>
-      ) : null}
+          </li>
+        );
+        const freeRows = inlineUnlockNotice ? visible.slice(0, UNLOCKED_FREE) : visible;
+        const lockedRows = inlineUnlockNotice ? visible.slice(UNLOCKED_FREE) : [];
+        const lockedCount = entries.length - UNLOCKED_FREE;
+        return (
+          <div className={inlineUnlockNotice ? "rc-result rc-result-inline-unlock" : "rc-result"} data-tool-output="" data-demo-result="" data-state={state === "success" ? "result" : ""}>
+            <div className="rc-result-head">
+              <p className="rc-summary">
+                {flagged ? formatMessage(t.summaryLine, { n: entries.length, flagged }) : formatMessage(t.allClean, { n: entries.length })}
+              </p>
+              <p className="rc-count" data-entry-count>{formatMessage(t.entryCount, { n: entries.length })}</p>
+            </div>
+            <p className="rc-scope-note" data-free-scope-note>{t.freeScopeNote}</p>
+            <ol className="rc-ledger">
+              {freeRows.map((entry, i) => renderRow(entry, i, false))}
+            </ol>
+            {truncated ? (
+              <div className="rc-unlock" role={inlineUnlockNotice ? "status" : undefined}>
+                <p data-locked-count={inlineUnlockNotice ? lockedCount : undefined}>
+                  {inlineUnlockNotice
+                    ? formatMessage(t.lockedStatusLine, { locked: lockedCount, free: UNLOCKED_FREE })
+                    : formatMessage(t.blurLine, { rest: lockedCount })}
+                </p>
+                <Link href="/pricing/" className="ss-primary rc-unlock-cta" data-shipsite-cta data-shipsite-moment="result">
+                  {formatMessage(t.unlockCta, { n: entries.length })}
+                </Link>
+                <p className="rc-unlock-note">{t.unlockedLine}</p>
+              </div>
+            ) : null}
+            {lockedRows.length ? (
+              <ol className="rc-ledger rc-ledger-locked" aria-label={t.lockedStatusLabel} start={UNLOCKED_FREE + 1}>
+                {lockedRows.map((entry, j) => renderRow(entry, j + UNLOCKED_FREE, true))}
+              </ol>
+            ) : null}
+          </div>
+        );
+      })() : null}
 
       <p className="rc-privacy">{t.privacyLine}</p>
     </ToolFrame>

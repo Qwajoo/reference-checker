@@ -66,7 +66,7 @@ export default function HomePage() {
         <div className="rc-home-hero">
           <h1 className="rc-home-h1">{data.h1}</h1>
         </div>
-        <RefSplit strings={uiStringsFor("en")} />
+        <RefSplit strings={uiStringsFor("en")} inlineUnlockNotice />
         {data.heroText ? (
           <div>
             {data.hint ? <p className="rc-home-hint">{data.hint}</p> : null}

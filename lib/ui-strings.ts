@@ -41,6 +41,8 @@ const primary = {
   clearLabel: "Clear",
   unlockedLine: "First 5 entries are free to read and correct.",
   blurLine: "{rest} more entries are parsed and waiting.",
+  lockedStatusLine: "Locked entries: {locked}. The first {free} entries above are free to read and edit.",
+  lockedStatusLabel: "Locked reference entries",
   unlockCta: "Unlock all {n} results & export report",
   limitLine: "Free check: up to 25 references, 3 checks a day.",
   listTooLong: "This list has {n} entries. The free check covers the first 25 — a credit pack checks the whole list.",
