@@ -5,11 +5,11 @@
 import { strict as assert } from "node:assert";
 import { handlePay } from "../backend/pay.mjs";
 import { handleAuth } from "../backend/auth.mjs";
-import { SESSION_COOKIE } from "../backend/db.mjs";
+import { SESSION_COOKIE, sha256HexLocal } from "../backend/db.mjs";
 
 // Minimal in-memory D1 covering only the queries these routes run.
 function mockDB() {
-  const tables = { sessions: [], orders: [], credit_balance: [] };
+  const tables = { sessions: [], shipsite_sessions: [], shipsite_auth_identities: [], orders: [], credit_balance: [] };
   const esc = (s) => s.replace(/^["'`]|["'`]$/g, "");
   function table(sql) {
     const m = sql.match(/\bFROM\s+(\w+)|\bINTO\s+(\w+)|\bUPDATE\s+(\w+)/i);
@@ -31,6 +31,9 @@ function mockDB() {
     } else if (/^UPDATE orders SET google_sub/i.test(sql)) {
       const row = rows.find((r) => r.id === args[2] && r.status === "paid" && r.google_sub == null && !r.restored_at);
       if (row) { row.google_sub = args[0]; row.restored_at = args[1]; changes = 1; }
+    } else if (/^DELETE FROM shipsite_sessions/i.test(sql)) {
+      const i = rows.findIndex((r) => r.token_hash === args[0]);
+      if (i >= 0) { rows.splice(i, 1); changes = 1; }
     } else if (/INSERT INTO credit_balance/i.test(sql)) {
       const sub = args[0], delta = args[1];
       const row = rows.find((r) => r.google_sub === sub);
@@ -48,6 +51,8 @@ function mockDB() {
           return {
             async first() {
               const t = table(sql);
+              if (/FROM shipsite_sessions/i.test(sql)) return tables["shipsite_sessions"].find((r) => r.token_hash === args[0]) || null;
+              if (/FROM shipsite_auth_identities/i.test(sql)) return tables["shipsite_auth_identities"].find((r) => r.user_sub === args[0]) || null;
               if (/FROM sessions/i.test(sql)) return tables.sessions.find((r) => r.id === args[0]) || null;
               if (/FROM orders WHERE provider_order_id/i.test(sql)) return tables.orders.find((r) => r.provider_order_id === args[0]) || null;
               if (/FROM credit_balance/i.test(sql)) return tables.credit_balance.find((r) => r.google_sub === args[0]) || null;
@@ -160,6 +165,81 @@ async function main() {
   const c = await cfg.json();
   assert.equal(c.sign_in_ready, true, "config reports sign-in ready (snake_case)");
   console.log("ok: auth config snake_case sign_in_ready; google start redirect ok");
+
+  // 10. /api/auth/me offline with no cookie -> 401 signedIn:false.
+  const meGuest = await handleAuth("/api/auth/me", req("/api/auth/me"), env);
+  assert.equal(meGuest.status, 401);
+  assert.equal((await meGuest.json()).signedIn, false);
+  console.log("ok: /me without cookie -> 401 signedIn:false");
+
+  // 11. A standard shipsite_sessions row (what the auth module writes) reads
+  //     back with the same signed-in shape as a direct login. Name and
+  //     picture live in shipsite_auth_identities, keyed by user_sub.
+  const token = "bridge-session-token";
+  const tokenHash = await sha256HexLocal(token);
+  env.DB.tables["shipsite_sessions"].push({
+    id: "bs1", token_hash: tokenHash, user_sub: "sub_bridge",
+    user_email: "bridge@example.com",
+    expires_at: new Date(Date.now() + 60000).toISOString(),
+  });
+  env.DB.tables["shipsite_auth_identities"].push({
+    user_sub: "sub_bridge", name: "Bridge User", picture: "https://example.com/p.png",
+  });
+  const bridgeCookie = { Cookie: `shipsite_session=${token}` };
+  const meBridge = await handleAuth("/api/auth/me", req("/api/auth/me", bridgeCookie), env);
+  assert.equal(meBridge.status, 200);
+  const mb = await meBridge.json();
+  assert.equal(mb.signedIn, true);
+  assert.equal(mb.user.email, "bridge@example.com");
+  assert.equal(mb.user.name, "Bridge User");
+  assert.equal(mb.plan, "free");
+  assert.equal(mb.subscription, false);
+  console.log("ok: shipsite_sessions row -> signedIn with user/plan/subscription");
+
+  // 12. Expired bridge session -> 401 signedIn:false.
+  const expiredToken = "expired-token";
+  env.DB.tables["shipsite_sessions"].push({
+    id: "bs2", token_hash: await sha256HexLocal(expiredToken), user_sub: "sub_old",
+    user_email: "old@example.com", expires_at: new Date(Date.now() - 60000).toISOString(),
+  });
+  const meExpired = await handleAuth("/api/auth/me", req("/api/auth/me", { Cookie: `shipsite_session=${expiredToken}` }), env);
+  assert.equal(meExpired.status, 401);
+  assert.equal((await meExpired.json()).signedIn, false);
+  console.log("ok: expired shipsite_session -> 401");
+
+  // 13. Existing direct login (sessions table) stays valid alongside the bridge.
+  const meDirect = await handleAuth("/api/auth/me", req("/api/auth/me", { Cookie: `${SESSION_COOKIE}=s1` }), env);
+  assert.equal(meDirect.status, 200);
+  assert.equal((await meDirect.json()).user.email, "buyer@example.com");
+  console.log("ok: legacy direct session still signed in");
+
+  // 14. Logout by browser navigation -> 303 to /, every session cookie
+  //     cleared, and the shipsite_sessions row deleted (next /me is 401).
+  const out = await handleAuth("/api/auth/logout", req("/api/auth/logout", { ...bridgeCookie, Accept: "text/html" }), env);
+  assert.equal(out.status, 303);
+  assert.equal(out.headers.get("Location"), "https://site.test/");
+  const cleared = out.headers.getSetCookie().join("; ");
+  for (const name of ["shipsite_session", "shipsite_session_hint", SESSION_COOKIE]) {
+    assert.ok(cleared.includes(`${name}=`), `clears ${name}`);
+  }
+  assert.equal(env.DB.tables["shipsite_sessions"].find((r) => r.id === "bs1"), undefined);
+  const meAfter = await handleAuth("/api/auth/me", req("/api/auth/me", bridgeCookie), env);
+  assert.equal(meAfter.status, 401);
+  console.log("ok: logout 303 + cookies cleared + shipsite_sessions row deleted");
+
+  // 15. Fetch-style logout answers JSON and drops the legacy row too.
+  const outJson = await handleAuth("/api/auth/logout", req("/api/auth/logout", { "X-Requested-With": "fetch", Cookie: `${SESSION_COOKIE}=s1` }), env);
+  assert.equal(outJson.status, 200);
+  assert.equal((await outJson.json()).ok, true);
+  assert.equal(env.DB.tables.sessions.find((r) => r.id === "s1"), undefined);
+  console.log("ok: fetch logout -> JSON ok, legacy row deleted");
+
+  // 16. No provider configured: sign-in unavailable (config false, start 503).
+  const cfgOff = await handleAuth("/api/auth/config", req("/api/auth/config"), env);
+  assert.equal((await cfgOff.json()).sign_in_ready, false);
+  const startOff = await handleAuth("/api/auth/google/start", req("/api/auth/google/start"), env);
+  assert.equal(startOff.status, 503);
+  console.log("ok: without provider, sign-in unavailable (config false, start 503)");
 
   console.log("\nALL OFFLINE CHECKOUT TESTS PASSED");
 }
