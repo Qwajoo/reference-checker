@@ -70,6 +70,73 @@
       "id": "run-your-list",
       "title": "Check your references against the databases",
       "body": "The tool is ready at the top of this page with the sample list preloaded. Clear it, paste your own references or upload your file, review the parsed entries, and run the check to see found, mismatch, not found and retracted results with evidence links for your own list."
+    },
+    {
+      "id": "harvard-format-check-example",
+      "title": "Run a Harvard reference check on a worked example",
+      "body": "A harvard reference checker pass is easiest to judge on one real entry whose author, year, title, journal, volume, issue and pages are all visible. Try this classic paper: Watson, J.D. and Crick, F.H.C. (1953) ‘Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid’, Nature, 171(4356), pp. 737–738. doi: 10.1038/171737a0. Open the [checker on this page](#checker) and paste the entry on its own line, or press Load a sample list to fill the box and then edit one entry into this text. The input stays editable, so you can also change one field deliberately and compare what comes back.\n\nNext, open the Citation style dropdown and choose Harvard. Leave the text on the Paste tab and select Check references to run the check. The style choice tells the checker how to interpret a Harvard author–year entry; it is not a command to rewrite your punctuation. After the run, compare each entry with the returned status and open its evidence link rather than relying on the status badge alone. A harvard reference checker result is most useful when you use that linked record to make a small, traceable correction and then run the check again.",
+      "items": [
+        {
+          "title": "Found",
+          "body": "The entry matches a bibliographic record in the queried databases. Open the Crossref, OpenAlex, PubMed or arXiv evidence link and confirm that the linked paper is the one you actually read and cited."
+        },
+        {
+          "title": "Mismatch",
+          "body": "A plausible record was found, but a field such as the title, author, year, journal or DOI disagrees. Compare your entry with the linked record, correct the field in the editor and run the check again."
+        },
+        {
+          "title": "Not found",
+          "body": "No queried database returned a confident match. Check for a mistyped title, missing author or unusual publication type, then look in the publisher catalogue or library catalogue by hand before treating the reference as invalid."
+        },
+        {
+          "title": "Retracted",
+          "body": "The publication record is associated with retraction evidence. Follow the evidence or notice link to read the publisher or database notice and decide whether the reference belongs in your argument at all."
+        }
+      ]
+    },
+    {
+      "id": "harvard-vs-ieee-database-scope",
+      "title": "Harvard and IEEE: what database checks can and cannot confirm",
+      "body": "Switching from Harvard to IEEE changes how a citation is presented: Harvard normally uses author–year citations such as (Watson and Crick, 1953), while IEEE uses numbered citations such as [1]. The bibliographic facts underneath do not change. That is why an ieee reference checker and a harvard reference checker can use the same evidence sources — Crossref for registered DOI metadata, OpenAlex for broad scholarly indexing, PubMed for biomedical records and arXiv for preprints — and still return comparable Found, Mismatch, Not found or Retracted outcomes.\n\nWhat database matching can confirm is that a publication exists and that core facts such as authors, title, year, venue and DOI agree with a registered or indexed record. Retraction evidence can also be surfaced from those records or notices. What a database match cannot confirm is formatting appearance: italicisation of book or journal titles, hanging indents, exact use of quotation marks, comma and full-stop placement, abbreviation rules or every house-style punctuation rule. A database also cannot prove that you formatted a genuine source according to your university's Harvard variant.\n\nThe tool does not automatically reformat or reorder your whole bibliography into Harvard or IEEE punctuation. Treat a Found result as verification of the underlying source, then apply your department's or journal's current Harvard or IEEE style guide for the final typography and layout."
+    },
+    {
+      "id": "ieee-numbering-troubleshooting",
+      "title": "How to fix mismatched IEEE list numbers and in-text citations",
+      "body": "IEEE lists are ordered by first citation in the manuscript, not alphabetically by author. When an ieee reference checker run is clean on every entry but your in-text numbers still look wrong, the problem is usually list order or cross-referencing rather than publication metadata. Database records do not contain your manuscript's sentence order, so they cannot tell whether [4] in paragraph two truly points to the fourth item in your bibliography.\n\nStart at the first citation in your document and write down each new source in the exact order it first appears. Give each new source the next number and reuse that number whenever the same work is cited again. Then compare that sequence with the order of entries in your reference list, including bracketed labels such as [1] and [2]. Keep one number per distinct work; do not give a new number to a repeated citation of a paper already listed.",
+      "items": [
+        {
+          "title": "Check insertions and deletions",
+          "body": "A newly added paragraph or a deleted quotation shifts every later number. Renumber from the point of change to the end of the document instead of patching only the visible mismatch."
+        },
+        {
+          "title": "Check ranges and grouped citations",
+          "body": "Confirm that grouped citations such as [3], [5]–[7] point to existing entries and that the range endpoints match the intended references after renumbering."
+        },
+        {
+          "title": "Separate numbering from verification",
+          "body": "Once the numbering sequence is fixed, paste or upload the cleaned list and run the database check again so each reordered entry is still verified against its own bibliographic record."
+        }
+      ]
+    },
+    {
+      "id": "field-mismatch-original-record",
+      "title": "How to compare author, year, journal or volume mismatches against the original record",
+      "body": "A Mismatch result is a prompt to compare specific fields, not an instruction to accept whichever string a database returns without thought. Open the evidence link first, then place the official record beside your Harvard or IEEE entry. Check authors in published order, the exact title and subtitle, the publication year, the full journal or proceedings title, volume, issue and page range or article number. Where the record includes a DOI, confirm that resolving it lands on the same work.\n\nSeveral genuine publication events can produce an apparent year disagreement. A paper may appear online first in one year and be assigned to a print issue in the next; a preprint on arXiv may predate the peer-reviewed journal version by two years; a conference paper may carry the proceedings year rather than the submission year. Decide which version you actually used and make the citation point to that version consistently. Harvard author–year in-text citations and reference-list years must match, and the corresponding IEEE entry must carry the chosen version's details.\n\nJournal abbreviations and punctuation differences do not always signal a false reference. A journal's full title and its standard index abbreviation can refer to the same venue, whereas a different journal title, a mismatched volume or a DOI belonging to another paper needs correction. Correct only the disputed fields in the editable entry, preserve the facts confirmed by the original record, and re-run the check to see whether the mismatch clears."
+    },
+    {
+      "id": "retraction-evidence-links",
+      "title": "Spotting retracted papers: evidence links to check in Harvard and IEEE lists",
+      "body": "Whether your list uses Harvard author–year entries or IEEE bracketed numbers, retraction status belongs to the publication, not to the citation style. When a result is Retracted, use the evidence link and the linked notice or database page as your starting point. Check which work is affected, who issued the retraction, the date of the notice and whether the notice withdraws the article itself or merely corrects a limited part of it. Crossref metadata, OpenAlex status information and PubMed publication or retraction notices can each supply part of that picture.\n\nDistinguish a retraction from an expression of concern, a correction notice or a withdrawn preprint version. Those labels carry different editorial meanings, and only the linked notice explains what the publisher or database has recorded. Also check whether a corrected and republished article exists under a new DOI; citing the replacement is different from continuing to cite a retracted version without comment.\n\nIf you decide to discuss a retracted study critically — for example, in a paper about research integrity — say explicitly that it was retracted and cite the retraction notice where appropriate. Otherwise remove it from the list and replace its claims with reliable literature. After changing Harvard in-text author–year citations or renumbering an IEEE list, run the checker once more so no orphaned or duplicate entries remain."
+    },
+    {
+      "id": "no-doi-books-conference",
+      "title": "How to check books and conference papers without a DOI",
+      "body": "Many books, older journal articles, chapters and conference papers legitimately have no DOI, so Not found or a missing DOI field should never be read as proof of fabrication. OpenAlex and Crossref also index works by bibliographic metadata, and library catalogues and publisher pages can confirm books that never received Crossref registration. arXiv records matter for preprints that later appeared without a cleanly linked DOI, and PubMed can cover older biomedical articles indexed without one.\n\nFor a book, assemble the author or editor names, exact title, edition statement, publication year, publisher and city or place where relevant, plus the ISBN from the copyright page. Search those details in a national library catalogue or the publisher's catalogue and compare them with any record returned in the checker. For a conference paper, add the full conference or proceedings title, editors where shown, page range or article number and publisher; two papers can share similar short titles across different years of the same conference series.\n\nIf you have an ISBN, arXiv identifier, report number or publisher URL, keep it in the entry while you verify the source. In Harvard style, follow your guide on how to present an ISBN-bearing book or a conference paper; in IEEE style, include the venue and page details rather than inventing a DOI. Never attach a DOI from a different edition, a review of the book or a similarly titled paper just to make an entry look complete."
+    },
+    {
+      "id": "whole-bibliography-reformat-faq",
+      "title": "FAQ: Will this tool reformat my whole reference list?",
+      "body": "No. The tool does not reformat the whole list or automatically rewrite every entry into Harvard or IEEE punctuation, and it does not reorder your bibliography for you. Choosing Harvard or IEEE in Citation style tells the check which citation convention you are working with; it does not turn the output into a typeset, alphabetised Harvard list or an order-of-appearance IEEE list with italics and hanging indents.\n\nUse the [reference checker on this page](#checker) to verify bibliographic facts and retraction evidence against Crossref, OpenAlex, PubMed and arXiv, with Found, Mismatch, Not found and Retracted outcomes and evidence links where records exist. Then format the verified facts in your word processor or reference manager using your institution's or journal's exact Harvard or IEEE guide. That final pass is where italicisation, hanging indents, capitalisation conventions and house-style punctuation are checked."
     }
   ],
   "faq": [

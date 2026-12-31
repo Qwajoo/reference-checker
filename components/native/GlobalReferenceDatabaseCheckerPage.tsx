@@ -26,6 +26,7 @@ export default function GlobalReferenceDatabaseCheckerPage() {
       <main id="main" tabIndex={-1}>
         <div className="ss-container rc-page-head">
           <h1>{data.h1}</h1>
+          <p className="rc-lede">Paste a reference list or load the sample, then choose Harvard or IEEE in Citation style.</p>
         </div>
 
         <div id="checker" className="ss-container" style={{ scrollMarginTop: "96px" }}>
