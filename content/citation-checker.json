@@ -89,6 +89,21 @@
       "id": "handoff",
       "title": "Finish by confirming the corrected list",
       "body": "Once you have corrected the flagged entries by hand — replaced a hallucinated citation, fixed a mismatched year, removed anything retracted — run the corrected list back through the free checker on the home page. It should parse into clean entries with nothing left flagged. That final pass is cheap and takes a minute, and it is the difference between hoping your corrections are right and knowing they are. Every example in this guide has used APA 7; that is the style the tool applies throughout, so keep your entries in APA 7 for the cleanest results."
+    },
+    {
+      "id": "when-to-check",
+      "title": "When to run a citation check",
+      "body": "Knowing what a citation checker catches is easier than deciding when to run one. Four moments in a writing project carry most of the citation risk, and a check at each of them costs a few minutes against the corrections an editor or reviewer would otherwise ask for.\n\nAfter any AI-assisted drafting. Drafting help is now routine, and AI writing tools are the most common source of hallucinated citations. If a model suggested any source — even one you then looked up yourself — run the list through the citation checker before you trust it. A citation checker queries official publication databases rather than judging how scholarly an entry sounds, and sounding scholarly is exactly the quality a generated citation fakes best.\n\nBefore you submit or circulate a draft. A citation check in the final hour catches the classic failures while they are still yours to fix: the deleted paragraph whose entry survived in the list, the year that never matched the published version, the retracted paper no proofreader would recognize. Reviewers do notice these things, and a mismatched or retracted citation costs more credibility than the minute the check takes.\n\nAfter heavy cutting and restructuring. Revision is where reference lists quietly rot. When you delete a section, its entries often stay behind in the list; when you move a claim, its in-text citation can lose the entry it pointed to. Running the citation checker after structural edits re-establishes the basic contract: every citation in the text has an entry, and every entry is still cited by the text.\n\nBefore a resubmission. If reviewers asked you to add sources or reconcile a mismatch, a final citation check confirms the corrected entries now match the official record rather than your memory of the correction. Re-running the free browser pass on the revised list is enough for the structural half; the full database check is worth spreading over the entries you actually changed.\n\nNone of these moments replaces the others. Authors who check only once, at submission, tend to find problems that were visible weeks earlier and cheaper to fix — which is the whole argument for making the citation checker a routine step instead of an emergency measure."
+    },
+    {
+      "id": "limits",
+      "title": "What a citation checker cannot do for you",
+      "body": "A citation checker settles existence, agreement and retraction status. Three things it does not settle are worth stating plainly, because they define where your own judgment still has to work.\n\nWhether the source supports your claim. The citation checker can confirm that the paper exists, that the year and title are right, and that nothing has been withdrawn. Only reading the paper tells you whether it actually shows what your sentence says it shows. Metadata verification and claim verification are different acts, and no database match performs the second one for you.\n\nWhether an entry is in the right style. This tool applies APA 7 throughout, as the examples above show. A citation checker in this sense is not a formatter: it tells you an entry points to a real paper, not whether your punctuation would satisfy a style guide's latest revision. If your target journal uses another style, formatting stays a separate job.\n\nWhether a non-indexed publication exists. Some legitimate sources — government reports, datasets, theses, very new or regional journals — are not fully covered by Crossref, OpenAlex, PubMed or arXiv. An entry the databases cannot locate may be a fake citation, but it may equally be real and simply unindexed. That is exactly why every not found result arrives with an evidence link rather than a verdict: search manually with a distinctive title phrase and one author surname before you delete anything.\n\nTaken together, these limits set the citation checker's place in your workflow. It is the fast, exhaustive pass over every entry that no human reviewer can sustain, followed by your judgment on the few entries it flags — not a substitute for either."
+    },
+    {
+      "id": "routine",
+      "title": "How to make citation checking part of your routine",
+      "body": "Because a citation check is fast, it works better as a habit than as an emergency measure. A pattern that suits most writers has three passes.\n\nThe first pass comes right after drafting, while you still remember which sources you read and which ones a tool suggested. Paste the list into the free checker on the home page, review the parsed entries, and confirm your in-text citations and reference list agree with each other. This pass needs no sign-up and runs entirely in your browser.\n\nThe second pass follows revision, once the text has stopped moving. This is where the full database check earns its keep: every entry goes out to Crossref, OpenAlex, PubMed or arXiv, and the four statuses tell you which entries need real work rather than a glance. Run the free structural pass again first — it is free, so there is no reason to skip it — and spend credits on the entries it leaves structurally clean.\n\nThe third pass is the submission version. Entries rarely change between the second pass and submission, but the ones that do — a late replacement, a corrected year — are exactly the ones you forget to re-verify. A final citation check on the frozen list takes a minute and closes the loop.\n\nWriters who adopt this routine stop treating citation errors as discoveries and start treating them as noise the citation checker quietly removes."
     }
   ],
   "faq": [
@@ -107,6 +122,18 @@
     {
       "question": "What do the four statuses mean?",
       "answer": "Found means the entry matched the official record; mismatch means something (author, year or title) disagrees with it; not found means no publication matched the entry in the databases; retracted means the paper has been formally withdrawn."
+    },
+    {
+      "question": "How many references can I check for free?",
+      "answer": "The free browser run parses up to 25 references a list and allows 3 free checks a day, with no sign-up. The full database check runs on credits from a one-time pack, and unused credits do not expire."
+    },
+    {
+      "question": "What should I do when an entry comes back not found?",
+      "answer": "Treat it as a lead, not a verdict: repair any damaged metadata, then search manually with a distinctive phrase from the title and one author surname. If a corrected version resolves, cite the verified record; if nothing resolves, the entry may be a fake citation, and the [Fake Citation Checker guide](/fake-citation-checker/) walks through that decision."
+    },
+    {
+      "question": "Does the citation checker upload my manuscript?",
+      "answer": "The free structural pass runs entirely in your browser: parsing, splitting and the in-text comparison happen on your device. The full database check sends only the parsed entries for matching — never your manuscript text — and no account is needed for the free run."
     }
   ]
 }

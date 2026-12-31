@@ -4,7 +4,7 @@
   "h1": "Reference checker: check citations before you submit",
   "hint": "Paste your list or upload a file and check references free — no sign-up.",
   "updated": "2026-12-26",
-  "heroText": "Give the checker the reference list from your manuscript and it splits it into individual entries you can correct on screen — the split and the parse run entirely in your own browser. When you are ready for the full publication check, a one-time credit pack verifies every entry against Crossref, OpenAlex, PubMed and arXiv, flags [retracted references](/pricing/), matches in-text citations against the list, and hands back a corrected file in six citation formats.",
+  "heroText": "Give the reference checker the reference list from your manuscript and it splits it into individual entries you can correct on screen — the split and the parse run entirely in your own browser, so every checker pass before the full check stays on your device. When you are ready for the full publication check, a one-time credit pack verifies every entry against Crossref, OpenAlex, PubMed and arXiv, flags [retracted references](/pricing/), matches in-text citations against the list, and hands back a corrected file in six citation formats.",
   "ctas": [
     {
       "label": "Check a reference list now",
@@ -21,7 +21,7 @@
     {
       "id": "what-it-checks",
       "title": "What a reference checker checks (direct answer)",
-      "body": "A reference checker online reads each entry in your list and verifies the references against the scholarly databases, so the direct answer is: it checks that every citation names a real publication and that the details around it are right. Concretely, each entry is checked for:",
+      "body": "A reference checker online reads each entry in your list and verifies the references against the scholarly databases, so the direct answer is: a reference checker checks that every citation names a real publication and that the details around it are right. Concretely, each entry is checked for:",
       "table": {
         "caption": "What each reference is checked against",
         "columns": ["What the check looks at", "What it catches"],
@@ -75,11 +75,11 @@
     {
       "id": "free-tool",
       "title": "What you can do free",
-      "body": "The first screen is the tool, and it works with no account. Its limits are few, and they are stated here rather than discovered mid-task. The depth — what the full publication check covers and who uses it — lives on the [pricing page](/pricing/).",
+      "body": "The first screen is the free reference checker, and it works with no account. Its limits are few, and they are stated here rather than discovered mid-task. The depth — what the full publication check covers and who uses it — lives on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "Split any list",
-          "body": "Numbered, bulleted or semi-structured lists are separated into one entry per reference, each shown with its authors, year, title and source as the parser read them."
+          "body": "The reference checker accepts numbered, bulleted or semi-structured lists and separates them into one entry per reference, each shown with its authors, year, title and source as the parser read them."
         },
         {
           "title": "Correct entries before anything else runs",
@@ -87,7 +87,7 @@
         },
         {
           "title": "Your file never leaves your device",
-          "body": "The free run happens entirely in your browser. The text or file you paste in is not uploaded anywhere to split and parse it."
+          "body": "The free checker run happens entirely in your browser. The text or file you paste in is not uploaded anywhere to split and parse it."
         },
         {
           "title": "Free limits, in plain numbers",
@@ -98,15 +98,15 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "A check runs in four short steps, and the whole reference list is handled at once. No install and no registration sit between you and the result.",
+      "body": "A reference checker pass runs in four short steps, and the whole reference list is handled at once. No install and no registration sit between you and the result.",
       "steps": [
         {
           "title": "Start with your list",
-          "body": "The list comes straight from your manuscript — a partial list works too, and one chapter's references can be checked on their own."
+          "body": "Your citation list comes straight from your manuscript — a partial list works too, and one chapter's references can be checked on their own."
         },
         {
           "title": "Review the parsed entries",
-          "body": "Each reference is split out and shown as the parser read it. Fix anything the parser got wrong — a mangled journal abbreviation, a missing year — before the check runs."
+          "body": "Each reference is split out and shown as the parser read it. Fix anything the parser got wrong — a mangled journal abbreviation, a missing year — before the checker runs."
         },
         {
           "title": "Get the free result",
@@ -152,11 +152,11 @@
     {
       "id": "credit-packs",
       "title": "One-time credit packs",
-      "body": "Checking is paid by pack, not by subscription: each pack is a one-time purchase of references that never expire and stack with any pack you buy later.",
+      "body": "Checking citations with this reference checker is paid by pack, not by subscription: each pack is a one-time purchase of references that never expire and stack with any pack you buy later.",
       "items": [
         {
           "title": "Per-pack differences",
-          "body": "The bigger packs are the same check at a lower per-reference price: Starter suits one thesis or one submission, Standard covers a full academic year of papers and revisions, Pro handles a lab group or a journal issue."
+          "body": "The bigger packs are the same reference check at a lower per-reference price: Starter suits one thesis or one submission, Standard covers a full academic year of papers and revisions, Pro handles a lab group or a journal issue."
         },
         {
           "title": "No cap inside a check",
@@ -212,7 +212,7 @@
     {
       "id": "result-states",
       "title": "What a result looks like",
-      "body": "Each entry comes back in one of four states, with the evidence link next to it. There is no vague score to interpret.",
+      "body": "Each entry the checker examines comes back in one of four states, with the evidence link next to it. There is no vague score to interpret.",
       "items": [
         {
           "title": "Found",
@@ -231,6 +231,21 @@
           "body": "The matched paper was retracted. The entry is flagged with the retraction record so you can replace it before submission, not after the reviewer's email."
         }
       ]
+    },
+    {
+      "id": "why-a-checker",
+      "title": "Why writers use a reference checker instead of reading the list again",
+      "body": "Reading your own reference list a fourth time rarely catches anything new: you read what you expect to see, so a wrong year, a swapped author and a retracted paper all look correct on the fourth pass. A reference checker reads each citation against the publication record instead of against your memory, which is why a manuscript screen that once took an evening now takes minutes — and why a citation mistake no longer survives to the reviewer's email.",
+      "table": {
+        "caption": "Reference checker vs. re-reading the list by hand",
+        "columns": ["What you need to catch", "Re-reading by hand", "Reference checker"],
+        "rows": [
+          { "cells": ["A citation to a paper that does not exist", "Invisible — your memory confirms it", "Checked against Crossref, OpenAlex, PubMed and arXiv"] },
+          { "cells": ["A wrong year, volume or author spelling", "Survives the fourth read", "Compared field by field with the database record"] },
+          { "cells": ["A retracted paper still in the list", "No way to know from memory", "Flagged with the retraction notice linked"] },
+          { "cells": ["An in-text citation with no list entry", "Easy to miss across 200 citations", "Reported per mismatched citation"] }
+        ]
+      }
     },
     {
       "id": "worked-example",
@@ -254,30 +269,30 @@
     {
       "id": "who-its-for",
       "title": "Who uses it",
-      "body": "The check is built for the submission window, when every reference has to hold up at once and there is no time to verify each one by hand.",
+      "body": "This reference checker is built for the submission window, when every reference and every citation has to hold up at once and there is no time to verify each one by hand.",
       "items": [
         {
           "title": "Graduate students",
-          "body": "A thesis or dissertation reference list runs to hundreds of entries accumulated over years; one pass before the final deposit catches the entries copied wrong in year two."
+          "body": "A thesis or dissertation reference list runs to hundreds of entries accumulated over years; one pass with the reference checker before the final deposit catches the entries copied wrong in year two."
         },
         {
           "title": "Researchers before submission",
-          "body": "Journals return manuscripts for citation errors that cost weeks; checking the list first removes the most mechanical round of revisions."
+          "body": "Journals return manuscripts for citation errors that cost weeks; checking the reference list first removes the most mechanical round of revisions."
         },
         {
           "title": "Medical and technical writers",
-          "body": "Regulatory and clinical documents cite hundreds of sources under strict citation formats, and a retracted study in a medical manuscript is a compliance problem, not a style one."
+          "body": "Regulatory and clinical documents cite hundreds of sources under strict citation formats; the reference checker flags a retracted study in a medical manuscript before it becomes a compliance problem."
         },
         {
           "title": "Editors and reviewers",
-          "body": "A manuscript's reference list can be checked against its in-text citations before review, so the discussion is about the science rather than the bibliography."
+          "body": "A manuscript's reference list can be run through the citation checker against its in-text citations before review, so the discussion is about the science rather than the bibliography."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What it does and does not do",
-      "body": "The tool is a citation checker, and it is honest about the boundary.",
+      "body": "The reference checker is a citation checker too, and it is honest about the boundary.",
       "items": [
         {
           "title": "A reference checker, not a plagiarism checker",
@@ -285,7 +300,7 @@
         },
         {
           "title": "Free parsing, paid verification",
-          "body": "The free run splits and corrects your reference list on your device. Verification against the databases is what a credit pack pays for: each entry in the check is a real query against the databases, and the pack covers it."
+          "body": "The free checker run splits and corrects your reference list on your device. Verification against the databases is what a credit pack pays for: each entry in the check is a real query against the databases, and the pack covers it."
         },
         {
           "title": "Where each part runs",
@@ -300,13 +315,13 @@
     {
       "id": "closing",
       "title": "Check your list now",
-      "body": "Head back to the tool at the top of the page, give it your list, and watch every entry come back parsed, corrected and ready to take away."
+      "body": "Head back to the reference checker at the top of the page, give it your list, and watch every citation come back parsed, corrected and ready to take away."
     }
   ],
   "faq": [
     {
       "question": "Do I need an account to use the reference checker?",
-      "answer": "No. The first screen runs with no sign-up: paste or upload your reference list and the parsed entries appear immediately. Signing in only happens if you buy a credit pack, so your credits can be kept and reused."
+      "answer": "No. The first screen runs with no sign-up: paste or upload your reference list and the reference checker parses it into entries immediately. Signing in only happens if you buy a credit pack, so your credits can be kept and reused."
     },
     {
       "question": "What happens to the file I upload?",
@@ -330,7 +345,15 @@
     },
     {
       "question": "Is this a plagiarism checker?",
-      "answer": "No. It checks citations: that each reference is a real publication, correctly cited, not retracted, and consistent with your in-text citations. It does not compare your manuscript's text against published work."
+      "answer": "No. The citation checker verifies citations: that each reference is a real publication, correctly cited, not retracted, and consistent with your in-text citations. It does not compare your manuscript's text against published work."
+    },
+    {
+      "question": "How many references can I check in one go?",
+      "answer": "The free parse runs on your whole list on your device. The paid publication check is metered: 3 free checks a day with up to 25 references per check, and a one-time credit pack covers larger batches."
+    },
+    {
+      "question": "Can the checker catch a fabricated citation?",
+      "answer": "Yes. When a reference points at a publication the databases do not know, the checker marks it not found and links the searches it ran. For lists where AI-drafted citations are a real concern, the fake citation guide walks through reading that evidence."
     }
   ],
   "schema": {
@@ -380,7 +403,7 @@
             "name": "Do I need an account to use the reference checker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The first screen runs with no sign-up: paste or upload your reference list and the parsed entries appear immediately. Signing in only happens if you buy a credit pack, so your credits can be kept and reused."
+              "text": "No. The first screen runs with no sign-up: paste or upload your reference list and the reference checker parses it into entries immediately. Signing in only happens if you buy a credit pack, so your credits can be kept and reused."
             }
           },
           {
@@ -428,7 +451,23 @@
             "name": "Is this a plagiarism checker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. It checks citations: that each reference is a real publication, correctly cited, not retracted, and consistent with your in-text citations. It does not compare your manuscript's text against published work."
+              "text": "No. The citation checker verifies citations: that each reference is a real publication, correctly cited, not retracted, and consistent with your in-text citations. It does not compare your manuscript's text against published work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many references can I check in one go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free parse runs on your whole list on your device. The paid publication check is metered: 3 free checks a day with up to 25 references per check, and a one-time credit pack covers larger batches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the checker catch a fabricated citation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. When a reference points at a publication the databases do not know, the checker marks it not found and links the searches it ran. For lists where AI-drafted citations are a real concern, the fake citation guide walks through reading that evidence."
             }
           }
         ]

@@ -133,21 +133,18 @@ main#main:focus{outline:none;}
 .rc-entry textarea{width:100%;min-height:52px;font-size:15px;}
 .rc-chip{margin-left:8px;}
 .rc-entry[aria-disabled=true] textarea{filter:blur(5px);color:transparent;}
-.rc-unlock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;}
-.rc-unlock-cta{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-inner);padding:12px 18px;font-weight:700;text-decoration:none;font-size:15px;min-height:48px;display:inline-flex;align-items:center;}
-.rc-unlock-cta:hover{background:#095A4B;}
-.rc-unlock-note{font-size:13px;color:var(--text);background:var(--surface);border-radius:var(--radius-inner);padding:2px 8px;}
-/* Home only: inline locked-count notice in normal flow after the free rows,
- * with locked rows staying blurred and non-editable below it. */
-.rc-result-inline-unlock .rc-unlock{position:static;inset:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;text-align:left;margin:12px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius-inner);background:var(--surface);box-shadow:0 1px 3px rgba(11,74,61,.08);overflow:visible;z-index:auto;}
-.rc-result-inline-unlock .rc-unlock p{margin:0;color:var(--text);font-size:15px;line-height:1.5;}
-.rc-result-inline-unlock .rc-unlock .rc-unlock-note{background:transparent;padding:0;}
-.rc-result-inline-unlock .rc-unlock-cta{position:relative;z-index:1;pointer-events:auto;cursor:pointer;text-decoration:none;display:inline-flex;}
-.rc-result-inline-unlock .rc-unlock-cta:hover{background:#095A4B;color:var(--on-accent);text-decoration:underline;text-underline-offset:3px;box-shadow:0 2px 8px rgba(11,74,61,.2);}
-.rc-result-inline-unlock .rc-unlock-cta:focus-visible{outline:3px solid #0B4A3D;outline-offset:3px;background:#095A4B;color:var(--on-accent);text-decoration:underline;text-underline-offset:3px;}
-.rc-result-inline-unlock .rc-ledger-locked{margin-top:12px;}
-.rc-result-inline-unlock .rc-row[data-locked]{border-style:dashed;opacity:.85;}
-.rc-result-inline-unlock .rc-row[data-locked] .rc-row-text{filter:blur(5px);pointer-events:none;user-select:none;cursor:default;}
+/* Unlock notice: a card in normal page flow below the free rows — never an
+ * overlay, so it never covers the input, the results or the primary button. */
+.rc-unlock{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;text-align:left;margin:12px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius-inner);background:var(--surface);box-shadow:0 1px 3px rgba(11,74,61,.08);}
+.rc-unlock p{margin:0;color:var(--text);font-size:15px;line-height:1.5;}
+.rc-unlock-note{font-size:13px;color:var(--text);border-radius:var(--radius-inner);padding:0;}
+.rc-unlock-cta{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-inner);padding:12px 18px;font-weight:700;text-decoration:none;font-size:15px;min-height:48px;display:inline-flex;align-items:center;cursor:pointer;position:relative;z-index:1;}
+.rc-unlock-cta:hover{background:#095A4B;color:var(--on-accent);text-decoration:underline;text-underline-offset:3px;box-shadow:0 2px 8px rgba(11,74,61,.2);}
+.rc-unlock-cta:focus-visible{outline:3px solid #0B4A3D;outline-offset:3px;background:#095A4B;color:var(--on-accent);text-decoration:underline;text-underline-offset:3px;}
+/* Locked rows stay blurred and non-editable below the notice. */
+.rc-ledger-locked{margin-top:12px;}
+.rc-row[data-locked]{border-style:dashed;opacity:.85;}
+.rc-row[data-locked] .rc-row-text{filter:blur(5px);pointer-events:none;user-select:none;cursor:default;}
 .rc-progress{margin-top:10px;font-size:15px;color:var(--text-quiet);}
 /* Home mid-page anchors: worked example, steps, credit-packs table */
 .rc-step-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-right:10px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;}
