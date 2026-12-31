@@ -64,7 +64,7 @@
     {
       "id": "upload-a-pdf",
       "title": "Upload a PDF instead of pasting",
-      "body": "If your references live in a manuscript, you can hand in the file rather than copying text out. the global reference database checker accepts PDF, DOCX, BibTeX and TXT uploads. The parser reads the reference list from the document, splits it into entries, and fills the same editable fields you get from a paste — authors, year, title, source and identifiers — so you can review and correct them before running the database check. Uploads are not stored and are not used for training. The file is processed to extract your references and nothing more."
+      "body": "If your references live in a manuscript, you can hand in the file rather than copying text out. The parser reads the reference list from the document, splits it into entries, and fills the same editable fields you get from a paste — authors, year, title, source and identifiers — so you can review and correct them before running the database check. Uploads are not stored and are not used for training. The file is processed to extract your references and nothing more."
     },
     {
       "id": "run-your-list",
