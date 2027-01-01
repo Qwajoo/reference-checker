@@ -30,7 +30,7 @@ export default function GlobalReferenceDatabaseCheckerPage() {
         </div>
 
         <div id="checker" className="ss-container" style={{ scrollMarginTop: "96px" }}>
-          <RefSplit strings={strings} />
+          <RefSplit strings={strings} progressive />
           <div className="rc-tool-after">
             <p className="rc-lede"><Copy text={data.heroText} /></p>
           </div>
