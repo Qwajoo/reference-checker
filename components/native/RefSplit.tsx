@@ -35,6 +35,21 @@ const SAMPLE = [
 const cleanRef = (e: string) =>
   e.replace(/^\s*(\d{1,3}\s*[.)]\s+|\[\d{1,3}\]\s+|[-•*]\s+|•\s+)/, "").trim();
 
+/** Scope a whole uploaded document to its reference list: use the text after
+ * the last References/Bibliography/Works Cited heading. Returns the original
+ * text and found=false when no such heading exists. */
+const SECTION_HEADING_RE = /^(references|reference list|bibliography|works cited|literature cited)\s*:?\s*$/i;
+export function extractReferenceSection(raw: string): { text: string; found: boolean } {
+  const lines = raw.replace(/\r\n?/g, "\n").split("\n");
+  let idx = -1;
+  for (let i = 0; i < lines.length; i++) if (SECTION_HEADING_RE.test(lines[i].trim())) idx = i;
+  if (idx >= 0 && idx < lines.length - 1) {
+    const after = lines.slice(idx + 1).join("\n").trim();
+    if (after.length > 40) return { text: after, found: true };
+  }
+  return { text: raw, found: false };
+}
+
 /** Generator form of the splitter so the checker can stream entries one at a
  * time (progress, cancel, timeout) without changing the results. */
 export function* splitRefsGen(raw: string): Generator<string> {
@@ -277,6 +292,10 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false, progr
       return;
     }
     if (freeToday) { setError(""); setNotice("day_limit"); setState(entries ? "success" : "idle"); return; }
+    const scoped = extractReferenceSection(source);
+    const checkSource = scoped.found ? scoped.text : source;
+    const wholeDoc = !scoped.found && source.length > 2500;
+    setNotice(wholeDoc ? "whole_doc" : "");
     setState("working");
     // Let the "working" state render before the result so state watchers see both phases.
     await new Promise((r) => setTimeout(r, 0));
@@ -285,7 +304,7 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false, progr
       // a hard 60-second timeout, so a slow run can never hang on an endless
       // spinner. Results are identical to the synchronous path.
       cancelledRef.current = false;
-      const list = splitRefs(source);
+      const list = splitRefs(checkSource);
       if (!list.length) { setError("error_empty"); setState("error"); return; }
       const total = list.length;
       setProgress({ n: 0, total });
@@ -320,7 +339,7 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false, progr
       setState("success");
       return;
     }
-    const result = analyze(source);
+    const result = analyze(checkSource);
     if (!result.length) {
       setError("error_empty"); setState("error");
       return;
@@ -441,6 +460,12 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false, progr
       {notice === "day_limit" ? (
         <p className="rc-notice" role="status">
           <Link href="/pricing/" className="rc-unlock-link">{t.dayLimitShort}</Link>
+        </p>
+      ) : null}
+
+      {notice === "whole_doc" ? (
+        <p className="rc-notice" role="status">
+          Tip: no References / Bibliography heading was found, so the whole document was kept. If the list below includes title, author or body text, paste only your reference list.
         </p>
       ) : null}
 
