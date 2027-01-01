@@ -75,10 +75,12 @@ function doiOf(entry) {
 
 // Gemini (Flash-Lite) deep parse: structured fields for one messy entry.
 async function geminiParse(env, text, meta) {
-  if (!env.GEMINI_API_KEY) return null; // deterministic regex parse stays in charge
+  const apiKey = env.GEMINI_API_KEY || env.LLM_API_KEY;
+  if (!apiKey) return null; // deterministic regex parse stays in charge
   if (meta) meta.usedGemini = true;
+  const model = String(env.LLM_MODEL || "gemini-2.5-flash-lite");
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
