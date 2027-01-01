@@ -30,9 +30,16 @@ const SAMPLE = [
  * prefix, author surname + initials/name with a year, author + (year), or a
  * year start) while indented, DOI/URL and volume/page lines stay continuations
  * of the entry above. */
-export function splitRefs(raw: string): string[] {
+/** Strip a list-numbering prefix and trim; applied to every entry the
+ * splitter produces. */
+const cleanRef = (e: string) =>
+  e.replace(/^\s*(\d{1,3}\s*[.)]\s+|\[\d{1,3}\]\s+|[-•*]\s+|•\s+)/, "").trim();
+
+/** Generator form of the splitter so the checker can stream entries one at a
+ * time (progress, cancel, timeout) without changing the results. */
+export function* splitRefsGen(raw: string): Generator<string> {
   const text = raw.replace(/\r\n?/g, "\n").replace(/[ \t]+$/gm, "").trim();
-  if (!text) return [];
+  if (!text) return;
 
   const numberedRe = /^(?:\[\d{1,3}\]|\d{1,3}[.)])\s+|^[-•*]\s+/;
   const urlOrDoiRe = /^(?:https?:\/\/|doi\.org\/|doi:)/i;
@@ -60,7 +67,6 @@ export function splitRefs(raw: string): string[] {
     /[.!?”")\]]\s*$/.test(cur) || urlOrDoiRe.test(cur) || /\S+\.(?:org|com|net)\/\S+$/i.test(cur) || /\b\d{4}[a-z]?\)?\.?$/.test(cur);
 
   const paras = text.split(/\n\s*\n+/);
-  const entries: string[] = [];
   for (const para of paras) {
     const lines = para.split("\n").filter((l) => l.trim());
     let current = "";
@@ -75,17 +81,18 @@ export function splitRefs(raw: string): string[] {
         (numbered && t.length > 8) ||
         (!continuationOnly && looksLikeNewReference(t) && (prevComplete(current) || strongAuthorYear));
       if (isNew) {
-        if (current) entries.push(current);
+        if (current) yield cleanRef(current);
         current = t;
       } else {
         current = `${current} ${t}`;
       }
     }
-    if (current) entries.push(current);
+    if (current) yield cleanRef(current);
   }
-  return entries
-    .map((e) => e.replace(/^\s*(\d{1,3}\s*[.)]\s+|\[\d{1,3}\]\s+|[-•*]\s+|•\s+)/, "").trim())
-    .filter(Boolean);
+}
+
+export function splitRefs(raw: string): string[] {
+  return Array.from(splitRefsGen(raw)).filter(Boolean);
 }
 
 /** The free pass's own heuristics: no year, all-caps title, truncated text,
@@ -193,7 +200,7 @@ async function docxText(buf: ArrayBuffer): Promise<string> {
   throw new Error("no document.xml");
 }
 
-export default function RefSplit({ strings: t, inlineUnlockNotice = false }: { strings: UiStrings; inlineUnlockNotice?: boolean }) {
+export default function RefSplit({ strings: t, inlineUnlockNotice = false, progressive = false }: { strings: UiStrings; inlineUnlockNotice?: boolean; progressive?: boolean }) {
   const [tab, setTab] = useState<"paste" | "upload">("paste");
   const [source, setSource] = useState("");
   const [style, setStyle] = useState("apa7");
@@ -206,6 +213,8 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false }: { s
   const [runs, setRuns] = useState(0);
   const fileRef = useRef<HTMLInputElement>(null);
   const areaRef = useRef<HTMLTextAreaElement>(null);
+  const [progress, setProgress] = useState<{ n: number; total: number } | null>(null);
+  const cancelledRef = useRef(false);
 
   const ready = source.trim().length > 4;
   const flagged = entries ? entries.filter((e) => e.flags.length).length : 0;
@@ -255,6 +264,13 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false }: { s
     }
   }, []);
 
+  const cancelCheck = useCallback(() => {
+    cancelledRef.current = true;
+    setProgress(null);
+    setState("idle");
+    areaRef.current?.focus();
+  }, []);
+
   const run = useCallback(async () => {
     if (!ready) {
       areaRef.current?.focus();
@@ -264,6 +280,46 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false }: { s
     setState("working");
     // Let the "working" state render before the result so state watchers see both phases.
     await new Promise((r) => setTimeout(r, 0));
+    if (progressive) {
+      // Stream entries one at a time with live progress, a Cancel control and
+      // a hard 60-second timeout, so a slow run can never hang on an endless
+      // spinner. Results are identical to the synchronous path.
+      cancelledRef.current = false;
+      const list = splitRefs(source);
+      if (!list.length) { setError("error_empty"); setState("error"); return; }
+      const total = list.length;
+      setProgress({ n: 0, total });
+      const CHECK_TIMEOUT_MS = 60000;
+      let settled = false;
+      const timer = window.setTimeout(() => {
+        if (settled || cancelledRef.current) return;
+        settled = true;
+        setProgress(null);
+        setError("check_timeout");
+        setState("error");
+      }, CHECK_TIMEOUT_MS);
+      const seen = new Set<string>();
+      const out: RcEntry[] = [];
+      for (let i = 0; i < total; i++) {
+        if (cancelledRef.current || settled) break;
+        out.push({ text: list[i], flags: checkEntry(list[i], seen) });
+        setProgress({ n: i + 1, total });
+        // Yield so the browser paints each step and Cancel clicks are seen.
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      window.clearTimeout(timer);
+      if (cancelledRef.current || settled) {
+        cancelledRef.current = false;
+        return;
+      }
+      settled = true;
+      bumpRuns();
+      setEntries(out);
+      setNotice(out.length > MAX_FREE_REFS ? formatMessage(t.listTooLong, { n: out.length }) : "");
+      setProgress(null);
+      setState("success");
+      return;
+    }
     const result = analyze(source);
     if (!result.length) {
       setError("error_empty"); setState("error");
@@ -273,7 +329,7 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false }: { s
     setEntries(result);
     setNotice(result.length > MAX_FREE_REFS ? formatMessage(t.listTooLong, { n: result.length }) : "");
     setState("success");
-  }, [ready, source, t, freeToday, bumpRuns]);
+  }, [ready, source, t, freeToday, bumpRuns, progressive, entries]);
 
   const setEntry = (i: number, text: string) =>
     setEntries((prev) => prev ? prev.map((e, j) => (j === i ? { ...e, text } : e)) : prev);
@@ -284,6 +340,7 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false }: { s
     error_scanned_pdf: t.errorScannedPdf,
     error_empty: t.errorEmpty,
     day_limit: t.dayLimitHit,
+    check_timeout: t.checkTimeout,
   };
 
   return (
@@ -362,11 +419,19 @@ export default function RefSplit({ strings: t, inlineUnlockNotice = false }: { s
         {state === "working" ? t.workingLabel : !ready ? t.notReadyLabel : freeToday ? t.dayLimitShort : t.primaryLabel}
       </PrimaryAction>
 
+      {progressive && state === "working" && progress ? (
+        <p className="rc-progress" role="status">
+          {formatMessage(t.checkProgress, { n: progress.n, total: progress.total })}
+          {" "}
+          <button type="button" className="rc-retry" onClick={cancelCheck}>{t.cancelCheck}</button>
+        </p>
+      ) : null}
+
       {state === "error" && errors[error] ? (
         <p className="rc-error" role="alert">
           {errors[error]}{" "}
           {error !== "day_limit" ? (
-            <button type="button" className="rc-retry" onClick={() => { setError(""); setState("idle"); }}>{t.retryLabel}</button>
+            <button type="button" className="rc-retry" onClick={() => { setError(""); setState("idle"); }}>{error === "check_timeout" ? t.checkRetry : t.retryLabel}</button>
           ) : (
             <Link href="/pricing/" className="rc-unlock-link">{t.unlockCta.replace(/\{n\}/g, String(entries?.length ?? 0))}</Link>
           )}
