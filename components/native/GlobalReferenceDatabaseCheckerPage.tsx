@@ -9,7 +9,6 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import {
   analyze,
   checkEntry,
-  extractReferenceSection,
   splitRefsGen,
   type RcEntry,
 } from "@/components/native/RefSplit";
@@ -189,6 +188,93 @@ const SAMPLE = [
   "2. Dubois, M. (2022). Citation hygiene for graduate students.",
 ].join("\n");
 
+const BODY_HEADING_WORDS = /^(?:abstract|introduction|justification|background|related work|literature review|materials and methods|methods?|methodology|results(?: and discussion)?|discussion|conclusions?|concluding remarks|experimental setup|theoretical framework|data collection|data analysis|analysis|case study|limitations(?: and future work)?|future work)$/i;
+const TRAILING_HEADING_WORDS = /^(?:appendix(?:\s+[a-z])?|appendices|acknowledg(?:e)?ments?|author contributions?|funding|conflicts? of interest|declaration of competing interest|competing interests|supplementary (?:material|materials|information|data)|supporting information|data availability(?: statement)?|about the authors?|author biograph(?:y|ies)|biographical sketches|index)$/i;
+const BIB_EXACT_RE = /^(?:#{1,6}\s*)?(?:\d+(?:\.\d+)*[.)]?\s+)?(?:references(?:\s+and\s+notes)?|reference\s+list|bibliography|works\s+cited|work\s+cited|literature\s+cited|cited\s+references|参考文献|引用文献|文献列表|referencias|bibliograf[ií]a|referências|bibliographie|références|referenzen|bibliografia)\s*:?\s*$/i;
+const BIB_INLINE_RE = /^(?:#{1,6}\s*)?(?:\d+(?:\.\d+)*[.)]?\s+)?(?:references(?:\s+and\s+notes)?|reference\s+list|bibliography|works\s+cited|work\s+cited|literature\s+cited|cited\s+references|参考文献|引用文献|文献列表|referencias|bibliograf[ií]a|referências|bibliographie|références|referenzen|bibliografia)\s*(?:[:—–-]\s*|(?=\[\d{1,3}\]\s)|(?=\d{1,3}[.)]\s)|(?=[A-Z][A-Za-z'’-]+,\s*[A-Z]\.))(.+)$/i;
+
+function headingText(line: string): string {
+  return line
+    .trim()
+    .replace(/^#{1,6}\s*/, "")
+    .replace(/^\d+(?:\.\d+)*[.)]?\s+/, "")
+    .replace(/\s*:?\s*$/, "")
+    .trim();
+}
+
+function isBodyHeading(line: string): boolean {
+  const clean = headingText(line);
+  return clean.length > 0 && clean.length <= 55 && !/\d{4}/.test(clean) && BODY_HEADING_WORDS.test(clean);
+}
+
+function isTrailingHeading(line: string): boolean {
+  const clean = headingText(line);
+  return clean.length > 0 && clean.length <= 60 && TRAILING_HEADING_WORDS.test(clean);
+}
+
+/** Returns the reference text following a bibliography heading on the same
+ * line, or "" for a standalone heading, or null when not a heading. */
+function bibHeadingRemainder(line: string): string | null {
+  const trimmed = line.trim();
+  if (trimmed.length > 300) return null;
+  if (BIB_EXACT_RE.test(trimmed)) return "";
+  const inline = trimmed.match(BIB_INLINE_RE);
+  return inline ? inline[1].trim() : null;
+}
+
+function looksLikeReferenceEntry(text: string): boolean {
+  const t = text.trim();
+  if (t.length < 20 || t.length > 3000) return false;
+  if (isBodyHeading(t) || isTrailingHeading(t) || bibHeadingRemainder(t) !== null) return false;
+  const hasYear = /\b(?:18|19|20)\d{2}[a-z]?\b/.test(t);
+  const hasDoiOrUrl = /(?:10\.\d{4,9}\/[^\s]+|https?:\/\/\S+|doi\.org\/)/i.test(t);
+  return (hasYear && t.length >= 25) || (hasDoiOrUrl && t.length >= 30);
+}
+
+type ScopedInput = {
+  mode: "list" | "scoped" | "unscoped";
+  candidates: string[];
+  selected: boolean[];
+};
+
+/** Deterministic scoping of the current input. Whole documents are narrowed to
+ * reference-shaped entries after their bibliography heading (and before any
+ * trailing appendix/acknowledgement section). Pure reference lists keep their
+ * original split. Anything else requires explicit preview confirmation. */
+function scopeReferenceInput(raw: string): ScopedInput {
+  const text = raw.replace(/\r\n?/g, "\n");
+  const lines = text.split("\n");
+  const hasBodySections = lines.some(isBodyHeading);
+
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const remainder = bibHeadingRemainder(lines[i]);
+    if (remainder === null) continue;
+    const after: string[] = [];
+    if (remainder) after.push(remainder);
+    for (let j = i + 1; j < lines.length; j++) {
+      if (after.some((l) => l.trim()) && isTrailingHeading(lines[j])) break;
+      after.push(lines[j]);
+    }
+    const sectionText = after.join("\n").trim();
+    if (!sectionText) continue;
+    const split = Array.from(splitRefsGen(sectionText)).filter(Boolean);
+    const cleanSplit = split.filter((s) => !isBodyHeading(s) && bibHeadingRemainder(s) === null);
+    const refs = cleanSplit.filter(looksLikeReferenceEntry);
+    if (!refs.length) continue;
+    const keepAll = !hasBodySections && cleanSplit.length > 0 && refs.length / cleanSplit.length >= 0.8;
+    const chosen = keepAll ? cleanSplit : refs;
+    return { mode: keepAll ? "list" : "scoped", candidates: chosen, selected: chosen.map(() => true) };
+  }
+
+  const all = Array.from(splitRefsGen(text)).filter(Boolean);
+  const refFlags = all.map(looksLikeReferenceEntry);
+  const refCount = refFlags.filter(Boolean).length;
+  if (all.length && !hasBodySections && refCount / all.length >= 0.6) {
+    return { mode: "list", candidates: all, selected: all.map(() => true) };
+  }
+  return { mode: "unscoped", candidates: all, selected: refFlags };
+}
+
 function todayCount(): number {
   try {
     const day = new Date().toISOString().slice(0, 10);
@@ -210,6 +296,8 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
   const [error, setError] = useState("");
   const [entries, setEntries] = useState<RcEntry[] | null>(null);
   const [notice, setNotice] = useState("");
+  const [scopeNote, setScopeNote] = useState("");
+  const [preview, setPreview] = useState<{ source: string; candidates: string[]; selected: boolean[] } | null>(null);
   const [runs, setRuns] = useState(0);
   const [progress, setProgress] = useState<{ n: number; total: number } | null>(null);
 
@@ -219,6 +307,7 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
   const runIdRef = useRef(0);
   const runAbortRef = useRef<AbortController | null>(null);
   const runTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastCheckRef = useRef<{ texts: string[]; scopeNote: string } | null>(null);
   const fileIdRef = useRef(0);
   const fileAbortRef = useRef<AbortController | null>(null);
   const fileTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -307,6 +396,8 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
       setFileName(file.name);
       setEntries(null);
       setNotice("");
+      setScopeNote("");
+      setPreview(null);
       setError("");
       setState("idle");
     } catch (err) {
@@ -342,12 +433,8 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
     }
   }, []);
 
-  const run = useCallback(async () => {
+  const startCheck = useCallback(async (texts: string[], scopedNote: string) => {
     if (runActiveRef.current) return;
-    if (source.trim().length <= 4) {
-      areaRef.current?.focus();
-      return;
-    }
     if (freeToday || todayCount() >= MAX_FREE_RUNS) {
       setRuns(todayCount());
       setError("");
@@ -361,14 +448,11 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
     const controller = new AbortController();
     runAbortRef.current = controller;
     let timedOut = false;
-
-    const currentSource = source;
-    const scoped = extractReferenceSection(currentSource);
-    const checkSource = scoped.found ? scoped.text : currentSource;
-    const wholeDoc = !scoped.found && currentSource.length > 2500;
+    lastCheckRef.current = { texts, scopeNote: scopedNote };
 
     setError("");
-    setNotice(wholeDoc ? "whole_doc" : "");
+    setScopeNote(scopedNote);
+    setNotice("");
     setProgress(null);
     setState("working");
 
@@ -381,28 +465,15 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
     const signal = controller.signal;
 
     const work = (async () => {
-      // Yield between chunks of generator work so timers, paints and Cancel clicks run.
-      const generator = splitRefsGen(checkSource);
-      const list: string[] = [];
-      let lastYield = Date.now();
-      while (true) {
-        if (signal.aborted) throw new StepFailure("cancelled");
-        if (timedOut) throw new StepFailure("timeout");
-        const step = generator.next();
-        if (step.done) break;
-        if (step.value) list.push(step.value);
-        if (Date.now() - lastYield >= 10) {
-          await nextTick();
-          lastYield = Date.now();
-        }
-      }
+      // Yield between entry checks so timers, paints and Cancel clicks run.
+      const list = texts;
       if (!list.length) throw new StepFailure("error_empty");
 
       const total = list.length;
       setProgress({ n: 0, total });
       const seen = new Set<string>();
       const out: RcEntry[] = [];
-      lastYield = Date.now();
+      let lastYield = Date.now();
       for (let i = 0; i < total; i++) {
         if (signal.aborted) throw new StepFailure("cancelled");
         if (timedOut) throw new StepFailure("timeout");
@@ -421,7 +492,7 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
       if (!isCurrent()) return;
       bumpRuns();
       setEntries(out);
-      setNotice(out.length > MAX_FREE_REFS ? formatMessage(t.listTooLong, { n: out.length }) : wholeDoc ? "whole_doc" : "");
+      setNotice(out.length > MAX_FREE_REFS ? formatMessage(t.listTooLong, { n: out.length }) : "");
       setProgress(null);
       setState("success");
     } catch (err) {
@@ -447,7 +518,49 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
         if (mountedRef.current) setProgress(null);
       }
     }
-  }, [source, freeToday, entries, bumpRuns, t.listTooLong]);
+  }, [freeToday, entries, bumpRuns, t.listTooLong]);
+
+  const run = useCallback(async () => {
+    if (runActiveRef.current) return;
+    if (source.trim().length <= 4) {
+      areaRef.current?.focus();
+      return;
+    }
+
+    const scoped = scopeReferenceInput(source);
+    if (scoped.mode === "scoped") {
+      setPreview(null);
+      await startCheck(
+        scoped.candidates,
+        "Checked only the reference section (" + scoped.candidates.length + " entries); document title, authors and body sections were excluded."
+      );
+      return;
+    }
+    if (scoped.mode === "list") {
+      setPreview(null);
+      await startCheck(scoped.candidates, "");
+      return;
+    }
+
+    // Not a reference list and no reliable bibliography section: never check
+    // the whole text silently. Offer a clear notice and selection preview.
+    setError("");
+    setEntries(null);
+    setScopeNote("");
+    setNotice("not_ref_list");
+    setState("idle");
+    setPreview((prev) =>
+      prev && prev.source === source
+        ? prev
+        : { source, candidates: scoped.candidates, selected: scoped.selected }
+    );
+  }, [source, startCheck]);
+
+  const togglePreviewItem = (index: number) =>
+    setPreview((prev) =>
+      prev ? { ...prev, selected: prev.selected.map((v, j) => (j === index ? !v : v)) } : prev
+    );
+  const selectedPreviewCount = preview ? preview.selected.filter(Boolean).length : 0;
 
   const setEntry = (i: number, text: string) =>
     setEntries((prev) => (prev ? prev.map((e, j) => (j === i ? { ...e, text } : e)) : prev));
@@ -487,7 +600,7 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
           rows={tab === "paste" ? 5 : 2}
           aria-hidden={tab === "upload"}
           tabIndex={tab === "upload" ? -1 : 0}
-          onChange={(e) => { setSource(e.target.value); if (error) { setError(""); if (state === "error") setState("idle"); } }}
+          onChange={(e) => { setSource(e.target.value); setPreview(null); setScopeNote(""); if (notice === "not_ref_list") setNotice(""); if (error) { setError(""); if (state === "error") setState("idle"); } }}
         />
 
         <div
@@ -549,6 +662,8 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
                   setTab("paste");
                   setError("");
                   setNotice("");
+                  setScopeNote("");
+                  setPreview(null);
                   setEntries(analyze(SAMPLE));
                   setState("success");
                 }}
@@ -590,7 +705,7 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
           <p className="rc-error" role="alert">
             {errors[error]}{" "}
             {isCheckError ? (
-              <button type="button" className="rc-retry" onClick={() => { if (!runActiveRef.current) void run(); }}>{t.checkRetry}</button>
+              <button type="button" className="rc-retry" onClick={() => { if (runActiveRef.current) return; if (lastCheckRef.current) void startCheck(lastCheckRef.current.texts, lastCheckRef.current.scopeNote); else void run(); }}>{t.checkRetry}</button>
             ) : (
               <button type="button" className="rc-retry" onClick={() => { setError(""); setState("idle"); areaRef.current?.focus(); }}>{t.retryLabel}</button>
             )}
@@ -609,6 +724,61 @@ function ReferenceCheckTool({ strings: t }: { strings: UiStrings }) {
 
         {notice === "whole_doc" ? (
           <p className="rc-notice" role="status">{t.wholeDocNote}</p>
+        ) : null}
+
+        {scopeNote ? (
+          <p className="rc-notice" role="status" data-ref-scope-note="">{scopeNote}</p>
+        ) : null}
+
+        {notice === "not_ref_list" ? (
+          <div className="rc-notice rc-non-list-warning" role="alert" data-non-reference-list="" style={{ border: "1px solid currentColor", borderRadius: 8, padding: 12 }}>
+            <p style={{ marginTop: 0 }}><strong>This does not look like a reference list.</strong> No reliable References or Bibliography section was found, so title, author and body paragraphs will not be checked automatically.</p>
+            <p style={{ marginBottom: 0 }}>{preview && preview.candidates.length ? "Review the parsed preview below and confirm only your bibliography entries, or paste just your reference list above and run the check again." : "Paste your reference list directly above, or edit the text to keep only bibliography entries."}</p>
+          </div>
+        ) : null}
+
+        {preview && preview.candidates.length ? (
+          <div className="rc-preview" role="region" aria-label="Parsed reference preview" data-ref-preview="" style={{ border: "1px solid currentColor", borderRadius: 8, padding: 12, marginTop: 12 }}>
+            <p style={{ marginTop: 0 }}>
+              <strong>Preview parsed entries</strong> ({selectedPreviewCount} of {preview.candidates.length} selected). Only selected entries will be checked.
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
+              <button type="button" className="ss-secondary rc-retry" onClick={() => setPreview((prev) => prev ? { ...prev, selected: prev.candidates.map(looksLikeReferenceEntry) } : prev)}>Select reference-like only</button>
+              <button type="button" className="ss-secondary rc-retry" onClick={() => setPreview((prev) => prev ? { ...prev, selected: prev.selected.map(() => true) } : prev)}>Select all</button>
+              <button type="button" className="ss-secondary rc-retry" onClick={() => setPreview((prev) => prev ? { ...prev, selected: prev.selected.map(() => false) } : prev)}>Clear selection</button>
+            </div>
+            <ol style={{ maxHeight: 260, overflow: "auto", paddingLeft: 24, margin: "0 0 12px" }}>
+              {preview.candidates.slice(0, 200).map((text, i) => (
+                <li key={i} style={{ marginBottom: 6 }}>
+                  <label style={{ display: "flex", gap: 8, alignItems: "flex-start", cursor: "pointer" }}>
+                    <input type="checkbox" checked={preview.selected[i]} onChange={() => togglePreviewItem(i)} style={{ marginTop: 4 }} />
+                    <span style={{ overflowWrap: "anywhere" }}>{text}</span>
+                  </label>
+                </li>
+              ))}
+            </ol>
+            {preview.candidates.length > 200 ? (
+              <p>Showing the first 200 of {preview.candidates.length} parsed items; the selection buttons above apply to all items.</p>
+            ) : null}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <button
+                type="button"
+                className="ss-secondary"
+                disabled={!selectedPreviewCount || state === "working"}
+                onClick={() => {
+                  const chosen = preview.candidates.filter((_, i) => preview.selected[i]);
+                  if (!chosen.length) return;
+                  setPreview(null);
+                  void startCheck(chosen, "Checked " + chosen.length + " selected entries confirmed in the preview.");
+                }}
+              >
+                Check selected ({selectedPreviewCount})
+              </button>
+              <button type="button" className="ss-secondary" onClick={() => { setPreview(null); setNotice(""); setScopeNote(""); areaRef.current?.focus(); }}>
+                Back to editing
+              </button>
+            </div>
+          </div>
         ) : null}
 
         {entries && entries.length ? (() => {
