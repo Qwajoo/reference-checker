@@ -1,0 +1,85 @@
+{
+  "title": "Harvard Reference Checker: Verify Format & Sources",
+  "description": "Use this Harvard reference checker to review author-date format locally for free, then verify publication records and retraction status with database credits.",
+  "h1": "Harvard Reference Checker",
+  "heroText": "This Harvard reference checker parses author–date reference lists in your browser for free, lets you correct every field before checking, and pairs local structure review with credit-based verification against Crossref, OpenAlex, PubMed and arXiv when you want publication evidence.",
+  "ctas": [
+    {
+      "label": "Check Harvard references",
+      "href": "#checker",
+      "primary": true
+    },
+    {
+      "label": "See credit packs",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What this Harvard reference checker does",
+      "body": "A real question sits behind the search for a harvard reference checker: are my author–year entries written in a recognisable Harvard shape, and do the publications named in them actually exist with those authors, years and titles? This page answers both parts with the Reference Checker engine, built for students, postgraduate researchers, essay writers and journal authors whose department or target journal asks for Harvard referencing. The harvard reference checker above starts in Harvard citation style. Paste a list or upload a document, read how each reference was split, and edit the text before you decide whether a deeper publication check is worth spending credits on.\n\nThe most important distinction is that formatting a reference and verifying a reference are separate jobs. A neatly punctuated Harvard entry can describe a paper that was never published, and a real paper can be typed with missing initials, a wrong year or a misordered volume number. This harvard reference checker therefore treats local parsing and field review as the first pass, and database matching against Crossref, OpenAlex, PubMed and arXiv as the evidence-producing second pass. Neither pass reads your argument for you, and neither replaces your university's own Harvard guide on the final typography."
+    },
+    {
+      "id": "format-versus-database",
+      "title": "Format review versus publication-record verification",
+      "body": "Format review asks how an entry is constructed. In a typical Harvard journal reference you expect the surname and initials first, the year in parentheses close behind, the article title, the journal title, and volume, issue and page details in a consistent order. When the harvard reference checker runs its free local pass, it splits your pasted text into individual entries and exposes the text in editable boxes. That exposes practical faults immediately: two references glued onto one line, a hanging line break that swallowed half a title, a missing year, or a DOI pasted twice. Choosing Harvard in the Citation style control tells the checker which author–year convention you are working with and which style to use for corrected citation output in a full run.\n\nDatabase verification asks a different question: does a registered or indexed publication record agree with the bibliographic facts in that entry? The harvard reference checker does not re-typeset your bibliography into italics, hanging indents and perfect quotation marks on the free pass. Even in a paid run, a Found status is a statement about the underlying publication record, not a certificate that your university's preferred Harvard variant was followed to the last comma. For general background on matching, in-text checks and four-state reporting, read the [citation checker guide](/citation-checker/)."
+    },
+    {
+      "id": "harvard-anatomy",
+      "title": "Harvard author–date anatomy and common variants",
+      "body": "Harvard is a family of author–date conventions rather than one single publisher rulebook. A university library may prefer single quotation marks around article titles, while another prefers none; some guides write 'and' between two surnames and others allow an ampersand; page numbers may be introduced by pp. or left bare. A harvard reference checker cannot declare every variant wrong without knowing whose guide you follow. What it can do is help you check that the essential identifying facts are present, internally consistent and matched to the same source you cite in your prose. The [Leeds Harvard referencing guidance](https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard) is a useful public example of one institution's detailed convention.\n\nIn your sentences, Harvard author–year citations normally look like (Watson and Crick, 1953), with page numbers added when you quote directly. Your reference list then needs an entry under Watson whose year is also 1953, unless the work you actually consulted is a different edition. Before trusting the harvard reference checker output, keep three manual checks on your own list:\n\nAuthor order and initials: compare every surname and initial with the published paper, especially when several authors share a surname.\n\nYear pairing: make sure (Author, year) in your draft and the year in parentheses in the reference list point to the same version, not a preprint year in the text and a journal year in the list.\n\nPunctuation consistency: pick the Harvard variant your department specifies and apply its brackets, quotation marks and italics uniformly after the facts are settled."
+    },
+    {
+      "id": "free-versus-paid",
+      "title": "Free local parsing versus paid database quota",
+      "body": "The free side of the harvard reference checker runs locally in your browser. Paste or upload a reference list, split it into entries, inspect the editable rows and fix parsing slips with no sign-up. Under the site's standard free allowance you can process up to 25 references per check and run 3 free checks a day. That local stage does not upload your reference list for database matching, and it cannot tell you whether a tidy entry is genuine or invented.\n\nPublication-record verification runs in the cloud and uses credit quota. You submit reviewed entries for matching against [Crossref](https://www.crossref.org/), [OpenAlex](https://docs.openalex.org/), [PubMed](https://pubmed.ncbi.nlm.nih.gov/) and, for preprints, [arXiv](https://arxiv.org/). The return includes Found, Mismatch, Not found or Retracted outcomes with evidence links where records exist, plus corrected output that can be produced in Harvard and five other citation formats. A harvard reference checker run on credits is a per-reference service, so use the free pass first and spend quota on entries whose fields you have already reviewed.\n\nCredits come in one-time packs rather than a subscription: $9.99, $19.99 and $49.99, and unused credits never expire. Current pack contents and per-reference pricing are listed on the [pricing page](/pricing/). Buying a pack does not change what database verification proves; it simply pays for querying external records on your reviewed entries."
+    },
+    {
+      "id": "worked-example",
+      "title": "Reproducible Harvard example: input, settings and checked output",
+      "body": "Use a real, well-documented article to see how the harvard reference checker behaves before pasting a whole dissertation chapter. The example below is Watson and Crick's 1953 Nature paper, whose DOI and bibliographic record are public. Its Harvard-style entry is: Watson, J.D. and Crick, F.H.C. (1953) 'Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid', Nature, 171(4356), pp. 737–738. doi: 10.1038/171737a0.\n\nSettings to reproduce: keep the input on the Paste tab (or edit the preloaded sample list), set Citation style to Harvard — the preset applied when this page loads — and press Check references. On the free pass, expect one parsed entry row rather than three, with 1953 and the Nature details still attached to the same reference. Open the editable draft box directly under the checker to alter a field yourself, or press Try on the example cards to send a fixture into the tool without wiping text you have already typed.\n\nChecked record facts for this example: the [DOI 10.1038/171737a0](https://doi.org/10.1038/171737a0) resolves to Nature volume 171, issue 4356, pages 737–738, published in 1953 by J. D. Watson and F. H. C. Crick. You can inspect the machine-readable registration in the [Crossref work record](https://api.crossref.org/works/10.1038/171737a0) and the biomedical index entry in [PubMed](https://pubmed.ncbi.nlm.nih.gov/13054692/). In a credit-based run with these details entered accurately, the expected outcome is Found with an evidence link to the matching record. The sample cards illustrate that record and a deliberately altered year; they are an explanatory preview, not a live database report preloaded on this page. A second harvard reference checker pass after changing the year to 1954 is a practical way to see why a year disagreement deserves a Mismatch review."
+    },
+    {
+      "id": "statuses-and-limits",
+      "title": "How to read statuses, and what the check cannot prove",
+      "body": "Each credit-based result from the harvard reference checker carries a status plus an evidence link when a record exists. Read the link before acting on the badge, because the link is where the primary metadata lives. The four outcomes mean distinct things:\n\nFound: a database record matches the submitted entry's principal bibliographic facts. Confirm that the linked paper is genuinely the source you read.\n\nMismatch: a close publication record was located, but a field such as year, author order, title or journal disagrees. Compare the fields side by side, edit the entry and run the harvard reference checker again on the corrected row.\n\nNot found: none of the queried databases returned a confident match. This can indicate a fabricated or AI-invented reference, but it can also reflect a spelling slip, a translated title or an unindexed report.\n\nRetracted: the matched work carries retraction evidence. Follow the linked notice to see whether the article itself was withdrawn or whether a narrower correction or expression of concern was issued.\n\nThree limits matter for every user of a harvard reference checker. First, existence is not relevance: a verified paper may not support the sentence where you cite it. Second, database coverage is broad but incomplete — government reports, older books, internal working papers and some regional journals legitimately lack Crossref DOIs, so check library catalogues or publisher catalogues by hand before deleting a Not found entry. Third, online-first and print-issue years can differ legitimately; decide which version you cited, keep the text and list year consistent, and match that version's record."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting Harvard entries that parse or match badly",
+      "body": "Most disappointing results from a harvard reference checker trace back to the text entered before the query ran. Work through these fixes in order, from cheapest to most thorough.\n\nEntries merge or split wrongly: if two references share one row, place each reference on its own line or separate them with a blank line before checking. If one long Harvard entry breaks across wrapped lines, join the wrapped continuation back onto the same entry so the title and journal stay together. Re-run the free local parse until the entry count matches the number of sources you intended to submit.\n\nTitle or author field looks wrong: edit the entry text directly in the review box before spending credits. Restore a subtitle dropped after a colon, fix an accented surname, and remove stray numbering such as '12.' left over from a numbered draft list. A harvard reference checker query is only as clean as the string it sends to the index.\n\nYear flags a mismatch: check whether you cited an arXiv preprint or an online-first article while recording the later print year. Search the title phrase and first author's surname on the linked database record, then choose one version consistently across your in-text citation and reference list.\n\nDOI points elsewhere: never paste a DOI from a similarly titled paper or a book review just to fill the field. Delete the suspect DOI from the entry, run the harvard reference checker on the cleaned author, year and title details, and confirm the resolving DOI lands on the exact article you used.\n\nPunctuation still looks unlike your guide: format the verified facts by hand or in your reference manager using your department's Harvard template. Database tools verify records; typography is a separate final pass."
+    },
+    {
+      "id": "where-this-fits",
+      "title": "Where this page fits beside the other checkers",
+      "body": "Use this harvard reference checker when author–year presentation and publication verification are the job in front of you. Use the [main reference checker](/) when you want the general starting point and its worked workflow, the [APA citation checker](/apa-citation-checker/) when your list is in APA style, the [global reference database checker](/global-reference-database-checker/) when database coverage, statuses and retraction evidence are your main concern, or the [citation checker guide](/citation-checker/) when you want the method explained before you run anything. All of them share the same underlying parsing and credit system; this page simply puts Harvard first and explains where Harvard-specific expectations end.\n\n[Return to the Harvard checker](#checker) to paste your list, or start from the editable example above and compare one corrected field at a time. Keeping a harvard reference checker pass as a routine step after heavy edits is the cheapest way to catch orphaned author–date citations, inherited year errors and sources you never actually opened."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this Harvard reference checker automatically format my list into perfect Harvard style?",
+      "answer": "No. The free local pass splits your text into entries and lets you edit them, and choosing Harvard in Citation style tells the engine which convention you are using and which corrected citation format a full run produces. It does not re-typeset your whole bibliography with italics, hanging indents and your university's exact punctuation preferences. Apply your institution's Harvard guide for final typography after the facts are verified."
+    },
+    {
+      "question": "What is free and what costs credits?",
+      "answer": "Parsing, splitting and editing run in your browser for free with no sign-up, within an allowance of up to 25 references per check and 3 checks a day. Matching entries against Crossref, OpenAlex, PubMed and arXiv with statuses and evidence links is the credit-based publication check. One-time credit packs cost $9.99, $19.99 or $49.99 and never expire."
+    },
+    {
+      "question": "Is the default citation style on this page Harvard?",
+      "answer": "Yes. The page applies Harvard as the Citation style preset on load. You can change it in the Citation style dropdown if you paste a list in another convention, but for author–year Harvard entries leaving it on Harvard is the intended setup."
+    },
+    {
+      "question": "Does Not found prove that a reference is fake?",
+      "answer": "No. Not found means none of the queried databases returned a confident match for the details submitted. A real book, government report, thesis or regional journal article may not be indexed in Crossref, OpenAlex, PubMed or arXiv, and a typo can also block matching. Correct the parsed fields, then check a library catalogue, publisher page or the title phrase in a search engine before removing the source."
+    },
+    {
+      "question": "Why does a real paper show a Mismatch on the year?",
+      "answer": "Year mismatches often come from online-first publication dates, preprint dates or print-issue dates differing from the year you recorded. Open the evidence link to see which year belongs to which version, decide which version you actually cited, and make your in-text (Author, year) citation and reference-list entry agree on it."
+    },
+    {
+      "question": "Do my references get uploaded during the free check?",
+      "answer": "No. The free parsing and editing stage runs locally in your browser, so your pasted list stays on your device. Only the cloud database verification stage sends reviewed reference entries out to query external bibliographic records."
+    }
+  ]
+}

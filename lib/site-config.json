@@ -254,6 +254,17 @@
       "navLabel": "Global database checker",
       "lastModified": "2026-12-26",
       "canonical": "/global-reference-database-checker/"
+    },
+    {
+      "path": "/harvard-reference-checker/",
+      "contentKey": "harvard-reference-checker",
+      "role": "tool_variant",
+      "title": "Harvard Reference Checker: Verify Format & Sources",
+      "description": "Use this Harvard reference checker to review author-date format locally for free, then verify publication records and retraction status with database credits.",
+      "index": true,
+      "navLabel": "Harvard Reference Checker",
+      "lastModified": "2027-01-02",
+      "canonical": "/harvard-reference-checker/"
     }
   ],
   "nav": [
@@ -1128,6 +1139,10 @@
         {
           "label": "Global database checker",
           "href": "/global-reference-database-checker/"
+        },
+        {
+          "label": "Harvard Reference Checker",
+          "href": "/harvard-reference-checker/"
         },
         {
           "label": "Contact",
